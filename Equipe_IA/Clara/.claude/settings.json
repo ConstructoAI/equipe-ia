@@ -1,0 +1,41 @@
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B ../scripts/onglet.py clara",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "claudeMdExcludes": [
+    "**/Equipe_IA/CLAUDE.md",
+    "**/Equipe_IA/CLAUDE.local.md",
+    "**/Equipe_IA/.claude/CLAUDE.md",
+    "**/Equipe_IA/.claude/rules/**"
+  ],
+  "disabledMcpjsonServers": [
+    "entrepreneur-general"
+  ],
+  "skillOverrides": {
+    "matin": "off",
+    "quitte": "off",
+    "fin": "off",
+    "reprise": "off",
+    "courriels-outlook": "off"
+  },
+  "autoMemoryDirectory": "~/.claude/memoire-equipe/clara",
+  "permissions": {
+    "deny": [
+      "mcp__claude_ai_Entrepreneur-general_MCP",
+      "mcp__claude_ai_Microsoft_365"
+    ]
+  }
+}

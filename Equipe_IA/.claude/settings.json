@@ -1,0 +1,39 @@
+{
+  "model": "claude-opus-5-5",
+  "env": {
+    "CLAUDE_CODE_EFFORT_LEVEL": "max",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B scripts/onglet.py adjointe",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "claudeMdExcludes": [
+    "**/Equipe_IA/Clara/**",
+    "**/Equipe_IA/Metreur/**",
+    "**/Equipe_IA/Eric/**",
+    "**/Equipe_IA/Ingenieur/**",
+    "**/Equipe_IA/Avocat/**",
+    "**/Equipe_IA/Notaire/**",
+    "**/Equipe_IA/Dessinateur/**",
+    "**/Equipe_IA/Fichiers vivants/**",
+    "**/Equipe_IA/GCR - Fiches techniques/**",
+    "**/Equipe_IA/modeles/**"
+  ],
+  "permissions": {
+    "deny": [
+      "mcp__claude_ai_Entrepreneur-general_MCP",
+      "mcp__claude_ai_Microsoft_365"
+    ]
+  }
+}

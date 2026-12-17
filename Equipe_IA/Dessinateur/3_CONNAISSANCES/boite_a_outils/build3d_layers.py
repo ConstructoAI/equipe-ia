@@ -1,0 +1,18 @@
+LAYERS = {   # nom : (description, couleur réaliste sRGB, couleur de code RVB, alpha)
+    "A-TERRAIN":     ("Terrain (supposé plat)",                        (0.43, 0.52, 0.36), (0x6B, 0x8F, 0x3E), 1.0),
+    "A-FONDATION":   ("Fondation, perron et dalle de l'abri (béton)",  (0.62, 0.62, 0.60), (0x7A, 0x7F, 0x85), 1.0),
+    "A-REV-PIERRE":  ("Placage de pierre (base et buanderie)",         (0.76, 0.74, 0.70), (0x3A, 0x8F, 0x8F), 1.0),
+    "A-PLANCHER":    ("Plancher du rez-de-chaussée",                   (0.70, 0.58, 0.42), (0xC2, 0x8A, 0x2B), 1.0),
+    "A-REV-BOIS":    ("Revêtement vertical d'aspect bois (murs)",      (0.47, 0.44, 0.40), (0x2F, 0x6D, 0xB5), 1.0),
+    "A-REV-PIGNON":  ("Revêtement vertical des pignons (au-dessus de la sablière)", (0.45, 0.42, 0.38), (0x8D, 0x6E, 0x4B), 1.0),
+    "A-MURS-INT":    ("Cloisons intérieures",                          (0.93, 0.92, 0.89), (0x7D, 0xA7, 0xD9), 1.0),
+    "A-TOIT":        ("Toiture à pignon 10:12",                        (0.14, 0.15, 0.16), (0xB5, 0x37, 0x2E), 1.0),
+    "A-TOIT-PLAT":   ("Toits plats : annexe, abri, auvent",            (0.30, 0.31, 0.32), (0xE0, 0x6C, 0x4A), 1.0),
+    "A-CHEMINEE":    ("Cheminée préfabriquée en caisson",              (0.12, 0.12, 0.13), (0x55, 0x55, 0x55), 1.0),
+    "A-FENETRES":    ("Cadres de fenêtres et portes-patio (noirs)",    (0.07, 0.07, 0.08), (0x2A, 0x9D, 0x8F), 1.0),
+    "A-VITRAGE":     ("Vitrage et garde-corps de verre",               (0.55, 0.68, 0.76), (0x8E, 0xCA, 0xE6), 0.35),
+    "A-PORTES":      ("Portes extérieures",                            (0.45, 0.30, 0.18), (0x6A, 0x3F, 0xA0), 1.0),
+    "A-GALERIE":     ("Terrasse et escaliers de bois",                 (0.52, 0.42, 0.32), (0xE0, 0xA5, 0x3A), 1.0),
+    "A-GARDE-CORPS": ("Poteaux et mains courantes des garde-corps",    (0.09, 0.09, 0.10), (0xD2, 0x69, 0x1E), 1.0),
+    "A-POTEAUX":     ("Poteaux d'acier de l'auvent et de l'abri",      (0.09, 0.09, 0.10), (0xA0, 0x60, 0xC0), 1.0),
+}

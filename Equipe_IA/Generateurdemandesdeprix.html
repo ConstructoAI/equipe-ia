@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de demandes de prix</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#ffffff; --ink:#1c1a17; --muted:#6b655c;
+    --line:#e2ded6; --accent:#8a5a2b; --accent-soft:#f3ece3; --ok:#2f6b3f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#17150f; --card:#211e18; --ink:#f0ece4; --muted:#a29a8c;
+           --line:#332e26; --accent:#d19a5e; --accent-soft:#2b241b; --ok:#7fbf8f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:20px 24px}
+  header h1{margin:0;font-size:19px;letter-spacing:-.01em}
+  header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+  .card h2{margin:0 0 14px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input[type=text],textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;
+    background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
+  textarea{resize:vertical;min-height:60px;line-height:1.45}
+  input[type=text]:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+  button{font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:6px;cursor:pointer;
+    border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  button.primary:hover{filter:brightness(1.08)}
+  button.small{padding:5px 10px;font-size:12px}
+  .count{margin-left:auto;color:var(--muted);font-size:13px}
+  .volet{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:12px;overflow:hidden}
+  .volet.off{opacity:.45}
+  .vhead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .vhead input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);flex:none}
+  .vtitle{font-weight:700;font-size:15px}
+  .vmeta{color:var(--muted);font-size:12.5px}
+  .vactions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .vbody{padding:14px 16px}
+  .subject{font-size:13px;background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;
+    padding:8px 10px;margin-bottom:10px;word-break:break-word}
+  pre.preview{white-space:pre-wrap;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;margin:10px 0 0;max-height:320px;overflow:auto}
+  details summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600;user-select:none}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);
+    background:var(--ok);color:#fff;padding:10px 18px;border-radius:24px;font-size:13px;font-weight:600;
+    transition:transform .22s ease;z-index:50}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  .avoir{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+  .mots{font-size:12px;color:var(--muted);margin-top:6px}
+  .mots.trop{color:var(--warn);font-weight:700}
+  .opt{font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--line);border-radius:10px;padding:1px 7px;margin-left:6px}
+  .coche{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);margin:12px 0 0}
+  .coche input{width:16px;height:16px;accent-color:var(--accent)}
+  :root{ --warn:#a3341f; }
+  @media (prefers-color-scheme: dark){ :root{ --warn:#f08a74; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Générateur de demandes de prix</h1>
+  <p><span id="entreprise"></span> — un courriel par corps de métier, au modèle court : 40 mots au plus, la signature à part</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>1 · Le chantier</h2>
+    <div class="grid">
+      <div><label for="f-projet">Projet (pour l'objet, comme au module)</label><input type="text" id="f-projet" placeholder="Client Exemple"></div>
+      <div><label for="f-chantier">Le chantier, en quelques mots</label><input type="text" id="f-chantier" placeholder="123 rue Exemple, à Ville"></div>
+      <div><label for="f-debut">Début des travaux vers</label><input type="text" id="f-debut" placeholder="avril 2027"></div>
+    </div>
+    <label class="coche"><input type="checkbox" id="f-tutoyer"> Tutoyer (seulement si le fournisseur nous tutoie déjà)</label>
+    <p class="note">L'objet : <em>Demande de prix — [projet] — [corps de métier]</em>, celui du module Demandes de prix d'Entrepreneur Général : le suivi des réponses en dépend. À un fournisseur, le nom du client ou l'adresse du chantier, jamais notre numéro de projet. Le corps : le modèle court, 40 mots au plus, la signature à part, une seule question. Le détail va dans la pièce jointe : <strong>joignez le plan dans Outlook</strong>.</p>
+  </div>
+
+  <div class="bar">
+    <button class="primary" onclick="tout()">Tout cocher</button>
+    <button onclick="rien()">Tout décocher</button>
+    <button id="btn-copier-tout" onclick="copierTout()">Copier les courriels</button>
+    <button class="primary" onclick="enregistrerPourClaude()">Enregistrer pour Claude</button>
+    <button onclick="exporter()">Exporter la configuration</button>
+    <button onclick="document.getElementById('imp').click()">Importer une configuration</button>
+    <input type="file" id="imp" accept=".json" style="display:none" onchange="importer(event)">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div id="volets"></div>
+
+  <div class="card">
+    <h2>Signature utilisée</h2>
+    <div style="margin-bottom:10px">
+      <label for="f-signataire">Qui signe</label>
+      <select id="f-signataire" onchange="majSignataire(this.value)">
+        <option value="dirigeant">Le Dirigeant</option>
+        <option value="repondant">Le Répondant</option>
+        <option value="chantier">Le Responsable de chantier</option>
+      </select>
+    </div>
+    <pre class="preview" id="sig"></pre>
+    <p class="note">Le choix se répercute sur les courriels copiés et sur le fichier « Enregistrer pour Claude ». Pour modifier des coordonnées, corrigez l'objet <code>SIGNATURES</code> dans ce fichier HTML — et la signature HTML correspondante dans <code>profiles/signature_&lt;nom&gt;.html</code>, qu'Outlook utilise.</p>
+    <p class="note">Les adresses des volets viennent du carnet des fournisseurs (la base, module Demandes de prix), la seule source : une adresse changée au carnet se reporte ici. Un volet « si le plan en montre » part décoché ; « après le métré » et « sans demande… » partent décochés aussi, et les scripts ne les proposent jamais.</p>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Le nom de l'entreprise, en tete de la page : a remplir a l'installation (profil_entreprise.json, « entreprise »).
+// L'objet des courriels ne le porte pas : c'est celui du module Demandes de prix, « Demande de prix — projet — volet ».
+const ENTREPRISE = "Nom de l'entreprise";
+
+// Les signataires de CETTE PAGE : le TEXTE qui part dans le corps du courriel quand on copie un courriel d'ici.
+// A remplir a l'installation, d'apres le profil de l'entreprise (profil_entreprise.json). Les cles sont les roles.
+// Les scripts (demande_soumission.py, gabarits_projet.py) batissent leurs signatures depuis le profil.
+//
+// NE PAS CONFONDRE avec les signatures HTML de profiles/signature_<nom>.html :
+// celles-la sont posees par outlook_mail.py --signature au moment du brouillon,
+// en HTML riche. Les deux doivent dire la meme chose ; si vous changez l'une, changez l'autre.
+// Un numero de telephone ne se deduit jamais d'un voisinage de texte : il se confirme.
+const SIGNATURES = {
+  dirigeant:
+`[Prénom Nom]
+[Titre]
+[Nom de l'entreprise]
+[Adresse de l'entreprise]
+Cell : [téléphone]
+[courriel]`,
+
+  repondant:
+`Cordialement,
+[Prénom Nom]
+[Titre]
+[Nom de l'entreprise]
+[Adresse de l'entreprise]
+Cell : [téléphone]
+[courriel]`,
+
+  chantier:
+`[Prénom Nom]
+[Titre]
+[Nom de l'entreprise]
+[Adresse de l'entreprise]
+Cell : [téléphone]
+[courriel]`
+};
+
+// Qui signe. Le defaut reste le Dirigeant : un defaut qui change selon le poste serait une surprise.
+let signataire = 'dirigeant';
+function sig(){ return SIGNATURES[signataire] || SIGNATURES.dirigeant; }
+
+// LES VOLETS — un par corps de metier, dans l'ordre des sections de soumission. UNE SEULE SOURCE : cette page est lue
+// par scripts/demande_soumission.py, gabarits_demandes_prix.py et analyser_plan.py (lire_volets : une expression
+// reguliere par cle) : chaque valeur entre guillemets droits, sans guillemet droit ni accolade dedans, et jamais « ]; »
+// avant la fin du tableau. Un volet renomme ou ajoute ici change, le meme jour, dans MOTS d'analyser_plan.py et dans
+// le notes_fournisseurs.md du gabarit de projet (modeles\gabarit_projet) : une section par volet, a son nom exact.
+//   - `prenom`, `entreprise`, `courriel` : le contact du volet dans VOTRE entreprise, celui du carnet des fournisseurs
+//     (la base) ; a remplir, un volet a la fois. Un volet sans `courriel` ne part chez personne : les scripts le
+//     sautent, et le disent. Une facture donne une entreprise, pas la personne a qui ecrire : le contact se confirme.
+//   - `couvre` : le travail ou le produit, tel qu'il entre dans la phrase du courriel court (« pour … »).
+//   - `notes` : ce qu'il faut savoir, pour nous ; ELLES NE PARTENT PAS dans le courriel court.
+//   - `option` : le volet part decoche. `true` : « si le plan en montre ». Un texte : sa raison, montree a cote du
+//     titre ; « sans demande… » (un travail que l'entreprise fait elle-meme, ou qu'elle met au budget) et « après le
+//     métré » (une liste de materiaux, sur les quantites du Metreur) ne sont jamais proposes par les scripts.
+//   - Un second fournisseur pour un meme volet : une entree de plus, avec le MEME `volet` et son `entreprise` ; l'export
+//     et « Enregistrer pour Claude » les distinguent par leur cle (le volet et l'entreprise), jamais par leur place.
+const VOLETS = [
+  // 1. Excavation et terrassement
+  {volet:"Excavation et terrassement", prenom:"", entreprise:"", courriel:"",
+   couvre:"l'excavation, le remblai et le terrassement",
+   notes:"Le drain français et le remblai compris, selon le plan."},
+  {volet:"Excavation et granulats", prenom:"", entreprise:"", courriel:"",
+   couvre:"les granulats",
+   notes:"La pierre nette, le gravier et le sable, livrés."},
+  {volet:"Champ d'épuration — matériel et livraison", prenom:"", entreprise:"", courriel:"",
+   couvre:"le matériel du champ d'épuration, livré",
+   notes:"Selon l'étude de caractérisation du sol, jointe au plan.", option:true},
+  {volet:"Fosse septique", prenom:"", entreprise:"", courriel:"",
+   couvre:"la fosse septique",
+   notes:"Le modèle selon l'étude de caractérisation du sol.", option:true},
+  {volet:"Puits artésien", prenom:"", entreprise:"", courriel:"",
+   couvre:"le puits artésien",
+   notes:"Souvent au budget : le décider avant de le demander.", option:true},
+
+  // 2. Fondation
+  {volet:"Coffrage et fondation", prenom:"", entreprise:"", courriel:"",
+   couvre:"le coffrage et la fondation",
+   notes:"Les semelles et les murs : coffrage, armature et béton. Le goudron des murs a son volet."},
+  {volet:"Pompe à béton", prenom:"", entreprise:"", courriel:"",
+   couvre:"le pompage du béton (taux horaire et minimum)",
+   notes:"Son prix tient en deux chiffres : un taux horaire et un minimum facturable."},
+  {volet:"Finition de béton", prenom:"", entreprise:"", courriel:"",
+   couvre:"la finition des dalles",
+   notes:"Les dalles du sous-sol, du garage et des galeries, selon le plan."},
+  {volet:"Goudron des murs de fondation", prenom:"", entreprise:"", courriel:"",
+   couvre:"le goudron des murs de fondation",
+   notes:""},
+
+  // 3. Structure et charpente
+  {volet:"Matériaux de charpente", prenom:"", entreprise:"", courriel:"",
+   couvre:"les matériaux de la charpente",
+   notes:"Après le métré seulement, sur ses quantités : une demande de soumission, jamais une commande. La liste porte ses quantités.", option:"après le métré"},
+  {volet:"Fermes et poutrelles", prenom:"", entreprise:"", courriel:"",
+   couvre:"les fermes de toit et les poutrelles de plancher",
+   notes:"Le plan suffit : les calculs sont au fournisseur et à son ingénieur. Ses plans d'atelier scellés viennent à la commande, pas à la soumission."},
+  {volet:"Bois — pruche", prenom:"", entreprise:"", courriel:"",
+   couvre:"la pruche et les poutres décoratives",
+   notes:"Une scierie ne lit pas toujours un plan : les quantités et les longueurs de chaque pièce.", option:true},
+  {volet:"Recouvrement d'acier du fascia", prenom:"", entreprise:"", courriel:"",
+   couvre:"le recouvrement d'acier du fascia",
+   notes:""},
+  {volet:"Main-d'œuvre de charpente", prenom:"", entreprise:"", courriel:"",
+   couvre:"la main-d'œuvre de la charpente",
+   notes:"Seulement si l'entreprise ne fait pas sa charpente elle-même.", option:"si l'entreprise ne la fait pas"},
+
+  // 4. Toiture
+  {volet:"Toiture", prenom:"", entreprise:"", courriel:"",
+   couvre:"la toiture",
+   notes:"Le bardeau, et le toit plat s'il y en a un : son procédé de pose se précise."},
+  {volet:"Tôle de toiture", prenom:"", entreprise:"", courriel:"",
+   couvre:"la tôle de la toiture",
+   notes:"La matière seule, ou posée : le préciser au fournisseur.", option:true},
+
+  // 5. Portes et fenetres
+  {volet:"Portes et fenêtres", prenom:"", entreprise:"", courriel:"",
+   couvre:"les portes et les fenêtres",
+   notes:"Selon le tableau des ouvertures du plan."},
+  {volet:"Porte de garage", prenom:"", entreprise:"", courriel:"",
+   couvre:"la porte de garage",
+   notes:"", option:true},
+
+  // 6. Plomberie
+  {volet:"Plomberie", prenom:"", entreprise:"", courriel:"",
+   couvre:"la plomberie",
+   notes:""},
+  {volet:"Traitement de l'eau", prenom:"", entreprise:"", courriel:"",
+   couvre:"le traitement de l'eau",
+   notes:"Un puits au plan : l'analyse de l'eau dit ce qu'il faut.", option:true},
+
+  // 7. Electricite
+  {volet:"Électricité", prenom:"", entreprise:"", courriel:"",
+   couvre:"l'électricité, le temporaire compris",
+   notes:"Le temporaire, dans chaque demande à l'électricien."},
+
+  // 8. Ventilation et chauffage
+  {volet:"Ventilation et système central", prenom:"", entreprise:"", courriel:"",
+   couvre:"la ventilation et l'échangeur d'air",
+   notes:""},
+  {volet:"Thermopompe centrale", prenom:"", entreprise:"", courriel:"",
+   couvre:"la thermopompe centrale",
+   notes:"", option:true},
+
+  // 9. Isolation
+  {volet:"Isolation", prenom:"", entreprise:"", courriel:"",
+   couvre:"l'isolation",
+   notes:"Selon les valeurs R du plan."},
+
+  // 10. Finition interieure
+  {volet:"Finition intérieure et escalier", prenom:"", entreprise:"", courriel:"",
+   couvre:"la finition intérieure et l'escalier",
+   notes:"Les portes du mur mitoyen, entre le garage et la maison : coupe-feu, selon le plan et le Code."},
+  {volet:"Matériaux de finition intérieure", prenom:"", entreprise:"", courriel:"",
+   couvre:"les matériaux de finition intérieure",
+   notes:"Une liste de matériaux, tirée du métré : elle porte ses quantités.", option:"après le métré"},
+  {volet:"Foyer", prenom:"", entreprise:"", courriel:"",
+   couvre:"le foyer",
+   notes:"", option:true},
+  {volet:"Maçonnerie — façade de foyer", prenom:"", entreprise:"", courriel:"",
+   couvre:"la façade de maçonnerie du foyer",
+   notes:"", option:true},
+
+  // 10A. Gypse, joints et peinture
+  {volet:"Pose de gypse", prenom:"", entreprise:"", courriel:"",
+   couvre:"la pose du gypse",
+   notes:"Un sous-traitant : sa demande se fait sur le plan, sans quantités."},
+  {volet:"Joints de gypse", prenom:"", entreprise:"", courriel:"",
+   couvre:"les joints de gypse",
+   notes:""},
+  {volet:"Matériaux de gypse", prenom:"", entreprise:"", courriel:"",
+   couvre:"les matériaux de gypse",
+   notes:"Une liste de matériaux, tirée du métré : elle porte ses quantités.", option:"après le métré"},
+  {volet:"Peinture", prenom:"", entreprise:"", courriel:"",
+   couvre:"la peinture intérieure",
+   notes:""},
+
+  // 11. Finition exterieure
+  {volet:"Revêtement extérieur", prenom:"", entreprise:"", courriel:"",
+   couvre:"le revêtement extérieur",
+   notes:"Une option de revêtement se chiffre à part.", option:"après le métré"},
+  {volet:"Revêtement de bois", prenom:"", entreprise:"", courriel:"",
+   couvre:"le revêtement de bois",
+   notes:"", option:true},
+  {volet:"Maçonnerie", prenom:"", entreprise:"", courriel:"",
+   couvre:"la maçonnerie, pose comprise",
+   notes:"La fourniture et la pose ensemble.", option:true},
+  {volet:"Gouttières", prenom:"", entreprise:"", courriel:"",
+   couvre:"les gouttières",
+   notes:""},
+  {volet:"Rampes et garde-corps", prenom:"", entreprise:"", courriel:"",
+   couvre:"les rampes et les garde-corps",
+   notes:"Conformes au Code."}
+  // 12. Professionnels et divers : pas de demande d'office ; au cas par cas. Un mandat de professionnel n'est pas une
+  //     demande de prix. 13. Garanties et assurances : aucune demande de prix.
+];
+
+const actifs  = VOLETS.map(v=>!v.option);
+const travaux = VOLETS.map(v=>v.couvre);
+
+function P(){
+  return {
+    projet:   val('f-projet'),
+    chantier: val('f-chantier'),
+    debut:    val('f-debut'),
+    tutoyer:  document.getElementById('f-tutoyer').checked
+  };
+}
+function val(id){ return document.getElementById(id).value.trim(); }
+
+// L'objet du module Demandes de prix d'EG : « Demande de prix — <projet> — <corps de metier> ».
+function objet(i){
+  return 'Demande de prix — ' + (P().projet || '[Projet]') + ' — ' + VOLETS[i].volet;
+}
+
+// Le courriel court, mot pour mot (le meme que Gabaritcourriel.md et le module Demandes de prix d'EG) :
+// « Bonjour [prénom], Pouvez-vous nous donner votre prix pour [le travail ou le produit] au [chantier en quelques
+// mots] ? Le plan est joint. Début des travaux vers [date] ; votre prix en PDF joint, svp. Merci. »
+function texte(i){
+  const p = P(), v = VOLETS[i], tu = p.tutoyer;
+  return `Bonjour${v.prenom ? ' ' + v.prenom : ''},
+
+${tu ? 'Peux-tu nous donner ton prix' : 'Pouvez-vous nous donner votre prix'} pour ${travaux[i] || '[le travail ou le produit]'} ${auLieu(p.chantier)} ? Le plan est joint. Début des travaux vers ${p.debut || '[date]'} ; ${tu ? 'ton' : 'votre'} prix en PDF joint, svp.
+
+Merci.`;
+}
+function corps(i){ return texte(i) + '\n\n' + sig(); }
+
+// Les mots du courriel, la signature a part : 40 au plus.
+function auLieu(c){ c = (c || '').trim(); if (!c) return 'au [chantier en quelques mots]'; return /^(à|au|aux|en|dans|sur|chez)\s/i.test(c) ? c : 'au ' + c; }  // « au » seulement si le chantier ne commence pas déjà par une préposition
+function mots(t){ t = t.replace(/\d(?:[^\S\n]\d{3})+(?!\d)/g, m => m.replace(/[^\S\n]/g, '')); return t.split(/\s+/).filter(w => /[0-9A-Za-zÀ-ÿ]/.test(w)).length; }  // « 1 234 567 » compte pour un, comme le script et EG
+
+function rendre(){
+  const c = document.getElementById('volets');
+  c.innerHTML = '';
+  VOLETS.forEach((v,i)=>{
+    const el = document.createElement('div');
+    el.className = 'volet' + (actifs[i] ? '' : ' off');
+    el.innerHTML = `
+      <div class="vhead">
+        <input type="checkbox" ${actifs[i]?'checked':''} onchange="bascule(${i},this.checked)" aria-label="Inclure ${escape_(v.volet)} — ${escape_(v.entreprise)}">
+        <div>
+          <div class="vtitle">${i+1}. ${escape_(v.volet)}${v.option ? '<span class="opt">' + escape_(v.option === true ? 'si le plan en montre' : v.option) + '</span>' : ''}</div>
+          <div class="vmeta">${escape_([v.prenom, v.entreprise].filter(Boolean).join(' — ') || 'Contact général')} · ${escape_(v.courriel || 'sans adresse')}</div>
+        </div>
+        <div class="vactions">
+          <button class="small" onclick="copier(${i})">Copier le courriel</button>
+          <button class="small primary" onclick="outlook(${i})">Ouvrir dans Outlook</button>
+        </div>
+      </div>
+      <div class="vbody">
+        ${v.notes ? `<p class="avoir"><strong>À savoir</strong> (ne part pas) : ${escape_(v.notes)}</p>` : ''}
+        <div class="subject"><strong>Objet :</strong> <span id="ob${i}"></span></div>
+        <label for="t${i}">Le travail ou le produit (il entre dans la phrase)</label>
+        <input type="text" id="t${i}" value="${escape_(travaux[i]).replace(/"/g,'&quot;')}" oninput="majTravail(${i},this.value)">
+        <div class="mots" id="mc${i}"></div>
+        <details style="margin-top:10px">
+          <summary>Aperçu du courriel complet</summary>
+          <pre class="preview" id="ap${i}"></pre>
+        </details>
+      </div>`;
+    c.appendChild(el);
+    majApercu(i);
+  });
+  const coches = actifs.filter(Boolean).length;
+  // Un volet sans adresse ne part chez personne : demande_soumission.py le
+  // saute (lire_volets filtre sur `courriel`). Le compte du bouton suit la
+  // même règle, sinon il promet un courriel de plus qu'il n'en sort.
+  const envoyables = VOLETS.filter((v,i)=>actifs[i] && v.courriel).length;
+  document.getElementById('count').textContent =
+    coches + ' / ' + VOLETS.length + ' volets sélectionnés'
+    + (envoyables < coches ? ' · ' + (coches - envoyables) + ' sans adresse' : '');
+  document.getElementById('btn-copier-tout').textContent =
+    'Copier les ' + envoyables + ' courriel' + (envoyables > 1 ? 's' : '');
+  document.getElementById('sig').textContent = sig();
+}
+
+function majApercu(i){
+  const o = document.getElementById('ob'+i), a = document.getElementById('ap'+i), m = document.getElementById('mc'+i);
+  if(o) o.textContent = objet(i);
+  if(a) a.textContent = corps(i);
+  if(m){
+    const n = mots(texte(i));
+    m.textContent = n + ' mots, la signature à part' + (n > 40 ? ' — plus de 40 : raccourcir le travail ou le chantier' : ' (40 au plus)');
+    m.className = 'mots' + (n > 40 ? ' trop' : '');
+  }
+}
+
+function escape_(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function majTravail(i,v){ travaux[i]=v; majApercu(i); }
+function majSignataire(v){ signataire = v; rendre(); }
+function bascule(i,v){ actifs[i]=v; rendre(); }
+function tout(){ actifs.fill(true); rendre(); }
+function rien(){ actifs.fill(false); rendre(); }
+
+function copier(i){
+  const t = `À : ${VOLETS[i].courriel}\nObjet : ${objet(i)}\n\n${corps(i)}`;
+  presse(t, 'Courriel « ' + VOLETS[i].volet + ' » copié — joignez le plan');
+}
+function copierTout(){
+  // Un volet coché mais sans adresse donnerait un bloc « À : » vide dans le
+  // presse-papier : le sauter, comme le fait demande_soumission.py.
+  const sel = VOLETS.map((v,i)=>i).filter(i=>actifs[i] && VOLETS[i].courriel);
+  if(!sel.length) return toast('Aucun volet sélectionné avec une adresse');
+  const t = sel.map(i =>
+    `${'='.repeat(70)}\nÀ : ${VOLETS[i].courriel}\nObjet : ${objet(i)}\n${'='.repeat(70)}\n\n${corps(i)}`
+  ).join('\n\n\n');
+  presse(t, sel.length + ' courriels copiés — un courriel par fournisseur, le plan joint à chacun');
+}
+function outlook(i){
+  if(!VOLETS[i].courriel) return toast('Aucune adresse ici : voir la note du volet');
+  const url = 'mailto:' + encodeURIComponent(VOLETS[i].courriel)
+            + '?subject=' + encodeURIComponent(objet(i))
+            + '&body=' + encodeURIComponent(corps(i));
+  window.location.href = url;
+}
+function presse(t,msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast(msg)).catch(()=>fallback(t,msg));
+  } else fallback(t,msg);
+}
+function fallback(t,msg){
+  const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta);
+  ta.select(); try{document.execCommand('copy'); toast(msg);}catch(e){toast('Copie impossible');}
+  document.body.removeChild(ta);
+}
+let tt;
+function toast(m){
+  const el=document.getElementById('toast'); el.textContent=m; el.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),2600);
+}
+
+// La cle d'un volet : son nom et son entreprise (deux fournisseurs peuvent partager un volet).
+function cle(v){ return v.volet + ' | ' + v.entreprise; }
+
+// Enregistre l'etat pour que Claude le relise, sans qu'il ait a deviner ou chercher. Chaque volet porte son NOM, son
+// entreprise et son courriel : l'ordre du tableau n'a plus d'importance. Le nom du fichier est FIXE.
+async function enregistrerPourClaude(){
+  const data = {
+    version: 2,
+    signataire,
+    enregistre: new Date().toLocaleString('fr-CA'),
+    projet: P(),
+    volets: VOLETS.map((v,i)=>({
+      n: i+1,
+      volet: v.volet,
+      entreprise: v.entreprise,
+      courriel: v.courriel,
+      coche: !!actifs[i],
+      travail: travaux[i],
+      texte: texte(i)
+    }))
+  };
+  const txt = JSON.stringify(data, null, 2);
+  const nom = 'generateur-pour-claude.json';
+  if (window.showSaveFilePicker) {
+    try {
+      const h = await window.showSaveFilePicker({
+        suggestedName: nom,
+        types: [{description: 'JSON', accept: {'application/json': ['.json']}}]
+      });
+      const w = await h.createWritable();
+      await w.write(txt);
+      await w.close();
+      return toast('Enregistré — Claude peut le lire');
+    } catch(e) {
+      if (e && e.name === 'AbortError') return toast('Enregistrement annulé');
+      // Tout autre echec (file:// refuse parfois l'API) : on telecharge.
+    }
+  }
+  const blob = new Blob([txt], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nom;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Enregistré dans Téléchargements');
+}
+
+// L'export porte la version 2 : chaque volet par sa cle (son nom et son entreprise), jamais par sa place.
+// Une configuration d'une version anterieure (des tableaux par place) ne reprend que le projet.
+function exporter(){
+  const data = {version: 2, projet: P(),
+    volets: VOLETS.map((v,i)=>({cle: cle(v), coche: !!actifs[i], travail: travaux[i]}))};
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'demande-de-prix-' + (val('f-projet')||'projet').replace(/[^\w\-]+/g,'-').toLowerCase() + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+  toast('Configuration exportée');
+}
+function importer(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    try{
+      const d = JSON.parse(r.result);
+      if(d.projet){
+        document.getElementById('f-projet').value   = d.projet.projet || '';
+        document.getElementById('f-chantier').value = d.projet.chantier || '';
+        document.getElementById('f-debut').value    = d.projet.debut || '';
+        document.getElementById('f-tutoyer').checked = !!d.projet.tutoyer;
+      }
+      if(d.version === 2 && Array.isArray(d.volets)){
+        const par = new Map(d.volets.map(x=>[x.cle, x]));
+        VOLETS.forEach((v,i)=>{
+          const x = par.get(cle(v)); if(!x) return;
+          actifs[i] = !!x.coche;
+          if(typeof x.travail === 'string' && x.travail) travaux[i] = x.travail;
+        });
+        rendre(); toast('Configuration chargée');
+      } else {
+        rendre(); toast('Configuration d\'une version antérieure : le projet seulement');
+      }
+    }catch(err){ toast('Fichier illisible'); }
+  };
+  r.readAsText(f); e.target.value='';
+}
+
+['f-projet','f-chantier','f-debut'].forEach(id=>
+  document.getElementById(id).addEventListener('input', rendre));
+document.getElementById('f-tutoyer').addEventListener('change', rendre);
+document.getElementById('entreprise').textContent = ENTREPRISE;
+rendre();
+</script>
+</body>
+</html>

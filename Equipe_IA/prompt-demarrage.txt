@@ -1,0 +1,46 @@
+> Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI.
+
+lis et suis DEMARRER.md
+
+---------------------------------------------------------------------------
+  Copiez la ligne ci-dessus dans Claude Code, ouvert dans ce dossier,
+  pour démarrer une séance sur une trousse DÉJÀ installée.
+  Une installation neuve, elle, se fait par INSTALLER.md, et lui seul :
+  lancez Adjointe.bat (il ouvre l'installation tant que le profil de
+  l'entreprise reste à remplir), ou écrivez « lis et suis INSTALLER.md ».
+  Une fois l'équipe en place sur le poste, tapez plutôt  /matin
+---------------------------------------------------------------------------
+
+Ce que cette ligne déclenche, sans avoir à le redemander :
+
+  0. Le profil de l'entreprise vérifié : s'il reste à remplir, Claude
+     s'arrête et passe à INSTALLER.md
+  1. Vérification de l'environnement (Outlook lancé, MAPI, les comptes du poste)
+  2. Mesure de la boîte
+  3. Lecture de JOURNAL.md — où on en était, ce qui restait ouvert
+  4. Lecture des messages récents
+  5. Un résumé court : ce qui attend une réponse, et ce qui est attendu de vous
+
+Puis Claude s'arrête et attend. Il ne déplace rien et ne crée rien tant que
+vous ne l'avez pas demandé. Il n'envoie jamais : il prépare le brouillon, et
+c'est vous qui cliquez « Envoyer » dans Outlook.
+
+En fin de séance, il tient le journal tout seul.
+
+---------------------------------------------------------------------------
+  Le travail du jour — à écrire à la suite, si vous en avez un
+---------------------------------------------------------------------------
+
+Exemples de ce qui peut suivre la ligne de démarrage :
+
+  Ensuite, le travail du jour : prépare les demandes de prix pour le projet
+  Client Exemple. Ouvre-lui d'abord un dossier de projet.
+
+  Ensuite : réponds à Fournisseur Exemple inc. sur sa soumission S-0001 — il
+  y manque le prix de la pose. Montre-moi le brouillon.
+
+  Ensuite : relance Client Exemple sur les factures échues. Vérifie d'abord
+  dans les Éléments envoyés qu'elles ont bien été transmises.
+
+  Ensuite : fais le tour de ce qui attend une réponse depuis plus d'une
+  semaine, et propose-moi un brouillon pour chacun.

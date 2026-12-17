@@ -1,0 +1,39 @@
+# Extras du chantier — TOUJOURS dans Entrepreneur Général
+
+> Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI. L'auteur de la trousse n'est pas l'entreprise que l'équipe sert : son
+> nom, ses personnes et ses postes se lisent dans `profil_entreprise.json`, et nulle part ailleurs.
+
+**Un extra, sa main-d'œuvre et son matériel vont TOUJOURS au module Extras d'Entrepreneur Général** (Comptabilité ›
+Extras), jamais dans un classeur Excel. Le Responsable de chantier dit les heures et le matériel de chaque extra. Un
+classeur d'extras déjà dans ce dossier reste en place comme pièce, et ne reçoit plus rien.
+
+## Qui fait quoi
+
+La seule source : `Equipe_IA\Clara\qui_fait_quoi.md`. En bref :
+
+- **Éric** (le comptable des projets) : le seul écrivain du module Extras au jeton — les postes, les questions, le
+  bilan, « approuvé » sur l'accord écrit du client, les écarts entre les soumissions et les factures, et la présentation
+  au client, qu'il prépare (`Equipe_IA\scripts\presentation.py`) ; une personne peut aussi écrire dans la page. Ses
+  contrôles du module, en lecture seule, chantier par chantier : `audit_factures_extra.py` (chaque facture extra comptée
+  une fois), `heures_extra_audit.py` (chaque heure « e » du Bon de travail comptée une fois), `calc_bilan.py` (le prix
+  ajusté, contre le dernier bilan envoyé), `postes_lignes.py` (chaque poste compté une fois au prix ajusté) et
+  `analyses_postes.py` (l'analyse « poste par poste » à jour).
+- **Le Responsable de chantier** : les heures et le matériel de chaque extra ; les gars les écrivent dans la
+  « Description de l'extra » de la Feuille de temps du Bon de travail, qui vaut trace écrite.
+- **Le Dirigeant** : le prix de l'extra (le client et son contrat), la Modification au contrat ; il remet la
+  présentation au client et pose « présenté au client » à la page.
+- **Clara** : le côté technique, compris au contrat ou non, d'après la révision du plan du contrat signé (jamais une
+  révision plus récente : c'est elle qui fait naître un extra).
+- **Mathieu** (l'Estimateur) : les quantités d'un extra qui en demande, par un métré partiel à part, sans prix ; Éric
+  les reporte au poste.
+- **La Comptabilité** : la main-d'œuvre qu'elle entre (les heures « e » de la Feuille de temps) ; l'argent.
+
+## Ce dossier
+
+Il garde les pièces d'un extra, un sous-dossier par extra (`NN - Nom court`, puis `NN - Nom court - approuve
+AAAA-MM-JJ`) : le `00 - Sommaire de l'extra.md`, le devis, les courriels `.msg`, la Modification signée. La facture reçue
+d'un extra va au `07. Facture\SECTION N` et dans la base, par Éric, jamais ici, avec le nom de l'extra
+(`compta_base.py inscrire --extra "Nom de l'extra"`, le nom du poste au module, jamais « oui ») ; si elle est le coûtant
+d'un poste à prix fixé, elle se lie à ce poste au module, sinon elle se présenterait deux fois. Aucun prix inventé ;
+l'accord du client se cite mot pour mot, son courriel vérifié d'abord (`Equipe_IA\CLAUDE.md`, la vérification des
+courriels reçus).

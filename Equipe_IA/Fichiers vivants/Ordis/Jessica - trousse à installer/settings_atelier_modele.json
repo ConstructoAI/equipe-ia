@@ -1,0 +1,24 @@
+{
+  "env": {
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B -c \"import os,runpy,sys;e=os.environ;r=e.get('EQUIPE_IA') or (e.get('TROUSSE') and os.path.join(e['TROUSSE'],'..'));f=r and os.path.join(r,'scripts','onglet.py');sys.argv=['onglet.py','dessinateur'];f and os.path.isfile(f) and runpy.run_path(f,run_name='__main__')\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "mcp__claude_ai_Entrepreneur-general_MCP",
+      "mcp__claude_ai_Microsoft_365"
+    ]
+  }
+}

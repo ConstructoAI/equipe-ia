@@ -1,0 +1,120 @@
+# [ À REMPLIR — Nom du client ] — [ Type de projet ], [ Ville ]
+
+> Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI. L'auteur de la trousse n'est pas l'entreprise que l'équipe sert : son
+> nom, ses personnes et ses postes se lisent dans `profil_entreprise.json`, et nulle part ailleurs.
+
+Dossier client de l'entreprise (son nom, sa licence RBQ et ses signataires : le profil de l'entreprise,
+`Equipe_IA\profil_entreprise.json`).
+
+| | |
+|---|---|
+| Interlocuteur | [ À REMPLIR — qui mène le dossier : la carte du CRM ] |
+| Signataire des soumissions | le Dirigeant (profil de l'entreprise) : il signe les contrats et les Modifications |
+| Client | [ À REMPLIR ] |
+| Bâtiment | [ À REMPLIR — adresse, ville, numéro de lot ] |
+| Concepteur | [ À REMPLIR — nom, titre, ordre professionnel ] |
+
+---
+
+## État du dossier
+
+L'état complet et à jour est dans le fichier vivant, importé ici automatiquement :
+
+@fichier_vivant_projet.md
+
+---
+
+## Comment travailler sur ce dossier
+
+- **Le fichier vivant fait autorité.** Prix, scope, décisions : ce qui y est écrit prime sur
+  toute reconstitution. S'il contredit un document du dossier, signaler l'écart — ne pas
+  trancher seul.
+- **Les prix verrouillés sont verrouillés.** Si un calcul donne autre chose, c'est un drapeau
+  à lever, pas un prix à corriger.
+- **Ne jamais inventer un prix unitaire ni une quantité.** Les postes marqués « à valider » le
+  sont vraiment. Une addition parfaite de chiffres croches donne une soumission croche.
+- **Toujours nommer l'incertitude.** Distinguer ce qui est ancré à du réel (soumission
+  fournisseur, prix d'un projet passé) de ce qui est estimé.
+- **Citer la source de chaque chiffre** : la page du plan, la soumission, le courriel. Un
+  chiffre sans source ne se recopie pas dans un bon de commande.
+- Français québécois · dollars canadiens · TPS 5 %, TVQ 9,975 %.
+- ⚠️ **Aucun prix budgétaire tant que les soumissions des sous-traitants ne sont pas
+  rentrées.** Un prix au pi² inventé maintenant ne sert qu'à devenir une fausse ancre dans
+  la tête de tout le monde. Ce qu'on produit, c'est l'information : le plan analysé, la
+  soumission remplie de son contenu, et la liste des manques à envoyer pour obtenir de
+  vrais prix.
+
+### La soumission
+
+La soumission de ce dossier **est dans Entrepreneur Général**, le logiciel de l'entreprise (son adresse : le profil de
+l'entreprise, « logiciel ») : la page `/soumission/`, ses données dans la base. Le bordereau du module Métré y va aussi.
+Le calendrier du chantier est la page `/calendrier`, les factures reçues la page `/comptabilite/`.
+
+**Ni classeur Excel ni échéancier HTML** : ne créer ni classeur, ni `template.html`, ni `ECHEANCIER_*.html`, et ne pas
+inventer d'autre gabarit. Restent au disque : `02. Soumissions fournisseurs` (les soumissions reçues des fournisseurs) et
+`08. Acompte client`.
+
+### Les documents remis à l'extérieur
+
+Ils prennent la présentation de l'entreprise, `Equipe_IA\scripts\presentation.py` : son logo, ses couleurs ; apostrophes
+droites.
+
+### Structure du dossier
+
+`01. Plans` · `02. Soumissions fournisseurs` · `03. Soumission Client` · `04. Contrat` ·
+`05. Communication` · `06. Échéancier sous-traitant` · `07. Facture` · `08. Acompte client`
+
+`02. Soumissions fournisseurs` et `07. Facture` portent chacun les **14 sous-dossiers de
+section**, de `SECTION 1 — EXCAVATION ET TERRASSEMENT` à `SECTION 13 — GARANTIES ET
+ASSURANCES`, avec `SECTION 10A — GYPSE, JOINTS ET PEINTURE` intercalée. `04. Contrat\Extras` porte le `CLAUDE.md` des
+extras : un extra se tient TOUJOURS au module Extras d'Entrepreneur Général, jamais dans un classeur.
+
+### Le .bat du dossier, et la chargée de projet
+
+`Emails_Fournisseurs.bat`, par double-clic : la pipeline en 5 étapes — préparation, analyse du plan, résumé, liste des
+manques, demandes de prix. C'est lui qui produit.
+
+**Le pilotage du dossier ne se lance pas d'ici** : c'est **Clara, la chargée de projet** — une seule pour tous les
+dossiers —, que lance `Equipe_IA\Chargé de projet.bat`. On lui nomme ce dossier : elle lit le profil métier, le résumé
+et le fichier vivant, puis tient ce dernier à jour.
+
+### Les courriels de demande de prix
+
+Le choix 4 d'`Emails_Fournisseurs.bat` fonctionne **en deux passages** :
+
+1. **Premier passage** — il écrit `Gabarits_demandes_de_prix.txt` dans ce dossier : les courriels **complets**, un par
+   corps de métier, déjà remplis avec le vrai projet, le lieu et le début des travaux (demandés au lancement) et la
+   signature (le Dirigeant par défaut ; le script demande qui signe quand le profil de l'entreprise en donne
+   plusieurs) : le courriel court, 40 mots au plus, sans les notes. Le fichier s'ouvre dans le Bloc-notes : la personne
+   qui signe corrige ce qu'elle veut — adresses, lieu, formules d'appel.
+2. **Second passage** — les brouillons Outlook sortent de ce fichier **mot pour mot**. Rien ne s'envoie : tout courriel
+   de l'équipe IA reste en brouillon, et la personne dont c'est la boîte le relit dans Outlook, puis clique « Envoyer ».
+
+Ce `.txt` **n'est jamais réécrit** par-dessus les corrections. Pour repartir d'un texte neuf,
+`gabarits_projet.py … --forcer`, qui met l'ancien de côté au lieu de le perdre. Dedans, `SAUTER : oui` écarte un
+fournisseur sans supprimer son bloc ; une adresse sur la ligne `A :`, avec `SAUTER : non`, active un volet qui n'en
+avait pas. `[Pièce jointe]` est le seul crochet qui reste : il se remplit à l'envoi, avec les plans choisis à ce
+moment-là.
+
+⚠️ Ne pas confondre avec le `Gabarits_demandes_de_prix.md` d'`Equipe_IA` : le catalogue des gabarits, régénéré, qu'on
+ne modifie pas.
+
+⚠️ Le `.txt` est **en CRLF**, volontairement, et il porte les accents. Ne jamais le réécrire avec `sed` sous Git Bash :
+il écrase les fins de ligne CRLF en silence ; passer par l'outil d'édition.
+
+---
+
+### Les courriels, PDF et autres fichiers — aussi dans la base
+
+Tout courriel, PDF et autre fichier du chantier va **aussi** dans la base ; la copie du dossier reste telle quelle. Les
+pièces d'une demande de prix et d'une facture y partent toutes seules (`demandes_base.py`, `compta_base.py`), et toute
+demande de prix envoyée s'inscrit au module `/demandes/`. Le plan à jour pour la construction, les détails techniques et
+le permis vont au module Documents d'Entrepreneur Général (Eve, `documents_base.py` ; la dernière révision seulement,
+jamais un prix ni un plan « pour approbation »). Les autres courriels et PDF restent en copie locale. Les règles et
+l'état exact : `Equipe_IA\CLAUDE.md`.
+
+
+## Fin de session
+
+Avant de terminer, proposer la mise à jour de `fichier_vivant_projet.md` : ce qui a changé, ce
+qui s'est décidé, ce qui reste à valider — et ajouter une ligne à l'**Historique** avec la date.

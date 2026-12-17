@@ -1,0 +1,163 @@
+{
+  "_lisez_moi": [
+    "Le profil de l'entreprise : le SEUL fichier a remplir pour brancher l'equipe IA (voir INSTALLER.md).",
+    "Eve le remplit avec le Repondant a la premiere seance, puis met 'a_remplir' a false.",
+    "Aucun secret ici : le jeton d'Eve va dans acces_base.env, jamais dans ce fichier.",
+    "Les valeurs ci-dessous sont un exemple fictif : remplacez-les toutes.",
+    "Verifier le profil : python scripts/entreprise.py --verifier"
+  ],
+  "a_remplir": true,
+
+  "entreprise": {
+    "nom": "Construction Exemple inc.",
+    "nom_court": "Construction Exemple",
+    "metier": "entrepreneur general en construction residentielle",
+    "ville": "Ville",
+    "adresse": "",
+    "_aide_adresse": "L'adresse de l'entreprise, sur une ligne : elle sert aux signatures des courriels et a l'en-tete des documents remis au client.",
+    "licence_rbq": "",
+    "accreditation_gcr": "",
+    "telephone": "450 555-0100",
+    "courriel": "",
+    "_aide_courriel": "Le courriel general de l'entreprise, s'il y en a un (info@...).",
+    "domaine_courriel": "exemple.ca",
+    "microsoft365": {
+      "_aide": "Pour le lien OneDrive des pieces : le locataire (exemple pour exemple-my.sharepoint.com), le compte dont le OneDrive porte le dossier partage, et le nom de ce dossier sous Documents.",
+      "locataire": "exemple",
+      "proprietaire_du_partage": "prenom2@exemple.ca",
+      "dossier_partage": "General"
+    }
+  },
+
+  "logiciel": {
+    "_aide": "Entrepreneur General : l'adresse de l'entreprise dans le logiciel et son serveur MCP.",
+    "adresse": "https://entrepreneur-general.ca",
+    "serveur_mcp": "https://mcp.entrepreneur-general.ca/mcp"
+  },
+
+  "racine_la_plus_longue": 100,
+  "_aide_racine_la_plus_longue": "Le nombre de caracteres de la plus longue racine du dossier partage, parmi tous les postes, avant le nom d'un dossier de projet. Les outils refusent un nom de fichier qui ferait depasser 259 caracteres sur ce poste-la.",
+  "lecteur_partage": "",
+  "_aide_lecteur_partage": "Facultatif : la lettre d'un lecteur court (M, par exemple) qui mene au dossier partage, si les postes en ont un.",
+
+  "couleurs": { "principale": "", "accent": "" },
+  "_aide_couleurs": "Facultatif : les deux couleurs de l'entreprise pour les documents remis a l'exterieur (bilan, releve), en #rrggbb : 'principale' pour les titres, les filets et les en-tetes ; 'accent' pour les liseres. Vides : la palette de la trousse (brun et or).",
+
+  "plateformes_soumissions": [],
+  "_aide_plateformes_soumissions": "Les domaines des plateformes par lesquelles des fournisseurs de l'entreprise envoient leurs soumissions. Un courriel venu de l'une d'elles est a verifier, jamais suspect pour ce seul motif ; le document qui n'arrive que par un lien ne s'ouvre pas : on demande le PDF joint.",
+
+  "courriels_generiques": [],
+
+  "autonomie": false,
+  "_aide_autonomie": "Faux par defaut : chaque session de l'equipe demande la permission avant un geste sensible (Claude Code). Vrai : les sessions s'ouvrent sans demande de permission (--dangerously-skip-permissions) et l'equipe travaille seule, dans les regles de CLAUDE.md (brouillons seulement, 85 %, hors de portee). A mettre a true SEULEMENT apres le oui explicite du Repondant (INSTALLER.md, etape 7). Un poste peut avoir sa propre cle \"autonomie\" (true ou false), qui l'emporte pour lui. Le reveil et la reprise du Serveur local demandent l'autonomie.",
+  "_aide_courriels_generiques": "Les adresses que plusieurs fournisseurs partagent (une plateforme de soumissions, un service commun) : elles ne prouvent pas que deux fiches du carnet sont la meme entreprise.",
+
+  "personnes": [
+    {
+      "cle": "repondant",
+      "role": "repondant",
+      "_aide": "Le Repondant : il repond de l'equipe IA, tient le suivi de projet, confirme ce qui est sous 85 %.",
+      "prenom": "Prenom1",
+      "nom": "Exemple",
+      "titre": "Titre a remplir",
+      "courriel": "prenom1@exemple.ca",
+      "telephone": ""
+    },
+    {
+      "cle": "dirigeant",
+      "role": "dirigeant",
+      "_aide": "Le Dirigeant : la relation avec le client, le prix au client.",
+      "prenom": "Prenom2",
+      "nom": "Exemple",
+      "titre": "Titre a remplir",
+      "courriel": "prenom2@exemple.ca",
+      "telephone": ""
+    },
+    {
+      "cle": "comptabilite",
+      "role": "comptabilite",
+      "_aide": "La Comptabilite : l'argent ; elle decide ce qu'Eric prepare.",
+      "prenom": "Prenom3",
+      "nom": "Exemple",
+      "titre": "Titre a remplir",
+      "courriel": "comptabilite@exemple.ca",
+      "telephone": ""
+    },
+    {
+      "cle": "chantier",
+      "role": "chantier",
+      "_aide": "Le Responsable de chantier : le chantier et les employes.",
+      "prenom": "Prenom4",
+      "nom": "Exemple",
+      "titre": "Titre a remplir",
+      "courriel": "prenom4@exemple.ca",
+      "telephone": ""
+    }
+  ],
+
+  "postes": [
+    {
+      "cle": "repondant",
+      "_aide": "Un poste par ordinateur. 'cle' : un mot en minuscules, sans accent ; il nomme le journal du fil de ce poste. 'session_windows' : le nom de la session Windows (echo %USERNAME%), en minuscules. 'prefixe_fil' : deux lettres, uniques. 'boite_par_defaut' : la boite qu'Outlook sert d'abord sur ce poste ; 'autres_boites' : les autres boites qu'Outlook y sert, s'il y en a (une boite partagee, par exemple). 'sessions' (facultatif) : les sessions de l'equipe que ce poste ouvre avec Equipe IA.bat, parmi eve, clara, metreur, dessinateur, eric, ingenieur, avocat, notaire ; sans cette cle, les sessions de base (eve, clara, metreur, dessinateur, eric). Paul (ingenieur), Helene (avocat) et Gabriel (notaire) s'ouvrent sinon sur demande, par Eve. Eve s'ouvre toujours.",
+      "nom": "poste du Repondant",
+      "personne": "repondant",
+      "session_windows": "prenom1",
+      "prefixe_fil": "RE",
+      "boite_par_defaut": "prenom1@exemple.ca",
+      "autres_boites": [],
+      "veille": true,
+      "serveur_local": false
+    },
+    {
+      "cle": "dirigeant",
+      "nom": "poste du Dirigeant",
+      "personne": "dirigeant",
+      "session_windows": "prenom2",
+      "prefixe_fil": "DI",
+      "boite_par_defaut": "prenom2@exemple.ca",
+      "autres_boites": [],
+      "veille": true,
+      "serveur_local": false
+    },
+    {
+      "cle": "comptabilite",
+      "nom": "poste de la Comptabilite",
+      "personne": "comptabilite",
+      "session_windows": "prenom3",
+      "prefixe_fil": "CO",
+      "boite_par_defaut": "comptabilite@exemple.ca",
+      "autres_boites": [],
+      "veille": true,
+      "serveur_local": false
+    },
+    {
+      "cle": "chantier",
+      "nom": "poste du Responsable de chantier",
+      "personne": "chantier",
+      "session_windows": "prenom4",
+      "prefixe_fil": "CH",
+      "boite_par_defaut": "prenom4@exemple.ca",
+      "autres_boites": [],
+      "veille": true,
+      "serveur_local": false
+    }
+  ],
+
+  "_serveur_local_facultatif": {
+    "_aide": [
+      "Un Serveur local est l'ordinateur ou l'equipe complete reste ouverte. Il n'est pas necessaire : sans lui, ce qui lui revient va au poste du Repondant.",
+      "Pour en avoir un : 1) copier le bloc 'poste' ci-dessous dans la liste 'postes' ; 2) sur cet ordinateur, lancer : python scripts/poste_local.py --poser serveur ; 3) au poste de travail de la meme personne, ajouter \"sessions\": [\"eve\"] et mettre \"veille\": false : son Eve y travaille seule, la veille et l'equipe tournent au serveur ; 4) facultatif : le reveil du matin et la reprise apres un demarrage (Equipe IA - reveil.bat, Equipe IA - reprise.bat), par deux taches planifiees : INSTALLER.md, la marche du Serveur local."
+    ],
+    "poste": {
+      "cle": "serveur",
+      "nom": "Serveur local",
+      "personne": "repondant",
+      "session_windows": "",
+      "prefixe_fil": "SL",
+      "boite_par_defaut": "prenom1@exemple.ca",
+      "autres_boites": [],
+      "veille": true,
+      "serveur_local": true
+    }
+  }
+}

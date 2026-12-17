@@ -1,0 +1,83 @@
+================================================================================
+PDF_ORIGINE.txt — CORRESPONDANCE DES NOMS DE FICHIERS PDF
+================================================================================
+Dossier      : [ NNN. Nom du client (adresse, ville) ]
+Sous-dossier : 03. Soumission Client
+Projet       : [ clients — adresse — lot — type de bâtiment ]
+Entrepreneur : [ nom de l'entreprise — licence RBQ ]
+Écrit le     : [ AAAA-MM-JJ ], AVANT tout renommage
+Raison       : une fois renommés, plus rien ne dit quel plan est lequel.
+               Chaque analyse doit pouvoir citer sa source d'origine.
+================================================================================
+
+À REMPLIR AVANT DE LANCER Emails_Fournisseurs.bat (choix 1). L'étape de préparation
+renomme les PDF en 0(1).pdf, 0(2).pdf... et ce renommage est IRRÉVERSIBLE sans ce
+fichier.
+
+
+CORRESPONDANCE ANCIEN NOM  ->  NOUVEAU NOM
+--------------------------------------------------------------------------------
+
+0(1).pdf   <-   « [ nom d'origine du fichier ] »
+
+    Taille              : [ octets ]
+    Empreinte MD5       : [ md5 ]
+    Date de modification: [ AAAA-MM-JJ HH:MM:SS ] (heure locale)
+    Nombre de feuilles  : [ n ]
+    Texte extractible   : [ OUI / NON — si NON, OCR requis ]
+
+    Concepteur : [ nom, titre ]
+                 [ ordre professionnel ]
+                 [ adresse ]
+                 [ téléphone — courriel ]
+
+    Cartouche  : PROJET « [ ... ] » — DATE « [ ... ] »
+                 REVISION « [ ... ] » — ÉCHELLE [ ... ]
+
+    Contenu par feuille :
+      Feuille 1 (p.1) — [ ... ]
+      Feuille 2 (p.2) — [ ... ]
+
+    Provenance : [ d'où vient la copie, et MD5 vérifié contre l'original ]
+
+
+================================================================================
+NOTES DE VÉRIFICATION — À REMPLIR AVANT D'EXPLOITER LES ANALYSES
+================================================================================
+
+1. STATUT DU PLAN — utilisable pour estimer ? pour construire ?
+
+   Chercher dans le texte du PDF la mention :
+   « CES PLANS SONT POUR APPROBATION AU CLIENT SEULEMENT ET NE DOIVENT PAS
+     SERVIR À LA CONSTRUCTION NI POUR L'OBTENTION DU PERMIS DE CONSTRUCTION »
+
+   PRÉSENTE  -> le plan sert à estimer, JAMAIS à bâtir, et ne part jamais
+                chez un fournisseur.
+   ABSENTE   -> vérifier qu'il porte au contraire les notes générales de
+                construction. Attention : l'ABSENCE de la mention d'approbation
+                ne vaut PAS la présence d'une mention « pour construction ».
+                La municipalité, elle, exige l'étape « pour permis » ou
+                « pour construction » explicite.
+
+   Résultat de la vérification : [ ... ]
+
+2. NE PAS CONFONDRE deux jeux par ailleurs identiques.
+
+   Deux PDF peuvent porter le MÊME cartouche, la MÊME date et le MÊME numéro de
+   révision, et ne différer que par la mention d'approbation. L'indice « R01 »
+   dans le NOM du fichier ne prouve rien — il n'est pas dans le PDF.
+   Comparer les MD5 et la mention, jamais les noms.
+
+   Autres PDF du dossier : [ nom, taille, MD5, mention ]
+
+3. QUESTIONS DE RÉVISION OUVERTES — signaler, ne pas trancher.
+
+   Vérifier par recherche plein texte que le PDF au dossier contient bien les
+   modifications annoncées par le concepteur ou le client. Un cartouche
+   inchangé ne prouve rien dans les deux sens.
+
+   [ à documenter ]
+
+================================================================================
+FIN DU FICHIER
+================================================================================

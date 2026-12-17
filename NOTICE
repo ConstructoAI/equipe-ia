@@ -1,0 +1,17 @@
+Équipe IA — la trousse (version R261216)
+Copyright 2026 Sylvain Leduc - Constructo AI Inc.
+
+Ce produit est distribué sous la licence Apache, version 2.0 : voir le fichier LICENSE, ou
+http://www.apache.org/licenses/LICENSE-2.0
+
+Il comprend des éléments de tiers, chacun sous sa propre licence :
+
+- Les polices Barlow Condensed et JetBrains Mono, intégrées au menu et aux deux manuels :
+  SIL Open Font License 1.1 (Licences\OFL-BarlowCondensed.txt, Licences\OFL-JetBrainsMono.txt).
+- La police Share Tech, de la boîte à outils de Jessica :
+  SIL Open Font License 1.1 (Dessinateur\3_CONNAISSANCES\boite_a_outils\polices\OFL.txt).
+- model-viewer 3.5.0, de Google, dans la trousse de l'atelier de Jessica :
+  licence Apache 2.0 (Fichiers vivants\Ordis\Jessica - trousse à installer\model-viewer 3.5.0\LICENSE).
+
+Le nom et le logo de Constructo AI sont des marques de Constructo AI Inc. ; la licence Apache n'accorde aucun droit
+sur les marques (section 6).

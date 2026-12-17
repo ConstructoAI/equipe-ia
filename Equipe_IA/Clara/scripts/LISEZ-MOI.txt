@@ -1,0 +1,35 @@
+Les scripts de Clara (Equipe_IA\Clara\scripts). Chaque script dit son usage en tête (sa première docstring) ; une
+écriture se simule d'abord, puis --ecrire. Ils trouvent Equipe_IA\scripts et le Dossier Clients par chemins_clara.py,
+depuis leur propre emplacement : aucun lecteur ni chemin de poste n'y est écrit. Leur seul écrivain : la Clara du poste
+qui mène (qui_fait_quoi.md, § 2) ; extras_base.py est à Éric.
+
+Le fichier vivant et le Résumé du dossier
+controle_vivant.py       vérifie le fichier vivant d'un projet après une retouche : python scripts\controle_vivant.py "<dossier>"
+lecture_vivant.py        NE SE LANCE PAS : la bibliothèque de lecture du fichier vivant (resume_projet.py s'en sert)
+resume_projet.py         le Résumé du dossier (la carte du CRM), tiré du fichier vivant : les faits, l'aperçu, puis
+                         --verser --ecrire
+lire_onglet_resume.py    lit le Résumé en ligne (lecture seule), pour partir de lui avant d'en rédiger un nouveau
+pieces_pas_nommees.py    les pièces arrivées au 02, au 04 et au 05 que le fichier vivant ne nomme pas (lecture seule)
+recherche_points.sh      les fichiers et les dossiers changés depuis une heure, projet par projet (lecture seule)
+surveiller_projet.py     facultatif : un Monitor de ce qui bouge dans les projets suivis (lecture seule)
+
+Les demandes de prix
+courriels_fournisseurs.py  le choix 4 d'Emails_Fournisseurs.bat : « texte » (le courriel court), puis « brouillons »
+                         (le récapitulatif, puis --ecrire) ; rien ne part : les brouillons attendent dans Outlook
+liste_pieces_pdf.py      la liste des pièces d'une demande, en PDF (un fournisseur qui ne lit pas de plan)
+liste_gypse_pdf.py       la liste de gypse d'une demande, en PDF (un fournisseur de matériaux de gypse)
+alleger_plan.py          allège un jeu de plans vectoriel trop lourd pour un courriel (jamais un scan annoté)
+
+La soumission, les extras, le tableau de bord
+rapprochement_metre.py   le rapprochement ligne à ligne du métré et de la soumission (lecture seule) ; zéro manquante,
+                         sinon rien ne part
+extras_base.py           le module Extras d'Entrepreneur Général (Éric y écrit) : simulation, puis --ecrire
+carte_chantiers.py       la carte « chantiers » du tableau de bord (la Clara du poste qui mène) : lire, puis ecrire
+
+Le calendrier
+sections_operations.py   la section 3.xx des opérations : lister, poser (simulation), puis --ecrire
+lignes_operations.py     les lignes de « 3. Détails » reliées aux opérations du calendrier
+
+Divers
+imprimer_11x17.py        imprime un PDF en 11 x 17, paysage (pywin32, Pillow, PyMuPDF)
+chemins_clara.py         où sont les dossiers communs, vus d'un script de Clara (une bibliothèque)

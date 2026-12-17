@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "entrepreneur-general": {
+      "type": "http",
+      "url": "https://mcp.entrepreneur-general.ca/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EG_JETON}"
+      }
+    }
+  }
+}

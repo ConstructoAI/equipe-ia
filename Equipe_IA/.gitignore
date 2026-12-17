@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Ne jamais versionner de donnees de messagerie
+*.ost
+*.pst
+*.nst
+*.reg
+exports/
+*.msg
+*.eml
+
+# Secrets : le jeton d'Eve ne doit jamais entrer dans un depot ni dans une copie remise a quelqu'un.
+acces_base.env
+.env

@@ -1,0 +1,21 @@
+# Le zip de la trousse se publie en Release, pas dans le depot.
+/Equipe_IA.zip
+
+# Jamais un secret ni une donnee d'entreprise.
+acces_base.env
+.env
+*.reg
+*.ost
+*.pst
+*.msg
+*.eml
+settings.local.json
+
+# Ce qui se refait seul.
+__pycache__/
+*.py[cod]
+# Le modele de reglages d'un dossier de projet n'est pas un secret : il reste dans le depot.
+!Equipe_IA/modeles/gabarit_projet/03. Soumission Client/.claude/settings.local.json
+
+# Les visuels et les textes de publication (Facebook...) ne vont pas dans le depot.
+/Publication/

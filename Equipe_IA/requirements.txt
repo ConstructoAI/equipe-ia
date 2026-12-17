@@ -1,0 +1,27 @@
+# Equipe IA - les modules Python des outils d'Eve, de Clara, de Mathieu et d'Eric
+# Windows uniquement : MAPI/COM n'existe pas ailleurs.
+#
+#     pip install -r requirements.txt
+#     python scripts/check_setup.py        (il dit ce qui manque)
+#
+# La trousse de dessin de Jessica a les siens, dans son propre environnement :
+#     Dessinateur\3_CONNAISSANCES\boite_a_outils\requirements.txt
+
+# Outlook (MAPI/COM) : tous les outils de courriel
+pywin32>=306
+# Le texte des plans et des pieces ; sans lui, la garde des plans a ne pas diffuser ne peut rien lire
+pypdf
+# Les classeurs (soumissions, releves)
+openpyxl
+# Les documents remis a l'exterieur, les images
+pillow
+# Le rendu d'un PDF en image (Clara, Mathieu)
+pymupdf
+# La lecture des courriels .msg ranges au dossier, et des documents Word (Clara)
+extract-msg
+python-docx
+# Les outils de Mathieu
+numpy
+scipy
+# ezdxf : diff_dxf.py, lire_dxf.py et preparer_dwg.py de Mathieu le prennent au Python de l'atelier de Jessica
+# (C:\Dev\Dessinateur\_ENV\venv), sinon a la variable PYTHON_EZDXF : rien a installer ici.

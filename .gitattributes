@@ -1,0 +1,3 @@
+# Aucune conversion des fins de ligne : chaque fichier arrive tel qu'il est dans la trousse.
+# Les lanceurs .bat DOIVENT rester en CRLF (en LF, cmd.exe ne retrouve plus ses etiquettes).
+* -text
