@@ -26,7 +26,7 @@ if any(a in ("-h", "--help") for a in sys.argv[1:]):
           "cohérentes ?\nUsage, depuis le dossier de Mathieu : python -B -X utf8 outils/echelles_eg.py\n"
           "Des GET seulement, au jeton d'Eve (acces_base.py) ; code 0 si tout est cohérent, 1 sinon.")
     sys.exit(0)
-# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Metreur\outils\x.py), jamais
+# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Estimateur\outils\x.py), jamais
 # d'après le dossier courant.
 SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
 sys.path.insert(0, SCRIPTS)
@@ -53,7 +53,7 @@ cle = acces_base.jeton()
 cle = cle[0] if isinstance(cle, tuple) else cle
 if not (isinstance(cle, str) and cle.startswith("eg_")):
     sys.exit("jeton d'Eve introuvable ou de forme inattendue (rien n'est affiché)")
-ENTETES = {"Authorization": "Bearer " + cle, "Accept": "application/json", "User-Agent": "echelles_eg.py (Métreur)"}
+ENTETES = {"Authorization": "Bearer " + cle, "Accept": "application/json", "User-Agent": "echelles_eg.py (Estimateur)"}
 del cle
 
 

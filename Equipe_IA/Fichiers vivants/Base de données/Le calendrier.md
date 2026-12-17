@@ -2,6 +2,9 @@
 
 > Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI.
 
+> **Le calendrier d'Entrepreneur Général**, au jeton d'Eve. L'ERP Constructo AI, s'il est branché : `Constructo AI.md`,
+> à côté — Eve seule, à la demande.
+
 > **But.** Lire et tenir l'horaire des chantiers sans se tromper de source : où il vit, qui y écrit quoi, comment
 > l'écrire par le jeton, ce qui piège. Le `CLAUDE.md` d'Eve garde le titre « Le calendrier » et renvoie ici ; ses
 > règles de conduite valent ici et priment. Le format des données : `Carte de la base.md`, § 4 ; les routes des

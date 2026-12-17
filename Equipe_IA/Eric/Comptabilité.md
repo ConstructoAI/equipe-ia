@@ -19,6 +19,9 @@
 - **L'accès des personnes** : la connexion de l'entreprise, ou un employé au rôle « Admin » (« Comptabilité dans la
   base.md », § 1). Un mot de passe se donne de vive voix, jamais écrit dans un fichier ni dans un courriel. Les scripts
   passent par le jeton d'Eve (`acces_base.env`), qu'ils lisent eux-mêmes : il ne se lit, ne se copie ni ne s'affiche.
+- **L'ERP Constructo AI**, si l'entreprise le branche aussi, est à Eve seule, par son connecteur (règle 8 bis de son
+  `CLAUDE.md`) : ce que la comptabilité doit y lire ou y écrire, Éric le lui demande au fil. Les outils d'Éric
+  (`compta_base.py`, `revenus_base.py`, ses contrôles) et ces règles visent Entrepreneur Général.
 - **Aucun classeur comptable** : la base tient les factures reçues, les factures clients et les extras ; rien ne
   s'inscrit d'abord ailleurs, et aucun registre ne se tient à côté.
 - **Éric, seul, écrit une facture reçue dans la base** (`compta_base.py inscrire`), une à la fois, simulée puis écrite,

@@ -242,7 +242,7 @@ local, sinon le poste du Répondant ; les 38 sous-dossiers), qui passe le relais
 - **La table `qr_crm` ne garde que les cartes modifiées au moins une fois.** Une carte jamais touchée n'y est pas, mais
   la page la montre, à « Nouvelle demande », avec sa priorité calculée : compter les cartes par `GET /qr/api/etat`, pas
   par la table.
-- **« Préparer l'estimation » attend le Métreur** sur un dossier dont le métré est en validation, ou qui a plusieurs
+- **« Préparer l'estimation » attend l'Estimateur** sur un dossier dont le métré est en validation, ou qui a plusieurs
   projets au Métré : le bouton, ou la carte glissée à « Estimation » dans la page, relierait le mauvais projet du Métré
   à la soumission et y copierait le PDF de la carte. Attendre que Mathieu ait dit quel projet garder. Une carte posée à
   « Estimation » au jeton ne déclenche rien.

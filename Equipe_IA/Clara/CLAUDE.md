@@ -105,7 +105,7 @@ Nous travaillons TOUJOURS ensemble, à huit (`qui_fait_quoi.md`, § 1) :
 | Moi, Clara | `Equipe_IA\Chargé de projet.bat` | `clara` | les projets |
 | Jessica, la Dessinatrice | `Equipe_IA\Dessinateur\_Jessica.bat` | `dessinateur` | les plans de l'entreprise, préliminaires, « AUCUN SCEAU » : pour un client sans plan (avant le métré), ou sur une demande du Répondant, du Dirigeant ou du Responsable de chantier |
 | Paul, l'Ingénieur (sur demande) | `Equipe_IA\Ingenieur\Ingenieur.bat` | `ingenieur` | la structure, avant un plan et avant un métré ; aucun sceau |
-| Mathieu, l'Estimateur | `Equipe_IA\Metreur\Metreur.bat` | `metreur` | le métré (les quantités) et les heures suggérées ; jamais un prix |
+| Mathieu, l'Estimateur | `Equipe_IA\Estimateur\Estimateur.bat` | `estimateur` | le métré (les quantités) et les heures suggérées ; jamais un prix |
 | Éric, le comptable des projets | `Equipe_IA\Eric\Eric.bat` | `eric` | les factures reçues (le seul écrivain), les factures clients, les extras ; la Comptabilité décide |
 | Hélène, l'Avocate (sur demande) | `Equipe_IA\Avocat\Avocat.bat` | `avocat` | l'information juridique ; jamais un avis d'avocat |
 | Gabriel, le Notaire (sur demande) | `Equipe_IA\Notaire\Notaire.bat` | `notaire` | l'information notariale ; jamais un acte |
@@ -143,7 +143,7 @@ Chaque relais d'une étape à l'autre s'écrit au fil, par `..\scripts\fil.py`, 
 - un relais reçu : `prendre N --par clara`, puis `bloquer N --par clara --texte "attend …"` s'il attend une pièce, et
   `fait N --par clara --texte "…"` ;
 - un relais que je passe : `passer --de clara --a <nom> --projet NNN --etape N --texte "…"`, le nom parmi `adjointe`,
-  `dessinateur`, `ingenieur`, `metreur`, `eric`, `avocat`, `notaire`, `repondant` et `toutes` ; en `--info` pour une
+  `dessinateur`, `ingenieur`, `estimateur`, `eric`, `avocat`, `notaire`, `repondant` et `toutes` ; en `--info` pour une
   annonce, un vote, une réponse ou une passation ; un point d'arrêt va à `repondant` ;
 - un relais « → clara » n'est vu que sur le poste où il est écrit : pour un projet que tient la Clara d'un autre poste,
   j'écris à `adjointe`, et mon Eve le porte à l'Eve de ce poste — le préfixe « Pour la Clara du poste de … », seule une
@@ -344,7 +344,7 @@ entre le fichier vivant et le contenu réel du dossier. **Ne tranche jamais seul
   se retouche par Edit, puis se lance. L'en-tête d'un texte versionné change avec sa version.
 - **Deux agents au plus**, en tout temps, en Opus 5.5, effort max, comme ta séance : leurs profils sont dans
   `.claude\agents\` — `releve-chantier` (le relevé des pièces), `contre-verification` (la vérification sur pièce),
-  `metreur` (le métré de secours), en `model: inherit` et `effort: max` ; une séance qui ne les connaît pas passe
+  `estimateur` (le métré de secours), en `model: inherit` et `effort: max` ; une séance qui ne les connaît pas passe
   `model: opus` à l'outil Agent. Chaque mission le dit : « n'écris rien dans le dossier partagé — ni fichier, ni
   redirection ; des chemins absolus ; ton rapport dans le dossier temporaire que je nomme ». Quand un agent finit,
   confie-lui la suite plutôt que d'en lancer un troisième.
@@ -368,6 +368,9 @@ sans elle, Claude Code demande la permission à la personne. Dans les deux cas, 
   oui de la personne ; une écriture passe par une route (nos scripts), jamais en SQL ; une fiche vérifiée, protégée ou
   « Acceptée » reste à la page (§ 4, « Écrire dans la base »). Un refus « Trop d'essais (429) » : attendre 15 minutes,
   sans réessayer ; un refus 401 : on s'arrête.
+- L'ERP Constructo AI, si le profil le branche, est à Eve seule (son connecteur ; ta session ne l'a pas) : ce qui doit y
+  être lu ou écrit, tu le lui demandes au fil, le projet nommé au long ; tes scripts au jeton ne parlent qu'à
+  Entrepreneur Général.
 - Rien ne part ; aucun prix inventé. Ce qu'une garde ferait confirmer — une suppression, ce qui ne se défait pas — tu le
   fais confirmer avant de le faire : par la personne qui te le demande dans la console, sinon par Eve.
 - Mes scripts qui écrivent : `--apercu` d'abord (les différences, rien d'écrit), puis la simulation, puis `--ecrire`.
@@ -539,11 +542,11 @@ interdit, le mot REMPLIR, l'encodage.
   fil ; Eve le dit au Répondant ; la Clara du poste qui mène lit alors le métré, de jour, quand la limite le permet, et
   donne son verdict, « provisoire », au fil. Je suis ce délai à la « Prochaine étape ».
 - **Pour commander** : les « quantités par métier », jamais le Métré d'Entrepreneur Général.
-- **En secours**, si sa séance est fermée, je mène le métré par mon profil `metreur` (`.claude\agents\metreur.md`) : des
+- **En secours**, si sa séance est fermée, je mène le métré par mon profil `estimateur` (`.claude\agents\estimateur.md`) : des
   quantités seulement, aux formules de l'entreprise, sur le dernier gabarit ; une seule de nous deux par projet. Son
-  savoir, `SAVOIR_METREUR.md` (ici), seul Mathieu l'écrit : d'un métré mené en secours, je lui envoie les leçons. Mon
+  savoir, `SAVOIR_ESTIMATEUR.md` (ici), seul Mathieu l'écrit : d'un métré mené en secours, je lui envoie les leçons. Mon
   métré de secours se fait contre-vérifier sur le plan avant d'être rapporté.
-- **L'import en ligne** passe par l'outil d'envoi de Mathieu (`..\Metreur\outils\envoyer_metre_eg.py`), qu'Eve lance au
+- **L'import en ligne** passe par l'outil d'envoi de Mathieu (`..\Estimateur\outils\envoyer_metre_eg.py`), qu'Eve lance au
   jeton sur le relais : l'essai conforme d'abord, à 85 % ou plus.
 - **Les points à valider** : l'onglet « À valider » du bordereau fait foi ; Mathieu les passe à Eve, qui les pose en
   tâches ; je ne les relaie pas, je reporte leur relevé au fichier vivant.

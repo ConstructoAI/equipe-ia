@@ -2,6 +2,9 @@
 
 > Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI.
 
+> **Entrepreneur Général seulement.** L'ERP Constructo AI n'a ni jeton ni recette : Eve seule s'en sert, par son
+> connecteur (`Constructo AI.md`, à côté).
+
 > **But.** Du code qui marche pour les scripts Python de l'équipe qui parlent à Entrepreneur Général (EG) au jeton
 > d'Eve : un socle, une recette par geste, et quoi faire de chaque réponse. Ce que chaque route contient :
 > `Carte de la base.md` (§ 2 bis, § 6, § 7) et `..\CRM\CRM dans la base.md`.

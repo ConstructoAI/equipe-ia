@@ -7,11 +7,11 @@ introuvable arrête l'envoi ; relue à sa source (ou un texte du plan, une phras
 
 Usage, depuis le dossier de Mathieu :
     python -I -B -X utf8 outils/fil_passer.py <de> <a> <projet> <etape> <fichier du texte> [--info] [--vu]
-  ex. : ... fil_passer.py metreur toutes 101 3 relais.txt     (une annonce sans projet : projet « — », étape « — »)
+  ex. : ... fil_passer.py estimateur toutes 101 3 relais.txt     (une annonce sans projet : projet « — », étape « — »)
   --info : une annonce qui ne demande rien ; elle se voit au suivi et ne reste jamais « ouverte », donc il n'y a rien
            à fermer à la passation.
   --vu   : les citations et les numéros signalés ont été relus à leur source.
-fil.py se trouve depuis l'emplacement de ce fichier (Equipe_IA\Metreur\outils → Equipe_IA\scripts), jamais d'après le
+fil.py se trouve depuis l'emplacement de ce fichier (Equipe_IA\Estimateur\outils → Equipe_IA\scripts), jamais d'après le
 dossier courant. Le code de sortie est celui de fil.py.
 """
 import os
@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-# Equipe_IA\scripts : deux niveaux au-dessus de ce fichier (Equipe_IA\Metreur\outils\x.py).
+# Equipe_IA\scripts : deux niveaux au-dessus de ce fichier (Equipe_IA\Estimateur\outils\x.py).
 SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
 args = [x for x in sys.argv[1:] if x not in ("--info", "--vu")]
 info = "--info" in sys.argv[1:]

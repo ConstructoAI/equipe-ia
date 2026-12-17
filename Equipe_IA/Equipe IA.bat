@@ -35,6 +35,10 @@ set "RACINE=%~dp0"
 if "%RACINE:~-1%"=="\" set "RACINE=%RACINE:~0,-1%"
 if not exist "%RACINE%\Adjointe.bat" goto :introuvable
 
+REM La garde de l'ancien dossier : une mise a jour copiee par-dessus laisse l'ancien Metreur\ a cote
+REM d'Estimateur\, avec un lanceur qui ne lit pas le profil. Adjointe.bat le dit en detail.
+if exist "%RACINE%\Metreur\Metreur.bat" echo   ATTENTION - ancien dossier Metreur : ne plus l'ouvrir ; ses notes deplacees, a la corbeille - NOUVEAUTES.md, etape 4.
+
 REM Les programmes du poste : s'il en manque, c'est Adjointe.bat qui les installe - Eve s'ouvre alors seule.
 REM Le vrai Python, pas l'alias du Microsoft Store : celui-la repond a "where python" sans rien executer.
 python -c "import sys" >nul 2>nul
@@ -48,7 +52,7 @@ if errorlevel 1 goto :installation
 
 set "S_EVE="
 set "S_CLARA="
-set "S_METREUR="
+set "S_ESTIMATEUR="
 set "S_DESSINATEUR="
 set "S_ERIC="
 set "S_INGENIEUR="
@@ -58,15 +62,15 @@ for /f "usebackq delims=" %%S in (`python "%RACINE%\scripts\entreprise.py" --ses
 if defined S_EVE goto :sessions_lues
 set "S_EVE=1"
 set "S_CLARA=1"
-set "S_METREUR=1"
+set "S_ESTIMATEUR=1"
 set "S_DESSINATEUR=1"
 set "S_ERIC=1"
 :sessions_lues
 
 set "CLARA_BAT="
 if defined S_CLARA for %%F in ("%RACINE%\Charg* de projet.bat") do set "CLARA_BAT=%%~fF"
-set "METREUR="
-if defined S_METREUR if exist "C:\Dev\Metres" set "METREUR=%RACINE%\Metreur\Metreur.bat"
+set "ESTIMATEUR="
+if defined S_ESTIMATEUR if exist "C:\Dev\Metres" set "ESTIMATEUR=%RACINE%\Estimateur\Estimateur.bat"
 set "JESSICA="
 if defined S_DESSINATEUR if exist "C:\Dev\Dessinateur\CLAUDE.md" set "JESSICA=%RACINE%\Dessinateur\_Jessica.bat"
 set "ERIC="
@@ -85,7 +89,7 @@ call :ligne "Eve, l'Adjointe" "%RACINE%\Adjointe.bat"
 call :ligne "Clara, la chargee de projet" "%CLARA_BAT%"
 call :ligne "Jessica, la Dessinatrice" "%JESSICA%"
 call :demande "Paul, l'Ingenieur en structure" "%PAUL%"
-call :ligne "Mathieu, l'Estimateur" "%METREUR%"
+call :ligne "Mathieu, l'Estimateur" "%ESTIMATEUR%"
 call :ligne "Eric, le comptable des projets" "%ERIC%"
 call :demande "Helene, l'Avocate" "%HELENE%"
 call :demande "Gabriel, le Notaire" "%GABRIEL%"
@@ -124,11 +128,11 @@ if not exist "%PAUL%" goto :sans_paul
 timeout /t 4 /nobreak >nul
 start "Ingenieur" "%PAUL%"
 :sans_paul
-if not defined METREUR goto :sans_metreur
-if not exist "%METREUR%" goto :sans_metreur
+if not defined ESTIMATEUR goto :sans_estimateur
+if not exist "%ESTIMATEUR%" goto :sans_estimateur
 timeout /t 4 /nobreak >nul
-start "Metreur" "%METREUR%"
-:sans_metreur
+start "Estimateur" "%ESTIMATEUR%"
+:sans_estimateur
 if not defined ERIC goto :sans_eric
 if not exist "%ERIC%" goto :sans_eric
 timeout /t 4 /nobreak >nul

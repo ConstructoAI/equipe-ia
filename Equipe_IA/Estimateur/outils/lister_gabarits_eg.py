@@ -4,7 +4,7 @@ date et le nombre de groupes et de calques de chaque gabarit s'affichent. Pour s
 de le lire par lire_gabarit_eg.py.
 
 Usage, depuis le dossier de Mathieu : python -B -X utf8 outils/lister_gabarits_eg.py
-acces_base.py se trouve depuis l'emplacement de ce fichier (Equipe_IA\Metreur\outils → Equipe_IA\scripts).
+acces_base.py se trouve depuis l'emplacement de ce fichier (Equipe_IA\Estimateur\outils → Equipe_IA\scripts).
 """
 import json
 import os
@@ -18,7 +18,7 @@ if any(a in ("-h", "--help") for a in sys.argv[1:]):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print(__doc__)
     sys.exit(0)
-# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Metreur\outils\x.py), jamais
+# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Estimateur\outils\x.py), jamais
 # d'après le dossier courant.
 SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
 sys.path.insert(0, SCRIPTS)
@@ -44,7 +44,7 @@ cle = cle[0] if isinstance(cle, tuple) else cle
 if not (isinstance(cle, str) and cle.startswith("eg_")):
     sys.exit("jeton introuvable ou de forme inattendue (rien n'est affiché)")
 ENTETES = {"Authorization": "Bearer " + cle, "Accept": "application/json",
-           "User-Agent": "lister_gabarits_eg.py (Metreur)"}
+           "User-Agent": "lister_gabarits_eg.py (Estimateur)"}
 del cle
 
 req = urllib.request.Request(SITE + "/metre/api/metre/layer-templates", headers=ENTETES, method="GET")

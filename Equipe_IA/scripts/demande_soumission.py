@@ -154,7 +154,7 @@ def lire_volets(tous=False):
 
     Un volet dont l'`option` commence par « sans demande » (un travail que l'entreprise fait
     elle-meme, ou qu'elle met au budget) n'est jamais propose : « TOUS » ne doit pas ecrire a
-    son fournisseur. Un volet « après le métré » (une cour a bois, sur les quantites du Metreur)
+    son fournisseur. Un volet « après le métré » (une cour a bois, sur les quantites de Mathieu, l'Estimateur)
     non plus : le metre d'abord, puis une demande a part, preparee a la main. Avec `tous=True`,
     ces volets reviennent sans leur adresse : `gabarits_projet.py` les marque donc SAUTER, comme
     les autres.

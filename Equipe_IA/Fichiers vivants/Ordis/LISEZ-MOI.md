@@ -70,6 +70,10 @@ son message d'erreur. Pour la personne devant le poste, la fiche simple : `Quand
 | **Une session demande la permission à chaque geste** | l'autonomie est éteinte pour ce poste : c'est le réglage de départ. `python scripts/entreprise.py --autonomie` le dit ; elle ne s'active qu'au oui du Répondant, `"autonomie": true` au profil, puis rouvrir la session | `INSTALLER.md`, étape 7 |
 | **Le réveil ou la reprise reste bloqué** au Serveur local : les fenêtres sont ouvertes, mais rien n'avance | l'autonomie y est éteinte : chaque séance attend une permission. Même geste que la ligne précédente, au Serveur local | `Le rythme du jour.md`, § Le Serveur local |
 | **Le Serveur local a redémarré seul** | une mise à jour de Windows, une coupure : la reprise rouvre Eve (`/reprise`) ; `python scripts/reprise_equipe.py --poste` dit ce qui attend encore | `Le rythme du jour.md`, § Le Serveur local |
+| **Eve dit que Constructo AI demande de se reconnecter**, ou ne trouve aucun de ses outils | la connexion de ce poste manque ou a expiré (elle vit dans Claude Code, poste par poste) : la personne tape `/mcp` dans la séance d'Eve, choisit `constructo-ai`, puis « Authenticate », et entre elle-même le courriel et le mot de passe de l'entreprise ; un refus répété : le Répondant. Si `Adjointe.bat` dit « pas branche au profil » : `python scripts/entreprise.py --constructo-ai` | `Base de données\Constructo AI.md`, § 6 |
+| **Eve n'a pas les outils d'Entrepreneur Général** (`schema`, `sql`, `api`), le jeton valable (`python scripts/acces_base.py --verifier`) | la question d'approbation du serveur `entrepreneur-general` a reçu un non (« Continue without… ») : ce choix s'écrit dans le dossier partagé (`Equipe_IA\.claude\settings.local.json`) et vaut pour tous les postes. Dans `/mcp`, choisir `entrepreneur-general` et le réactiver ; à défaut, dans `Equipe_IA`, `claude mcp reset-project-choices`, puis rouvrir Eve par `Adjointe.bat` et choisir « Use this MCP server » | `INSTALLER.md`, étape 3 |
+| **`/mcp` ne montre pas `constructo-ai`** dans la séance d'Eve | le profil ne le branche pas (`python scripts/entreprise.py --constructo-ai` dit « non »), ou la séance n'a pas été ouverte par le lanceur d'Eve : le connecteur n'est déclaré nulle part dans le dossier, et seuls `Adjointe.bat` et la reprise du Serveur local le donnent à la séance d'Eve. La rouvrir par `Adjointe.bat` (le raccourci « Eve ») | `Base de données\Constructo AI.md`, § 6 |
+| **`Adjointe.bat` ou `Equipe IA.bat` avertit qu'un ancien dossier `Metreur` est resté** à côté d'`Estimateur` | une mise à jour de la trousse n'est pas finie : l'ancien dossier porte l'ancien lanceur de Mathieu, qui ne doit plus servir. N'ouvrir ni Mathieu ni l'équipe ; finir le point de Mathieu de la mise à jour (ses notes et ses leçons reportées, l'ancien dossier à la corbeille, les raccourcis refaits), Eve avec la personne | `NOUVEAUTES.md`, § Mettre à jour une trousse déjà installée |
 | `PermissionError: [Errno 13]` en écrivant un classeur | il est ouvert dans Excel : le fermer, puis refaire | ici |
 | `has no attribute 'CLSIDToClassMap'` en pilotant Excel par Python | le cache COM d'Excel est vide | `Ordi MODELE.md`, § Les leçons |
 | **Un `.bat` perd ses étiquettes `goto`** | des caractères non ASCII, ou des fins de ligne LF au lieu de CRLF | `regles_du_dossier.md`, § Écrire un `.bat` |
@@ -77,9 +81,10 @@ son message d'erreur. Pour la personne devant le poste, la fiche simple : `Quand
 
 ## Ce qui reste à faire sur chaque poste
 
-Ces gestes se font **depuis la machine**, un poste à la fois : le relevé complet, le jeton vu du poste, le premier
-passage de la veille, la veille dans sa propre fenêtre, l'imprimante éprouvée, Teams s'il sert, le raccourci du
-lanceur, l'équipe IA ; au Serveur local, ses tâches planifiées (le réveil, la reprise, l'arrêt du soir s'il est voulu).
+Ces gestes se font **depuis la machine**, un poste à la fois : le relevé complet, le jeton vu du poste, la connexion à
+Constructo AI s'il est branché et si la personne s'en sert, le premier passage de la veille, la veille dans sa propre
+fenêtre, l'imprimante éprouvée, Teams s'il sert, le raccourci du lanceur, l'équipe IA ; au Serveur local, ses tâches
+planifiées (le réveil, la reprise, l'arrêt du soir s'il est voulu) et, s'il est branché, la connexion à Constructo AI.
 Chaque fiche les porte en cases à cocher, à sa section « En suspens sur ce poste » — `Ordi MODELE.md` les y met déjà —,
 et `matin.py --poste` en lit les cases ouvertes.
 
@@ -132,8 +137,10 @@ claude --version
 Get-Process OneDrive -ErrorAction SilentlyContinue
 (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled).LongPathsEnabled
 
-# Le jeton d'Eve, la veille, l'équipe ouverte, l'état propre au poste
+# Le jeton d'Eve, Constructo AI au profil (sa connexion se lit par /mcp, dans la séance d'Eve), la veille,
+# l'équipe ouverte, l'état propre au poste
 python scripts/acces_base.py --verifier
+python scripts/entreprise.py --constructo-ai
 python scripts/classer_courriels.py veille --statut
 python scripts/ouvrir_collegue.py --voir
 Get-ChildItem "$env:LOCALAPPDATA\EquipeIA"

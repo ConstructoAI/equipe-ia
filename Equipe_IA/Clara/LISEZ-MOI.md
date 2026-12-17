@@ -43,12 +43,12 @@ Mathieu), sur le plan de référence.
 | `consignes.md` | Les consignes de métier des personnes de l'entreprise, une ligne chacune (il porte des montants : jamais dans `Fichiers vivants`) |
 | `besoins_base_EG.md` | Les besoins de l'équipe pour le logiciel ; le Répondant les signale au soutien d'Entrepreneur Général |
 | `projets_suivis.txt` | Les projets suivis au poste qui mène, un numéro par ligne |
-| `SAVOIR_METREUR.md`, `SAVOIR_DESSINATRICE.md` | Le savoir vivant de Mathieu et celui de Jessica (chacun le sien l'écrit) |
+| `SAVOIR_ESTIMATEUR.md`, `SAVOIR_DESSINATRICE.md` | Le savoir vivant de Mathieu et celui de Jessica (chacun le sien l'écrit) |
 | `journal_autonomie_<poste>.md` | Le journal des gestes du poste, par `..\scripts\journal_ajout.py` seulement |
 | `fil_du_parcours_<poste>.log`, `fil_du_parcours.md` | Le fil du parcours, par `..\scripts\fil.py` seulement, et son tableau |
 | `passation_AAAA-MM-JJ_<poste>.md` | Ses passations, au poste qui mène |
 | `scripts\` | Ses scripts ; leur liste : `scripts\LISEZ-MOI.txt` |
-| `.claude\agents\` | Ses deux agents d'aide (le relevé des pièces, la contre-vérification) et son métreur de secours |
+| `.claude\agents\` | Ses deux agents d'aide (le relevé des pièces, la contre-vérification) et son estimateur de secours |
 
 `qui_fait_quoi.md`, `parcours_client.md`, `consignes.md`, `besoins_base_EG.md`, `CLAUDE.md` et `scripts\` ont une seule
 écrivaine : la Clara du poste qui mène ; les autres lui passent leurs corrections au fil.
@@ -62,3 +62,5 @@ Mathieu), sur le plan de référence.
   gestes hors de portée, quel que soit le pourcentage : `qui_fait_quoi.md`, § 4, la seule liste.
 - **Aucun prix inventé** : chaque chiffre a sa source.
 - **`acces_base.env` ne s'ouvre jamais** : les scripts lisent le jeton eux-mêmes.
+- **L'ERP Constructo AI**, si l'entreprise le branche, est à Eve seule : Clara lui demande au fil ce qui doit y être lu
+  ou écrit.

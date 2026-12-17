@@ -115,7 +115,7 @@ remplie de son contenu, et la liste des manques à envoyer pour obtenir de vrais
 **Le bordereau du module Métré va dans la soumission, dans Entrepreneur Général.** Ses prix
 restent vides : ils attendent les soumissions des sous-traitants.
 
-**Le métré — pas encore fait.** Mathieu (le Métreur) le mène du plan de référence à l'import : des quantités, aucun
+**Le métré — pas encore fait.** Mathieu (l'Estimateur) le mène du plan de référence à l'import : des quantités, aucun
 prix ; la livraison au `03. Soumission Client\Metre\`, et ses points à valider.
 
 **Prochaine étape :** [ à écrire à la première séance ]

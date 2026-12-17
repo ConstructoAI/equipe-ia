@@ -36,7 +36,7 @@ Contrôles (tout écart est une ERREUR, sauf les AVERTISSEMENTS signalés) :
     redonne à 0,1 % une polyligne d'une AUTRE page (la rive tracée en vraie grandeur à l'élévation).
 
 Un modèle : on le COPIE dans <dossier de travail>\metre\outils\ (et le moteur dans <dossier de travail>\metre\) ; il
-ne se lance jamais depuis Equipe_IA\Metreur\outils\.
+ne se lance jamais depuis Equipe_IA\Estimateur\outils\.
     python controler_echange.py <echange.json> [--instantane instantane.json | --sans-instantane] [--sans-rejeu]
                                 [--programme dossier_backend]
 L'échange se nomme toujours : il n'y en a pas par défaut.
@@ -587,7 +587,7 @@ def _bande(poly, sf):
 def soffite(d, R, x):
     """10. Une portion de soffite se compte au périmètre OU à l'aire, jamais les deux (les descriptions de la recette
     du soffite : « Une portion calculée en SUPERFICIE ne doit pas être couverte aussi par le facia », « Laisser a 0 si
-    tu calcules ce soffite-la au perimetre »). AVERTISSEMENTS seulement : le métreur tranche.
+    tu calcules ce soffite-la au perimetre »). AVERTISSEMENTS seulement : l'estimateur tranche.
     """
     K, PG = x["K"], x["PG"]
     n_cal, n_aires, n_lignes, n_av, n_ind, avec_facia = 0, 0, 0, 0, 0, []

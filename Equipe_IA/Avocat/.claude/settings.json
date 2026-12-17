@@ -1,6 +1,7 @@
 {
   "env": {
-    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "hooks": {
     "SessionStart": [
@@ -22,7 +23,8 @@
     "**/Equipe_IA/.claude/rules/**"
   ],
   "disabledMcpjsonServers": [
-    "entrepreneur-general"
+    "entrepreneur-general",
+    "constructo-ai"
   ],
   "skillOverrides": {
     "matin": "off",
@@ -35,7 +37,9 @@
   "permissions": {
     "deny": [
       "mcp__claude_ai_Entrepreneur-general_MCP",
-      "mcp__claude_ai_Microsoft_365"
+      "mcp__claude_ai_Microsoft_365",
+      "mcp__claude_ai_Constructo_AI",
+      "mcp__constructo-ai"
     ]
   }
 }

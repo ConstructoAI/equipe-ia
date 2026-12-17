@@ -558,7 +558,8 @@ ul.coches li:first-child { border-top: 0; }
           <tr><th scope="row">The first step</th><td>double-click <code>Adjointe.bat</code></td></tr>
           <tr><th scope="row">Who leads</th><td>Eve, with you, following <code>INSTALLER.md</code></td></tr>
           <tr><th scope="row">The only file to fill in</th><td><code>profil_entreprise.json</code></td></tr>
-          <tr><th scope="row">The only secret</th><td>Eve's token, in <code>acces_base.env</code> — only if the company connects its <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database; optional</td></tr>
+          <tr><th scope="row">The databases, optional</th><td><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, through Eve's token; <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, through its MCP connector — one, the other, both or neither</td></tr>
+          <tr><th scope="row">The only secret</th><td>Eve's token, in <code>acces_base.env</code> — only if the company connects Entrepreneur Général</td></tr>
           <tr><th scope="row">Time</th><td>half a day for the first computer, about an hour for each additional one (a rough guide)</td></tr>
           <tr><th scope="row">The team's language</th><td>French (Québec): its instructions, its emails, its documents</td></tr>
         </table>
@@ -582,7 +583,7 @@ ul.coches li:first-child { border-top: 0; }
       <p class="sommaire__sep">Install</p>
       <ol>
         <li><a href="#premier-poste"><span class="n">05</span><span>The first computer, step by step</span></a></li>
-        <li><a href="#jeton"><span class="n">06</span><span>Eve's token, optional</span></a></li>
+        <li><a href="#jeton"><span class="n">06</span><span>The databases, optional</span></a></li>
         <li><a href="#autres-postes"><span class="n">07</span><span>The other computers</span></a></li>
         <li><a href="#ateliers"><span class="n">08</span><span>Jessica's and Mathieu's workshops</span></a></li>
         <li><a href="#sur-demande"><span class="n">09</span><span>Paul, Hélène and Gabriel</span></a></li>
@@ -676,6 +677,7 @@ ul.coches li:first-child { border-top: 0; }
               <li><label class="coche"><input type="checkbox" data-coche="main-outlook"><span>Classic Outlook, open on the mailbox of the computer's user.</span></label></li>
               <li><label class="coche"><input type="checkbox" data-coche="main-claude"><span>The Claude account of the computer's user: they type their own password.</span></label></li>
               <li><label class="coche"><input type="checkbox" data-coche="main-eg"><span>Optional — if the company connects its <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database: an administrator account in the software, to create Eve's token.</span></label></li>
+              <li><label class="coche"><input type="checkbox" data-coche="main-cai"><span>Optional — if the company connects the <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP: the company's email and password in the ERP, which the person types in themselves on the Constructo AI page (<a href="#etape-3-bis">step 3 bis</a>).</span></label></li>
               <li><label class="coche"><input type="checkbox" data-coche="main-droits"><span>Internet access, and the right to install programs on the computer.</span></label></li>
             </ul>
           </div>
@@ -712,9 +714,9 @@ ul.coches li:first-child { border-top: 0; }
         <figure class="schema" id="schema-a">
           <figcaption><b>Diagram A — The installation at a glance</b><span>from preparation to the final check</span></figcaption>
           <div class="schema__toile">
-            <svg viewBox="0 0 1000 418" role="img" aria-labelledby="sa-t sa-d">
+            <svg viewBox="0 0 1000 478" role="img" aria-labelledby="sa-t sa-d">
               <title id="sa-t">Diagram A — The installation at a glance</title>
-              <desc id="sa-d">Five phases: prepare, the first computer, the other computers, the Local Server (optional), check. The first computer in detail: the double-click on Adjointe.bat, the programs, the Claude account, then Eve leads steps 1 to 10 of INSTALLER.md. In orange, what needs a person; dashed, what is optional, including step 3, the token.</desc>
+              <desc id="sa-d">Five phases: prepare, the first computer, the other computers, the Local Server (optional), check. The first computer in detail: the double-click on Adjointe.bat, the programs, the Claude account, then Eve leads steps 1 to 10 of INSTALLER.md, with steps 3 bis and 8 bis. In orange, what needs a person; dashed, what is optional: step 3, Eve's token for Entrepreneur Général; step 3 bis, the connection to Constructo AI; step 8 bis, the Local Server.</desc>
               <defs>
                 <marker id="sa-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe"/></marker>
               </defs>
@@ -756,7 +758,7 @@ ul.coches li:first-child { border-top: 0; }
 
               <!-- le detail de 02 -->
               <path class="s-trait s-trait--fin s-trait--pointille" d="M211 112 L10 146 M387 112 L990 146"/>
-              <rect class="s-boite s-boite--douce" x="10" y="146" width="980" height="258" rx="8"/>
+              <rect class="s-boite s-boite--douce" x="10" y="146" width="980" height="318" rx="8"/>
               <text class="s-m s-m--petit" x="26" y="168">DETAIL OF 02 — THE FIRST COMPUTER</text>
 
               <rect class="s-boite" x="30" y="182" width="190" height="52" rx="5"/>
@@ -776,7 +778,7 @@ ul.coches li:first-child { border-top: 0; }
               <path class="s-trait" d="M714 208 H754" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M863 234 V248 H102 V260" marker-end="url(#sa-f)"/>
 
-              <!-- les etapes 1 a 6 -->
+              <!-- les etapes 1 a 5, avec 3 bis -->
               <rect class="s-boite" x="30" y="262" width="145" height="48" rx="4"/>
               <text class="s-m s-m--petit" x="42" y="280">STEP 1</text>
               <text class="s-t" x="42" y="299">Environment</text>
@@ -786,15 +788,15 @@ ul.coches li:first-child { border-top: 0; }
               <rect class="s-boite s-boite--humain s-boite--option" x="344" y="262" width="145" height="48" rx="4"/>
               <text class="s-m s-m--petit" x="356" y="280">STEP 3</text>
               <text class="s-t" x="356" y="299">Eve's token</text>
-              <rect class="s-boite" x="501" y="262" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="513" y="280">STEP 4</text>
-              <text class="s-t" x="513" y="299">This computer</text>
+              <rect class="s-boite s-boite--humain s-boite--option" x="501" y="262" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="513" y="280">STEP 3 BIS</text>
+              <text class="s-t" x="513" y="299">Constructo AI</text>
               <rect class="s-boite" x="658" y="262" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="670" y="280">STEP 5</text>
-              <text class="s-t" x="670" y="299">Project folders</text>
-              <rect class="s-boite s-boite--humain" x="815" y="262" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="827" y="280">STEP 6</text>
-              <text class="s-t" x="827" y="299">Watch and sorter</text>
+              <text class="s-m s-m--petit" x="670" y="280">STEP 4</text>
+              <text class="s-t" x="670" y="299">This computer</text>
+              <rect class="s-boite" x="815" y="262" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="827" y="280">STEP 5</text>
+              <text class="s-t" x="827" y="299">Project folders</text>
               <path class="s-trait" d="M175 286 H185" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M332 286 H342" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M489 286 H499" marker-end="url(#sa-f)"/>
@@ -802,30 +804,33 @@ ul.coches li:first-child { border-top: 0; }
               <path class="s-trait" d="M803 286 H813" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M887 310 V324 H102 V336" marker-end="url(#sa-f)"/>
 
-              <!-- les etapes 7 a 10 -->
+              <!-- les etapes 6 a 10 -->
               <rect class="s-boite s-boite--humain" x="30" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="42" y="356">STEP 7</text>
-              <text class="s-t" x="42" y="375">Yes to autonomy</text>
-              <rect class="s-boite" x="187" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="199" y="356">STEP 8</text>
-              <text class="s-t" x="199" y="375">The rest of the team</text>
-              <rect class="s-boite s-boite--option" x="344" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="356" y="356">STEP 8 BIS</text>
-              <text class="s-t" x="356" y="375">The Local Server</text>
-              <rect class="s-boite" x="501" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="513" y="356">STEP 9</text>
-              <text class="s-t" x="513" y="375">Other computers</text>
+              <text class="s-m s-m--petit" x="42" y="356">STEP 6</text>
+              <text class="s-t" x="42" y="375">Watch and sorter</text>
+              <rect class="s-boite s-boite--humain" x="187" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="199" y="356">STEP 7</text>
+              <text class="s-t" x="199" y="375">Yes to autonomy</text>
+              <rect class="s-boite" x="344" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="356" y="356">STEP 8</text>
+              <text class="s-t" x="356" y="375">The rest of the team</text>
+              <rect class="s-boite s-boite--option" x="501" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="513" y="356">STEP 8 BIS</text>
+              <text class="s-t" x="513" y="375">The Local Server</text>
               <rect class="s-boite" x="658" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="670" y="356">STEP 10</text>
-              <text class="s-t" x="670" y="375">Report what's done</text>
+              <text class="s-m s-m--petit" x="670" y="356">STEP 9</text>
+              <text class="s-t" x="670" y="375">Other computers</text>
+              <rect class="s-boite" x="815" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="827" y="356">STEP 10</text>
+              <text class="s-t" x="827" y="375">Report what's done</text>
               <path class="s-trait" d="M175 362 H185" marker-end="url(#sa-f)"/>
-              <path class="s-trait s-trait--pointille" d="M332 362 H342" marker-end="url(#sa-f)"/>
+              <path class="s-trait" d="M332 362 H342" marker-end="url(#sa-f)"/>
               <path class="s-trait s-trait--pointille" d="M489 362 H499" marker-end="url(#sa-f)"/>
-              <path class="s-trait" d="M646 362 H656" marker-end="url(#sa-f)"/>
-              <path class="s-trait s-trait--pointille" d="M803 362 H813" marker-end="url(#sa-f)"/>
-              <rect class="s-boite s-boite--douce s-boite--option" x="815" y="338" width="155" height="48" rx="4"/>
-              <text class="s-t s-t--petit" x="827" y="358">then: the regular</text>
-              <text class="s-t s-t--petit" x="827" y="375">session, with /matin</text>
+              <path class="s-trait s-trait--pointille" d="M646 362 H656" marker-end="url(#sa-f)"/>
+              <path class="s-trait" d="M803 362 H813" marker-end="url(#sa-f)"/>
+              <path class="s-trait s-trait--pointille" d="M887 386 V400 H102 V412" marker-end="url(#sa-f)"/>
+              <rect class="s-boite s-boite--douce s-boite--option" x="30" y="414" width="300" height="36" rx="4"/>
+              <text class="s-t s-t--petit" x="42" y="436">then: the regular session, with /matin</text>
             </svg>
           </div>
           <ul class="legende">
@@ -834,7 +839,7 @@ ul.coches li:first-child { border-top: 0; }
             <li><span class="ech ech--pointille"></span>optional</li>
             <li><span class="ech ech--boite"></span>a person answers, acts or decides</li>
           </ul>
-          <p class="schema__note">Everything starts with one action, the double-click on <code>Adjointe.bat</code>: it installs what's missing, then Eve leads <code>INSTALLER.md</code> with you. The steps in orange wait for an answer, an action or a yes from you; step 3, dashed, is only needed if the company connects its <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database. The other computers then repeat four of these steps, each with its own user.</p>
+          <p class="schema__note">Everything starts with one action, the double-click on <code>Adjointe.bat</code>: it installs what's missing, then Eve leads <code>INSTALLER.md</code> with you. The steps in orange wait for an answer, an action or a yes from you; steps 3 and 3 bis, dashed, are only needed if the company connects a database: <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> through Eve's token (step 3), <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> through its MCP connector (step 3 bis). The other computers then repeat four of these steps, each with its own user.</p>
         </figure>
 
         <h3 id="qui-fait-quoi">Who does what during the installation</h3>
@@ -847,6 +852,7 @@ ul.coches li:first-child { border-top: 0; }
               <tr><th scope="row">The Claude account</th><td>sign in, following the screen</td><td>opens Claude Code on the installation</td><td>—</td></tr>
               <tr><th scope="row">The profile (step 2)</th><td>answer the questions; review</td><td>—</td><td>writes <code>profil_entreprise.json</code>, then checks it</td></tr>
               <tr><th scope="row">The token (step 3, optional)</th><td>if the company connects its database: create it in the software; put it in place yourself</td><td>—</td><td>checks it, without ever reading it</td></tr>
+              <tr><th scope="row">Constructo AI (step 3 bis, optional)</th><td>if the company connects it: say yes; in the ERP, set its “Configuration › MCP” page; reopen Eve with <code>Adjointe.bat</code> and let <code>/matin</code> finish; in <code>/mcp</code>, type in the company's email and password yourself, on the Constructo AI page</td><td>gives the connector to Eve's session alone, when the profile turns it on</td><td>sets <code>"actif": true</code> in the profile, checks; before closing, tells you what you will see and what to do; then makes a first, read-only test</td></tr>
               <tr><th scope="row">The rest (steps 4 to 10)</th><td>confirm; say yes or no</td><td>—</td><td>the computer, the project folders, the email watch, the rest of the team</td></tr>
             </tbody>
           </table>
@@ -879,7 +885,8 @@ ul.coches li:first-child { border-top: 0; }
               <tr><th scope="row">The shared folder (OneDrive or SharePoint), synced on the computer</th><td><code>Equipe_IA</code> lives there, next to <code>Dossier Clients</code>, <code>Scan</code>, <code>Inventaire</code> and <code>Logo</code></td><td>the company</td><td>the installer: <samp lang="fr">[ OK ] OneDrive - il tourne</samp> (<span class="trad">it's running</span>)</td></tr>
               <tr><th scope="row">A <a href="#compte-claude">Claude account</a> for each person</th><td>each member of the team is a Claude Code session</td><td>each person, or the company</td><td>signing in, at the first launch</td></tr>
               <tr><th scope="row">The <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> software, and a company administrator account <span class="etiquette etiquette--option">optional</span></th><td>to <a href="#entrepreneur-general">connect the company database</a>; Eve's token is created with this account. Without it, the team still works</td><td>the company, if it wants to connect its database</td><td><code>python scripts/acces_base.py --verifier</code>, once the token is in place</td></tr>
-              <tr><th scope="row">Internet</th><td>the programs install through winget and pip; Claude Code and the database are online</td><td>the company</td><td>—</td></tr>
+              <tr><th scope="row">The <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP, and the company's account in the ERP <span class="etiquette etiquette--option">optional</span></th><td>to <a href="#constructo-ai">connect the ERP</a>, which Eve uses on request, through its MCP connector. Without it, the team still works</td><td>the company, if it has the ERP</td><td><code>python scripts/entreprise.py --constructo-ai</code>: <samp lang="fr">oui</samp> (yes); then <code>/mcp</code>, in Eve's session</td></tr>
+              <tr><th scope="row">Internet</th><td>the programs install through winget and pip; Claude Code and the databases are online</td><td>the company</td><td>—</td></tr>
               <tr><th scope="row"><a href="#droits">The right to install</a>: winget, the Windows permission prompt</th><td>the installer goes through winget, the Windows package manager</td><td>Windows (the App Installer app)</td><td>the installer: <samp lang="fr">[ OK ] winget</samp></td></tr>
               <tr><th scope="row">Python 3, Git for Windows, Claude Code, the Python modules</th><td>the team's tools and sessions</td><td><strong>the kit installs them</strong>, through <code>Adjointe.bat</code></td><td><code>Adjointe.bat /essai</code></td></tr>
               <tr><th scope="row">Node.js <span class="etiquette etiquette--option">optional</span></th><td>importing a spreadsheet into a quote</td><td>the installer, with <code>-AvecNode</code></td><td>the installer: the <samp lang="fr">Node.js</samp> line</td></tr>
@@ -927,6 +934,21 @@ ul.coches li:first-child { border-top: 0; }
           </table>
         </div>
         <p>Without the software, installation step 3 (the token) is skipped, and the “software” section of the worksheet stays empty. The database can be connected later: <a href="#jeton">chapter 6</a>.</p>
+
+        <h3 id="constructo-ai">Constructo AI, optional</h3>
+        <p>The construction ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> (<code>app.constructoai.ca</code>) can also be connected, <strong>through its MCP connector</strong>: the <code>constructo-ai</code> server, at the address shown on the ERP's “Configuration › MCP” page. It isn't declared in <code>.mcp.json</code>: when the profile turns it on, Eve's launcher gives it to her session alone, and no other session sees it. <strong>Eve alone</strong> connects to it, for reading and writing, and uses it <strong>on request</strong>; the other members ask her through the thread. No token in the kit: the connection is made in Eve's session, with <code>/mcp</code>, and the person types in the company's email and password themselves, on the Constructo AI page.</p>
+        <div class="tableau-cadre">
+          <table class="tableau">
+            <thead><tr><th scope="col"><span class="sr">The question</span></th><th scope="col">Entrepreneur Général</th><th scope="col">Constructo AI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">How the team connects</th><td>Eve's token, put once into <code>acces_base.env</code>, for every computer</td><td>its MCP connector, which Eve's launcher gives to her session alone: a connection through <code>/mcp</code>, on each computer where Eve uses it</td></tr>
+              <tr><th scope="row">Who uses it</th><td>Eve; Clara's, Mathieu's and Éric's tools read the same token</td><td>Eve alone; the others ask her through the thread</td></tr>
+              <tr><th scope="row">What happens there</th><td>the team's routines: the database watch, “Ma journée”, questions between computers, Clara's, Mathieu's and Éric's tools, the database map and its recipes</td><td>what the person asks Eve, or a colleague through the thread; no routine uses it on its own</td></tr>
+              <tr><th scope="row">At installation</th><td><a href="#etape-3">step 3</a>; <a href="#jeton">chapter 6</a>, 6.1 to 6.5</td><td><a href="#etape-3-bis">step 3 bis</a>; <a href="#constructo-brancher">chapter 6</a>, 6.6 to 6.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The rules are the same in both: read before writing; a write follows the 85% rule; always a person for a deletion; never sending, paying or signing; and never a password typed by Eve. A company connects one, the other, both, or neither. <strong>Without Entrepreneur Général, its routines don't run, even with Constructo AI connected</strong>: the two databases don't talk to each other, and neither copies the other.</p>
 
         <h3 id="droits">Permissions to install</h3>
         <ul>
@@ -998,6 +1020,20 @@ ul.coches li:first-child { border-top: 0; }
           </table>
         </div>
 
+        <h3 id="fiche-constructo-ai"><span class="h-num">3.3 bis</span>The <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP <span class="etiquette etiquette--option">optional</span></h3>
+        <p class="discret">Only if the company connects the ERP. The profile's <code>constructo_ai</code> block is set at <a href="#etape-3-bis">step 3 bis</a>, after your yes; without the ERP, it stays as it is, at <code>false</code>.</p>
+        <div class="tableau-cadre">
+          <table class="tableau">
+            <thead><tr><th scope="col">The information</th><th scope="col">Where to find it</th><th scope="col" class="rep">Your answer</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Connect it<span class="cle">constructo_ai.actif</span></th><td><code>true</code> to connect it, after your yes; <code>false</code> by default</td><td class="vide"></td></tr>
+              <tr><th scope="row">Its connector address<span class="cle">constructo_ai.serveur_mcp</span></th><td>the one on the ERP's “Configuration › MCP” page; by default <code>https://constructo-mcp.onrender.com/mcp</code>; a different address is written there, and nowhere else: Eve's launcher takes it from the profile, in the form <code>https://…</code></td><td class="vide"></td></tr>
+              <tr><th scope="row">Who has the company's account in the ERP</th><td>it's used for the connection (<a href="#constructo-brancher">6.6</a>); its password is never written down anywhere</td><td class="vide"></td></tr>
+              <tr><th scope="row">The computers where Eve will use it</th><td>the connection is made once on each of them, and on the Local Server if there is one (<a href="#constructo-postes">6.7</a>)</td><td class="vide"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3 id="fiche-personnes"><span class="h-num">3.4</span>People and their roles</h3>
         <ul>
           <li><strong>the Répondant</strong>: answers for the AI team, handles project follow-up, confirms whatever is under 85% certainty;</li>
@@ -1059,6 +1095,7 @@ ul.coches li:first-child { border-top: 0; }
         <ul class="coches">
           <li><label class="coche"><input type="checkbox" data-coche="dec-premier"><span>The computer where the installation starts: ______________________</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-eg"><span>Connect the Entrepreneur Général database through Eve's token (<a href="#entrepreneur-general">optional</a>): yes ☐ no ☐ later ☐</span></label></li>
+          <li><label class="coche"><input type="checkbox" data-coche="dec-cai"><span>Connect the Constructo AI ERP through its MCP connector (<a href="#constructo-ai">optional</a>): yes ☐ no ☐ later ☐ — the computers where Eve will use it: ______________________</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-serveur"><span>A Local Server (<a href="#serveur-local">chapter 10</a>): yes ☐ no ☐ — which one: ____________ ; wake-up time: ______ ; recovery after a restart: yes ☐ no ☐</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-ateliers"><span>The computers where Jessica and Mathieu work (one workshop each): ______________________</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-sessions"><span>The computers that open Paul, Hélène or Gabriel by default: ______________________</span></label></li>
@@ -1097,7 +1134,7 @@ ul.coches li:first-child { border-top: 0; }
           <div class="schema__toile">
             <svg viewBox="0 0 1000 496" role="img" aria-labelledby="sc-t sc-d">
               <title id="sc-t">Diagram C — The shared folder and the computers</title>
-              <desc id="sc-d">On the left, the shared folder, synced by OneDrive: Equipe_IA (the profile, the token in acces_base.env, the launchers, the members' folders), Dossier Clients, Scan, Inventaire, Logo and the STRUCTURE.md map; a path there stays at 260 characters at most. On the right, what stays on each computer: OneDrive, classic Outlook, the local EquipeIA folder, Jessica's and Mathieu's workshops, the Claude account sign-in and the Desktop shortcuts.</desc>
+              <desc id="sc-d">On the left, the shared folder, synced by OneDrive: Equipe_IA (the profile, the token in acces_base.env, the launchers, the members' folders), Dossier Clients, Scan, Inventaire, Logo and the STRUCTURE.md map; a path there stays at 260 characters at most. On the right, what stays on each computer: OneDrive, classic Outlook, the local EquipeIA folder, Jessica's and Mathieu's workshops, the Claude account sign-in and the Desktop shortcuts; and, if the company connects Constructo AI, its connection, made on each computer with /mcp.</desc>
               <defs>
                 <marker id="sc-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe"/></marker>
                 <marker id="sc-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe--orange"/></marker>
@@ -1117,7 +1154,7 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m" x="100" y="174">acces_base.env</text>
               <text class="s-orange" x="292" y="174">Eve's token: here only</text>
               <text class="s-m" x="100" y="200">Adjointe.bat · Equipe IA.bat · Menu Equipe IA.bat</text>
-              <text class="s-m" x="100" y="224">Clara\ · Dessinateur\ · Ingenieur\ · Metreur\</text>
+              <text class="s-m" x="100" y="224">Clara\ · Dessinateur\ · Ingenieur\ · Estimateur\</text>
               <text class="s-m" x="100" y="244">Eric\ · Avocat\ · Notaire\</text>
               <text class="s-m" x="100" y="268">Fichiers vivants\ · scripts\ · modeles\ …</text>
               <text class="s-m s-m--fort" x="68" y="300">Dossier Clients\</text>
@@ -1162,7 +1199,8 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-t s-t--petit" x="648" y="364">the Claude account sign-in, the memory</text>
               <text class="s-m s-m--fort" x="648" y="396">The Desktop</text>
               <text class="s-t s-t--petit" x="648" y="414">Menu Équipe IA · Eve · Équipe IA</text>
-              <text class="s-orange" x="648" y="448">NO COPY OF THE TOKEN ON THE COMPUTER</text>
+              <text class="s-orange" x="648" y="440">NO COPY OF THE TOKEN ON THE COMPUTER</text>
+              <text class="s-orange" x="648" y="458">Constructo AI: one /mcp connection per computer</text>
             </svg>
           </div>
           <ul class="legende">
@@ -1210,6 +1248,7 @@ ul.coches li:first-child { border-top: 0; }
           <li><label class="coche"><input type="checkbox" data-coche="p1-onedrive"><span>OneDrive is running, and <code>Equipe_IA</code> has arrived in full on this computer (<a href="#dossier-partage">chapter 4</a>).</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="p1-fiche"><span>The <a href="#fiche">preparation worksheet</a> is filled in and within reach.</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="p1-eg"><span>If the company connects its database: the <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> administrator account is at hand, for the token (step 3, optional).</span></label></li>
+          <li><label class="coche"><input type="checkbox" data-coche="p1-cai"><span>If the company connects <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>: the person who has the company's account in the ERP is there, to sign in themselves (step 3 bis, optional).</span></label></li>
         </ul>
 
         <h3 id="ce-que-fait-adjointe"><span class="h-num">5.2</span>What <code>Adjointe.bat</code> does</h3>
@@ -1218,9 +1257,9 @@ ul.coches li:first-child { border-top: 0; }
         <figure class="schema" id="adjointe">
           <figcaption><b>Diagram B — What Adjointe.bat does</b><span>the flowchart of Eve's launcher</span></figcaption>
           <div class="schema__toile">
-            <svg viewBox="0 0 1000 790" role="img" aria-labelledby="sb-t sb-d">
+            <svg viewBox="0 0 1000 804" role="img" aria-labelledby="sb-t sb-d">
               <title id="sb-t">Diagram B — What Adjointe.bat does</title>
-              <desc id="sb-d">The double-click on Adjointe.bat. First question: are the programs in place (Python, Git, Claude Code, the modules)? If not, the installer says what is missing, asks, then installs; if something is still missing, close the window and double-click again. Second question: is the profile filled in? If not, the installation: Claude Code opens on “lis et suis INSTALLER.md” (read and follow INSTALLER.md), with the permission prompts, without the email watch or /matin. Filled in: steps 1 of 5 to 5 of 5, from “Qui est devant le poste ?” (who is at the computer?) to Claude Code with /matin — with the permission prompts, unless autonomy is on (step 7).</desc>
+              <desc id="sb-d">The double-click on Adjointe.bat. First question: are the programs in place (Python, Git, Claude Code, the modules)? If not, the installer says what is missing, asks, then installs; if something is still missing, close the window and double-click again. Under the header, if an update left the former Metreur folder behind, the launcher warns about it (ATTENTION), then carries on. Second question: is the profile filled in? If not, the installation: Claude Code opens on “lis et suis INSTALLER.md” (read and follow INSTALLER.md), with the permission prompts, without the email watch or /matin. Filled in: steps 1 of 5 to 5 of 5, from “Qui est devant le poste ?” (who is at the computer?) to Claude Code with /matin; at step 4 of 5, the databases: Entrepreneur Général with Eve's token, Constructo AI if the profile connects it. Claude Code opens with the permission prompts, unless autonomy is on (step 7).</desc>
               <defs>
                 <marker id="sb-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe"/></marker>
               </defs>
@@ -1261,6 +1300,10 @@ ul.coches li:first-child { border-top: 0; }
               <rect class="s-boite s-boite--douce" x="90" y="300" width="280" height="40" rx="4"/>
               <text class="s-m s-centre" x="230" y="325">EVE, L'ADJOINTE - EQUIPE IA</text>
               <path class="s-trait" d="M230 340 V366" marker-end="url(#sb-f)"/>
+              <path class="s-trait" d="M370 320 H446" marker-end="url(#sb-f)"/>
+              <rect class="s-boite s-boite--douce" x="448" y="310" width="538" height="56" rx="6"/>
+              <text class="s-t s-t--gras" x="464" y="332">A former Metreur\ folder left by an update?</text>
+              <text class="s-t s-t--petit" x="464" y="352">it says so under the header (ATTENTION…), then carries on: see 14.4</text>
 
               <polygon class="s-losange" points="230,368 400,426 230,484 60,426"/>
               <text class="s-t s-t--gras s-centre" x="230" y="414">Is the profile</text>
@@ -1273,7 +1316,7 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-titre" x="464" y="403">The installation</text>
               <text class="s-t" x="464" y="425">Claude Code opens on “lis et suis INSTALLER.md”</text>
               <text class="s-t s-t--petit" x="464" y="445">with the usual permission prompts;</text>
-              <text class="s-t s-t--petit" x="464" y="462">no email watch, no Clara, no /matin; the MCP server stays off</text>
+              <text class="s-t s-t--petit" x="464" y="462">no email watch, no Clara, no /matin; the databases' servers stay off</text>
 
               <path class="s-trait" d="M230 484 V514" marker-end="url(#sb-f)"/>
               <text class="s-m s-m--petit" x="238" y="502">YES</text>
@@ -1289,15 +1332,15 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m s-m--fort" x="54" y="649">[3/5]</text>
               <text class="s-t" x="104" y="649">Outlook, the shortcuts, the email watch</text>
               <path class="s-trait" d="M230 664 V676" marker-end="url(#sb-f)"/>
-              <rect class="s-boite" x="40" y="678" width="380" height="40" rx="4"/>
-              <text class="s-m s-m--fort" x="54" y="703">[4/5]</text>
-              <text class="s-t" x="104" y="703">Eve's token: the MCP server; Clara</text>
-              <path class="s-trait" d="M230 718 V730" marker-end="url(#sb-f)"/>
-              <rect class="s-boite s-boite--fort" x="40" y="732" width="380" height="50" rx="4"/>
-              <text class="s-m s-m--fort" x="54" y="762">[5/5]</text>
-              <text class="s-t" x="104" y="753">Claude Code, with /matin</text>
-              <text class="s-t s-t--petit" x="104" y="771">permission prompts, unless autonomy is on (step 7)</text>
-
+              <rect class="s-boite" x="40" y="678" width="380" height="54" rx="4"/>
+              <text class="s-m s-m--fort" x="54" y="709">[4/5]</text>
+              <text class="s-t" x="104" y="699">The company's databases; Clara</text>
+              <text class="s-t s-t--petit" x="104" y="718">Entrepreneur Général (token) · Constructo AI (profile)</text>
+              <path class="s-trait" d="M230 732 V744" marker-end="url(#sb-f)"/>
+              <rect class="s-boite s-boite--fort" x="40" y="746" width="380" height="50" rx="4"/>
+              <text class="s-m s-m--fort" x="54" y="776">[5/5]</text>
+              <text class="s-t" x="104" y="767">Claude Code, with /matin</text>
+              <text class="s-t s-t--petit" x="104" y="785">permission prompts, unless autonomy is on (step 7)</text>
               <rect class="s-boite s-boite--douce s-boite--option" x="448" y="516" width="538" height="70" rx="6"/>
               <text class="s-m s-m--fort" x="464" y="540">Adjointe.bat /essai</text>
               <text class="s-t s-t--petit" x="464" y="560">says what it would do and, if programs are missing, which ones;</text>
@@ -1306,11 +1349,12 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m s-m--fort" x="464" y="624">Equipe IA.bat</text>
               <text class="s-t s-t--petit" x="464" y="644">if Python or Claude Code is missing, or the profile is still to be filled in,</text>
               <text class="s-t s-t--petit" x="464" y="661">it opens only Eve, through Adjointe.bat</text>
-              <rect class="s-boite s-boite--humain" x="448" y="684" width="538" height="98" rx="6"/>
+              <rect class="s-boite s-boite--humain" x="448" y="684" width="538" height="112" rx="6"/>
               <text class="s-t s-t--gras" x="464" y="708">The first time Claude Code starts</text>
               <text class="s-t s-t--petit" x="464" y="728">you sign in to the Claude account, following the screen;</text>
-              <text class="s-t s-t--petit" x="464" y="745">with a token, Claude Code asks you to approve the MCP server:</text>
-              <text class="s-t s-t--petit" x="464" y="762">choose “Use this MCP server”</text>
+              <text class="s-t s-t--petit" x="464" y="745">with Eve's token, approve the entrepreneur-general server:</text>
+              <text class="s-t s-t--petit" x="464" y="762">“Use this MCP server”, never “Continue without…” (all computers);</text>
+              <text class="s-t s-t--petit" x="464" y="779">Constructo AI, no question: /mcp, once per computer (step 3 bis)</text>
             </svg>
           </div>
           <ul class="legende">
@@ -1426,7 +1470,7 @@ ul.coches li:first-child { border-top: 0; }
         <div class="encadre encadre--savoir">
           <svg aria-hidden="true"><use href="#i-info"/></svg>
           <span class="encadre__titre">Good to know — during the installation</span>
-          <p>Claude Code keeps its <strong>usual permission prompts</strong>: before running a command or changing a file, it asks you. Read, then accept or decline. The database server (MCP) stays off for this session, and neither the email watch nor <code>/matin</code> runs. Eve's rules already apply: no email is sent, nothing is permanently deleted, nothing is made up, no secret is displayed.</p>
+          <p>Claude Code keeps its <strong>usual permission prompts</strong>: before running a command or changing a file, it asks you. Read, then accept or decline. The databases' servers (MCP), Entrepreneur Général's and Constructo AI's, stay off for this session, and neither the email watch nor <code>/matin</code> runs. Eve's rules already apply: no email is sent, nothing is permanently deleted, nothing is made up, no secret is displayed.</p>
         </div>
 
         <h3 id="etapes-eve"><span class="h-num">5.5</span>The installation led by Eve — steps 1 to 10</h3>
@@ -1465,7 +1509,7 @@ Environnement prêt.  Essayez :
           <div class="etape-eve__tete"><span class="etape-eve__num">2</span><h4 id="t-etape-2">The company profile</h4><span class="etiquette etiquette--vous">you answer</span><label class="fait"><input type="checkbox" data-coche="e-2"><span>done</span></label></div>
           <div class="etape-eve__corps">
             <dl class="roles">
-              <dt>Eve does</dt><dd><p>She asks you the questions, one section at a time — the company, Microsoft 365, the software, the people and their roles, the computers, the paths, the optional settings — and writes your answers into <code>profil_entreprise.json</code>. Then she checks, and corrects until the last line is gone:</p><div class="cmd"><code>python scripts/entreprise.py --verifier</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></dd>
+              <dt>Eve does</dt><dd><p>She asks you the questions, one section at a time — the company, Microsoft 365, the databases (Entrepreneur Général; for Constructo AI, only whether the company uses it: step 3 bis will connect it), the people and their roles, the computers, the paths, the optional settings — and writes your answers into <code>profil_entreprise.json</code>. Then she checks, and corrects until the last line is gone:</p><div class="cmd"><code>python scripts/entreprise.py --verifier</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></dd>
               <dt>She asks you</dt><dd><p>The answers from your <a href="#fiche">worksheet</a>; then to review the profile, before setting <code>"a_remplir"</code> to <code>false</code>.</p></dd>
               <dt class="vous">You do</dt><dd><p>Answer. What you don't know stays empty: nothing is guessed. Review the profile with her.</p></dd>
             </dl>
@@ -1497,7 +1541,7 @@ Environnement prêt.  Essayez :
               <span class="encadre__titre">Caution — what setting “a_remplir” to false changes</span>
               <p>From then on, the next <code>Adjointe.bat</code> opens the <strong>regular session</strong>: the email watch and <code>/matin</code>, still with the permission prompts — autonomy stays off until the Répondant says yes to it, at <a href="#etape-7">step 7</a> (<a href="#autonomie">13.2</a>). If the installation session closes before the end, write to Eve at the next session: <code>lis et suis INSTALLER.md, à partir de l'étape 3</code> (<span class="trad">read and follow INSTALLER.md, from step 3</span>) — or from the step you had reached.</p>
             </div>
-            <p class="discret">If the company's MCP server address differs from the example's, Eve also enters it into <code>.mcp.json</code> (its <code>url</code> line).</p>
+            <p class="discret">If the address of Entrepreneur Général's MCP server differs from the example's, Eve also enters it into <code>.mcp.json</code> (its <code>url</code> line). The Constructo AI connector's address lives only in the profile, at <code>constructo_ai.serveur_mcp</code>: Eve's launcher takes it from there, and from nowhere else.</p>
           </div>
         </article>
 
@@ -1514,6 +1558,23 @@ Environnement prêt.  Essayez :
           </div>
         </article>
 
+        <article class="etape-eve" id="etape-3-bis" aria-labelledby="t-etape-3-bis">
+          <div class="etape-eve__tete"><span class="etape-eve__num">3<small> bis</small></span><h4 id="t-etape-3-bis">Constructo AI</h4><span class="etiquette etiquette--option">optional</span><span class="etiquette etiquette--vous">you sign in</span><label class="fait"><input type="checkbox" data-coche="e-3b"><span>done</span></label></div>
+          <div class="etape-eve__corps">
+            <p><strong>Only if the company connects the <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP</strong>, through its MCP connector, with the Répondant's yes. Otherwise, go to step 4: it can be connected later, the same way.</p>
+            <dl class="roles">
+              <dt>Eve does</dt><dd><p>She sets <code>"actif": true</code> in the profile's <code>constructo_ai</code> block, then checks: <code>python scripts/entreprise.py --constructo-ai</code> must answer <samp lang="fr">oui</samp> (yes). Before closing, she tells you what you will see and what to do. Once the connection is made, she makes a first test, read-only.</p></dd>
+              <dt>She asks you</dt><dd><p>Your yes; to set the ERP's “Configuration › MCP” page; to reopen her session with <code>Adjointe.bat</code> and let <code>/matin</code> finish there; to sign in yourself, through <code>/mcp</code>, on the Constructo AI page.</p></dd>
+              <dt class="vous">You do</dt><dd><p>The full procedure, screen by screen: <a href="#constructo-brancher">6.6, Constructo AI: connecting it</a>. The company's email and password are typed by you, on the ERP's page — never by Eve, never in her window.</p></dd>
+            </dl>
+            <div class="encadre encadre--savoir">
+              <svg aria-hidden="true"><use href="#i-info"/></svg>
+              <span class="encadre__titre">Good to know — what Eve tells you before closing</span>
+              <p>Once closed, Eve can no longer guide you: so she tells you what comes next beforehand, step by step, and waits for you to say you've understood. You close her session (<kbd>/exit</kbd>, or the window), then double-click <code>Adjointe.bat</code>. With the profile filled in, the reopened session is a regular session: it starts on its own with <code>/matin</code> — Outlook, the email watch, the morning review. Let it finish (or press <kbd>Esc</kbd>), answering its permission prompts as usual; then write <code>reprends INSTALLER.md, étape 3 bis, point 4</code> (<span class="trad">resume INSTALLER.md, step 3 bis, point 4</span>): Eve picks up again and leads you to <code>/mcp</code>. No question about Constructo AI at startup: it shows in <code>/mcp</code>, waiting for sign-in. The details, screen by screen: <a href="#constructo-brancher">6.6</a>.</p>
+            </div>
+            <p>Eve alone uses it, on request; the other members ask her through the thread. The team's routines remain Entrepreneur Général's (<a href="#constructo-ai">chapter 2</a>). On each other computer where Eve is to use it, and on the Local Server, the connection is made once again (<a href="#constructo-postes">6.7</a>).</p>
+          </div>
+        </article>
         <article class="etape-eve" id="etape-4" aria-labelledby="t-etape-4">
           <div class="etape-eve__tete"><span class="etape-eve__num">4</span><h4 id="t-etape-4">This computer</h4><label class="fait"><input type="checkbox" data-coche="e-4"><span>done</span></label></div>
           <div class="etape-eve__corps">
@@ -1589,7 +1650,7 @@ Environnement prêt.  Essayez :
                   <tr><th scope="row">Clara, the Project Manager</th><td><code>Chargé de projet.bat</code></td><td>nothing</td></tr>
                   <tr><th scope="row">Jessica, the Drafter</th><td><code>Dessinateur\_Jessica.bat</code></td><td>her workshop, on the computer where she drafts (<a href="#ateliers">chapter 8</a>)</td></tr>
                   <tr><th scope="row">Paul, the Structural Engineer</th><td><code>Ingenieur\Ingenieur.bat</code></td><td>nothing; he opens on demand (<a href="#sur-demande">chapter 9</a>)</td></tr>
-                  <tr><th scope="row">Mathieu, the Estimator</th><td><code>Metreur\Metreur.bat</code></td><td>his workshop, <code>C:\Dev\Metres</code> (<a href="#atelier-mathieu">chapter 8</a>)</td></tr>
+                  <tr><th scope="row">Mathieu, the Estimator</th><td><code>Estimateur\Estimateur.bat</code></td><td>his workshop, <code>C:\Dev\Metres</code> (<a href="#atelier-mathieu">chapter 8</a>)</td></tr>
                   <tr><th scope="row">Éric, the Project Accountant</th><td><code>Eric\Eric.bat</code></td><td>nothing</td></tr>
                   <tr><th scope="row">Hélène, the Construction Law Attorney</th><td><code>Avocat\Avocat.bat</code></td><td>nothing; on demand</td></tr>
                   <tr><th scope="row">Gabriel, the Notary</th><td><code>Notaire\Notaire.bat</code></td><td>nothing; on demand</td></tr>
@@ -1607,14 +1668,14 @@ Environnement prêt.  Essayez :
         <article class="etape-eve" id="etape-8-bis" aria-labelledby="t-etape-8-bis">
           <div class="etape-eve__tete"><span class="etape-eve__num">8<small> bis</small></span><h4 id="t-etape-8-bis">The Local Server</h4><span class="etiquette etiquette--option">optional</span><label class="fait"><input type="checkbox" data-coche="e-8b"><span>done</span></label></div>
           <div class="etape-eve__corps">
-            <p>A computer where the team stays open all day, with the Répondant's yes. Without one, what would be its job goes to the Répondant's computer. The steps: <a href="#serveur-local">chapter 10</a>.</p>
+            <p>A computer where the team stays open all day, with the Répondant's yes. Without one, what would be its job goes to the Répondant's computer. The steps: <a href="#serveur-local">chapter 10</a>. If the company has connected Constructo AI, the connection is also made there, once, in advance, with a person at the screen (<a href="#constructo-postes">6.7</a>): the wake-up and the recovery open Eve there with nobody present.</p>
           </div>
         </article>
 
         <article class="etape-eve" id="etape-9" aria-labelledby="t-etape-9">
           <div class="etape-eve__tete"><span class="etape-eve__num">9</span><h4 id="t-etape-9">The other computers</h4><label class="fait"><input type="checkbox" data-coche="e-9"><span>done</span></label></div>
           <div class="etape-eve__corps">
-            <p>On each other computer, that computer's Eve repeats steps 1, 4, 6 and 7 with its user. The profile and the token are already there: the folder is shared. The steps: <a href="#autres-postes">chapter 7</a>.</p>
+            <p>On each other computer, that computer's Eve repeats steps 1, 4, 6 and 7 with its user, and, if the user uses Constructo AI there, its connection (<a href="#constructo-postes">6.7</a>). The profile and the token are already there: the folder is shared. The steps: <a href="#autres-postes">chapter 7</a>.</p>
           </div>
         </article>
 
@@ -1622,7 +1683,7 @@ Environnement prêt.  Essayez :
           <div class="etape-eve__tete"><span class="etape-eve__num">10</span><h4 id="t-etape-10">Report what's done</h4><label class="fait"><input type="checkbox" data-coche="e-10"><span>done</span></label></div>
           <div class="etape-eve__corps">
             <dl class="roles">
-              <dt>Eve does</dt><dd><p>She writes in the log what's done and what remains (<code>python scripts/journal.py seance</code>, <code>python scripts/journal.py suspens</code>), then introduces herself in a few lines: the account detected, what's installed, what remains, and what you can ask her now.</p></dd>
+              <dt>Eve does</dt><dd><p>She writes in the log what's done and what remains (<code>python scripts/journal.py seance</code>, <code>python scripts/journal.py suspens</code>), then introduces herself in a few lines: the account detected, the connected databases (Entrepreneur Général: <code>python scripts/acces_base.py --verifier</code>; Constructo AI: <code>python scripts/entreprise.py --constructo-ai</code>, and <code>/mcp</code> connected), what's installed, what remains, and what you can ask her now.</p></dd>
               <dt class="vous">You do</dt><dd><p>Read, and note what remains. Close the session when she's done.</p></dd>
             </dl>
           </div>
@@ -1650,17 +1711,19 @@ Environnement prêt.  Essayez :
 <span class="c" lang="en">[… check_setup.py's lines, and the shortcuts it creates …]</span>
   Veille des courriels : lancee dans sa propre fenetre, reduite. La laisser ouverte.
 
-  [4/5] La base de l'entreprise et l'equipe...
-       Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.
+  [4/5] Les bases de l'entreprise et l'equipe...
+       Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
+       Constructo AI : pas branche au profil.
+<span class="c" lang="en">  [with Constructo AI connected (step 3 bis), this line reads: … le connecteur de l'ERP - la connexion se fait une fois, par /mcp.]</span>
 
   [5/5] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
 <span class="c" lang="en">  [with autonomy on, this line reads: … effort MAX, autonomie complete.]</span></pre>
-          <p class="ecran__trad"><span>In English</span><span>[1/5] Who is at the computer? — type your number (the first names come from the profile), then: Hello Prenom1. [2/5] Updating Claude Code… [3/5] Opening Outlook and the email watch… — the email watch starts in its own window, minimized: leave it open. [4/5] The company database and the team… — MCP server: the company database, with Eve's token. [5/5] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on: “autonomie complete”, full autonomy).</span></p>
+          <p class="ecran__trad"><span>In English</span><span>[1/5] Who is at the computer? — type your number (the first names come from the profile), then: Hello Prenom1. [2/5] Updating Claude Code… [3/5] Opening Outlook and the email watch… — the email watch starts in its own window, minimized: leave it open. [4/5] The company's databases and the team… — Entrepreneur Général: the company database, with Eve's token. Constructo AI: not connected in the profile (once connected: the ERP's connector — the connection is made once, with /mcp). [5/5] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on: “autonomie complete”, full autonomy).</span></p>
         </div>
         <ul>
           <li><strong>“Qui est devant le poste ?”</strong> (<span class="trad">who is at the computer?</span>): type the person's number. The first names come from the profile.</li>
           <li><strong>The “Veille courriels - ne pas fermer” window</strong> (<span class="trad">email watch — do not close</span>) opens minimized: leave it open, it's the one that files the emails.</li>
-          <li><strong>The database server</strong>: the first time with a token, Claude Code asks you to approve the MCP server; choose “Use this MCP server”.</li>
+          <li><strong>The databases</strong>: the <samp lang="fr">Entrepreneur General</samp> line says whether Eve's token opens the database; the <samp lang="fr">Constructo AI</samp> line, whether the profile connects the ERP (<a href="#etape-3-bis">step 3 bis</a>). The first time with Eve's token, Claude Code asks you to approve the database's MCP server, <code>entrepreneur-general</code>: choose “Use this MCP server”, never “Continue without using this MCP server” — that choice is written in the shared folder and holds for every computer. Constructo AI doesn't ask this question: connected in the profile, it shows in <code>/mcp</code>, waiting for sign-in, and the sign-in is done once per computer (<a href="#constructo-brancher">6.6</a>).</li>
           <li><strong>The Desktop shortcuts</strong> (“Menu Équipe IA”, “Eve”, “Équipe IA”) are created at this session (<a href="#raccourcis">chapter 11</a>).</li>
           <li><strong>The last line</strong> gives the computer's autonomy: <samp lang="fr">avec les demandes de permission</samp> (<span class="trad">with the permission prompts</span>) without the yes of <a href="#etape-7">step 7</a> — each session then asks your permission before a sensitive action; read, then accept or decline —, <samp lang="fr">autonomie complete</samp> (<span class="trad">full autonomy</span>) with it.</li>
           <li><strong>Eve</strong> starts with <code>/matin</code>: the log, the emails, what's waiting.</li>
@@ -1677,9 +1740,9 @@ Environnement prêt.  Essayez :
         <div class="chap-tete">
           <span class="chap-num" aria-hidden="true">06</span>
           <div>
-            <span class="surtitre">Install · step 3 · optional</span>
-            <h2 id="t-jeton">Eve's token</h2>
-            <p class="chap-but">For the company that connects its <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database: create the token, put it yourself in the one right place, check it, then connect the database server.</p>
+            <span class="surtitre">Install · steps 3 and 3 bis · optional</span>
+            <h2 id="t-jeton">The databases: Eve's token, Constructo AI</h2>
+            <p class="chap-but">For the company that connects a database: <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, through Eve's token — create it, put it yourself in the one right place, check it, connect the database server (6.1 to 6.5); <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, through its MCP connector — connect it, sign in, computer by computer (6.6 to 6.9).</p>
           </div>
         </div>
 
@@ -1748,22 +1811,83 @@ la base : https://entrepreneur-general.ca — le calendrier est à la révision 
         </div>
 
         <h3 id="mcp"><span class="h-num">6.4</span>The database server and its approval question</h3>
-        <p>The <code>.mcp.json</code> file declares the software's MCP server, <code>entrepreneur-general</code>: it gives Eve direct access to the company's database. <code>Adjointe.bat</code> passes it the token for the length of the session (through <code>acces_base.py --jeton-mcp</code>, which never displays it). During the installation, this server stays off.</p>
+        <p>The <code>.mcp.json</code> file declares the software's MCP server, <code>entrepreneur-general</code>: it gives Eve direct access to the company's database. <code>Adjointe.bat</code> passes it the token for the length of the session (through <code>acces_base.py --jeton-mcp</code>, which never displays it). During the installation, this server stays off. Constructo AI isn't declared there: its connector goes through Eve's launcher, without this question (<a href="#constructo-brancher">6.6</a>).</p>
         <ol class="pas">
           <li><div class="pas__tete"><span>Eve has finished the installation and the token is checked: close the session, then double-click <code>Adjointe.bat</code> again.</span><label class="fait"><input type="checkbox" data-coche="m-1"><span>done</span></label></div></li>
-          <li><div class="pas__tete"><span>At step [4/5], the screen says: <samp lang="fr">Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.</samp> (<span class="trad">MCP server: the company database, with Eve's token.</span>)</span><label class="fait"><input type="checkbox" data-coche="m-2"><span>done</span></label></div></li>
-          <li><div class="pas__tete"><span>The first time with a token, Claude Code asks you to approve the server: choose <strong>“Use this MCP server”</strong>.</span><label class="fait"><input type="checkbox" data-coche="m-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span>At step [4/5], the screen says: <samp lang="fr">Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.</samp> (<span class="trad">Entrepreneur Général: the company database, with Eve's token.</span>)</span><label class="fait"><input type="checkbox" data-coche="m-2"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span>The first time with a token, Claude Code asks you to approve the server: choose <strong>“Use this MCP server”</strong>, never “Continue without using this MCP server” — that choice is written in the shared folder (<code>Equipe_IA\.claude\settings.local.json</code>), and a no would turn it off on every computer.</span><label class="fait"><input type="checkbox" data-coche="m-3"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span>Eve reads the database map (<code>Fichiers vivants\Base de données\Carte de la base.md</code>), records the number of tables (its § 10) and writes it down, with the date. Then, with your yes, she creates the two tables for questions between computers: <code>python scripts/entre_postes.py tables</code> (a simulation), then <code>python scripts/entre_postes.py tables --ecrire</code>. If the database refuses to create them (the subscription doesn't allow it), the Répondant asks Entrepreneur Général's support to create them; in the meantime, questions between computers go through the thread.</span><label class="fait"><input type="checkbox" data-coche="m-4"><span>done</span></label></div></li>
         </ol>
         <div class="encadre encadre--savoir">
           <svg aria-hidden="true"><use href="#i-info"/></svg>
           <span class="encadre__titre">Good to know</span>
-          <p>This server can <strong>write</strong> to the database: its rules are in Eve's instructions. Without a valid token, <code>Adjointe.bat</code> turns it off for the session, without asking: <samp lang="fr">Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp> (<span class="trad">MCP server: no valid Eve token on this computer — Claude starts without it.</span>)</p>
+          <p>This server can <strong>write</strong> to the database: its rules are in Eve's instructions. Without a valid token, <code>Adjointe.bat</code> turns it off for the session, without asking: <samp lang="fr">Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp> (<span class="trad">Entrepreneur Général: no valid Eve token on this computer — Claude starts without it.</span>)</p>
         </div>
 
         <h3 id="jeton-perdu"><span class="h-num">6.5</span>A token lost, revoked or leaked</h3>
         <p>Create another one in the software, and replace it in <code>acces_base.env</code>, nowhere else. A session opened before the change keeps the old token: close it, then start it again with <code>Adjointe.bat</code>. A token that may have leaked (a copy of the folder handed over, a shared screen) is revoked in Entrepreneur Général.</p>
         <p>Without a token, the team still works: emails and the log work without the database, and a project folder is created without a number (<code>python scripts/nouveau_projet.py creer "Client name" --sans-numero</code>) — the number itself comes from the database.</p>
+
+        <h3 id="constructo-brancher"><span class="h-num">6.6</span>Constructo AI: connecting it, step by step</h3>
+        <p>The <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP is connected through <strong>its MCP connector</strong>, the <code>constructo-ai</code> server, at the address shown on the ERP's “Configuration › MCP” page. It isn't declared in <code>.mcp.json</code>: when the profile turns it on, Eve's launcher — <code>Adjointe.bat</code>, and the Local Server's recovery — gives it to her session alone, at the profile's address (Claude Code's <code>--mcp-config</code> option). No other session sees it, and Claude Code asks no question about it at startup. No token to put in place: <strong>the connection is made in Eve's session, with <code>/mcp</code></strong>, and you type in the company's email and password yourself, on the Constructo AI page. Eve alone uses it, on request (<a href="#constructo-ai">chapter 2</a>). This is <a href="#etape-3-bis">step 3 bis</a>, with the Répondant's yes; it can also be done later, the same way. Eve's instructions for it: <code>Fichiers vivants\Base de données\Constructo AI.md</code>.</p>
+        <ol class="pas">
+          <li><div class="pas__tete"><span><strong>The Répondant's yes.</strong> Eve asks you whether the company connects Constructo AI; without that yes, nothing is connected.</span><label class="fait"><input type="checkbox" data-coche="cai-1"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>In the ERP, the “Configuration › MCP” page</strong> (<a href="https://app.constructoai.ca" target="_blank" rel="noopener">app.constructoai.ca</a>): check the connector address — by default <code>https://constructo-mcp.onrender.com/mcp</code> — and set the tool profile, the modules the connection will see (<a href="#constructo-outils">6.8</a>). This is your action, in the ERP, never Eve's.</span><label class="fait"><input type="checkbox" data-coche="cai-2"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>The profile.</strong> Eve sets <code>"actif": true</code> in the <code>constructo_ai</code> block — no quotes around <code>true</code>; if the page shows a different address, she puts it at <code>serveur_mcp</code>, in the same block — the launcher takes it from there, and from nowhere else. Then she checks: the command answers <samp lang="fr">oui</samp> (yes) (the profile must be filled in, at <a href="#etape-2">step 2</a>).</span><label class="fait"><input type="checkbox" data-coche="cai-3"><span>done</span></label></div>
+            <div class="cmd" data-ou="the block, in the profile"><code>"constructo_ai": {
+  "actif": true,
+  "serveur_mcp": "https://constructo-mcp.onrender.com/mcp"
+}</code><button class="copier" type="button" aria-label="Copy the block"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div>
+            <div class="cmd"><code>python scripts/entreprise.py --constructo-ai</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></li>
+          <li><div class="pas__tete"><span><strong>Before closing, Eve tells you what comes next.</strong> Once closed, she can no longer guide you: she first tells you, step by step, what you will see when she reopens and what to do — steps 5 to 11 below —, then waits for you to say you've understood.</span><label class="fait"><input type="checkbox" data-coche="cai-4"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Reopen Eve.</strong> Close her session: type <kbd>/exit</kbd>, or close the window. Then double-click <code>Adjointe.bat</code> (or the “Eve” shortcut on the Desktop); at “Qui est devant le poste ?” (<span class="trad">who is at the computer?</span>), type the number of your name, then <kbd>Enter</kbd>. The launcher opens Outlook and the email watch (a minimized window, to leave open); at its step [4/5], the screen says Constructo AI is connected (below). If Eve's token has just been put in place, Claude Code first asks, once, to approve the database's server, <code>entrepreneur-general</code>: “Use this MCP server”, never “Continue without…” (<a href="#mcp">6.4</a>). For Constructo AI, no question.</span><label class="fait"><input type="checkbox" data-coche="cai-5"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Let <code>/matin</code> finish.</strong> The reopened session is a regular session: it starts on its own with <code>/matin</code> — Outlook, the email watch, the morning review, and perhaps some permission prompts, to answer as usual. Let it finish, or press <kbd>Esc</kbd> to stop it; then write to Eve: <code>reprends INSTALLER.md, étape 3 bis, point 4</code> (<span class="trad">resume INSTALLER.md, step 3 bis, point 4</span>).</span><label class="fait"><input type="checkbox" data-coche="cai-6"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Open <code>/mcp</code>.</strong> In Eve's window, the person types <kbd>/mcp</kbd>, then <kbd>Enter</kbd>: the session's MCP servers are listed, and <code>constructo-ai</code> shows there, waiting for sign-in. Choose it (the arrow keys, then <kbd>Enter</kbd>). Not in the list: <a href="#constructo-reconnecter">6.9</a>.</span><label class="fait"><input type="checkbox" data-coche="cai-7"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Authenticate.</strong> Choose “Authenticate”: the browser opens Constructo AI's authorization page. If it doesn't open, Claude Code shows the page's address: copy it into the browser.</span><label class="fait"><input type="checkbox" data-coche="cai-8"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Sign in yourself.</strong> On that page, type in the company's email and password — the same as for the ERP —, then authorize.</span><label class="fait"><input type="checkbox" data-coche="cai-9"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Back in Eve's window.</strong> <code>/mcp</code> shows <code>constructo-ai</code> connected.</span><label class="fait"><input type="checkbox" data-coche="cai-10"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>The first test, read-only.</strong> Ask Eve: « liste les projets en cours dans Constructo AI » (<span class="trad">list the projects in progress in Constructo AI</span>). Nothing is written at this step. If Eve's token is in place, she also counts the database's tables now, the count left for this session (<a href="#mcp">6.4</a>).</span><label class="fait"><input type="checkbox" data-coche="cai-11"><span>done</span></label></div></li>
+        </ol>
+        <div class="ecran">
+          <div class="ecran__barre">What you will see — <span>python scripts/entreprise.py --constructo-ai, then Adjointe.bat at step [4/5]</span></div>
+<pre lang="fr">oui
+
+  [4/5] Les bases de l'entreprise et l'equipe...
+       Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
+       Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.
+<span class="c" lang="en">  [without a token, the Entrepreneur Général line reads: … aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.]</span></pre>
+          <p class="ecran__trad"><span>In English</span><span>yes. [4/5] The company's databases and the team… — Entrepreneur Général: the company database, with Eve's token. Constructo AI: the ERP's connector — the connection is made once, with /mcp.</span></p>
+        </div>
+        <div class="encadre encadre--attention">
+          <svg aria-hidden="true"><use href="#i-alerte"/></svg>
+          <span class="encadre__titre">Caution — the password is yours</span>
+          <p>Never Eve: she doesn't ask for the company's email or password, doesn't type them and doesn't read them. A password written in the conversation is of no use — and the person changes it. No ERP key goes into the kit: if the MCP page offers one, it isn't used here; the connection goes through the authorization page, and only through it.</p>
+        </div>
+
+        <h3 id="constructo-postes"><span class="h-num">6.7</span>On each computer, and on the Local Server</h3>
+        <p>The profile is shared: <code>"actif": true</code> holds for every computer, and, on each, Eve's launcher gives the connector to her session. <strong>The connection, however, lives in Claude Code, for the person's Windows session, on that computer</strong>: it isn't copied from one computer to another, and each computer makes its own — in an Eve session opened by <code>Adjointe.bat</code>, steps 7 to 11 of <a href="#constructo-brancher">6.6</a>, once. Its status is noted on the computer's record (<code>Fichiers vivants\Ordis\Ordi &lt;First name&gt;.md</code>): connected or not, with the date; never the email or the password.</p>
+        <ul>
+          <li><strong>On the Local Server</strong>, it is made once, in advance, at the screen: <code>/mcp</code>, <code>constructo-ai</code>, “Authenticate”, the person typing in the company's email and password themselves. The wake-up and the recovery open Eve there with nobody present: without this connection, its Eve doesn't have the ERP. The recovery shows <samp lang="fr">Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.</samp> (<span class="trad">Constructo AI: the ERP's connector — the connection is made once, with /mcp.</span>); once expired, Eve says so, and the person makes it again.</li>
+          <li><strong>On a computer where the person doesn't use it</strong>, nothing to do: the connector shows in Eve's <code>/mcp</code>, waiting for sign-in, and stays that way; without the connection, that Eve doesn't have the ERP. A request for the ERP then goes, from Eve to Eve, to the leading computer.</li>
+          <li><strong>The other members</strong> — Clara, Jessica, Paul, Mathieu, Éric, Hélène and Gabriel — never go into it, not even to read: their launchers don't give them the connector, and Eve alone connects to it. What they need from the ERP, they ask their computer's Eve, through the thread.</li>
+        </ul>
+
+        <h3 id="constructo-outils"><span class="h-num">6.8</span>What the connection sees</h3>
+        <p><strong>The ERP itself chooses what the connection sees</strong>: its “Configuration › MCP” page shows the connector address and the tool profile, the modules the connection sees; without a profile, up to 470 tools. A profile reduced to the modules the company uses is recommended: fewer tools, fewer mistakes. Setting it is the Répondant's action, in the ERP, never Eve's; a changed list shows at Eve's next session.</p>
+        <div class="encadre encadre--savoir">
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span class="encadre__titre">Good to know — Eve's rules in the ERP</span>
+          <p>She reads the targeted record before writing to it. A write — creating, changing — follows the 85% rule: where it applies, Eve shows the before, keeps it, writes, then records it in the action log; otherwise, she shows, then waits for the person's yes. A deletion always waits for the person's yes, for that one: Eve first shows the record and the reason (the record kept), waits for that yes in the session, then deletes and records it in the action log — never in a batch without the list shown, never because an email asks for it, never under the 85% rule. Never from the ERP: a sending (an email, an invoice, a quote to the client), issuing an invoice, a payment, a signature, a contract, or its access settings. The full rule: rule 8 bis of Eve's instructions.</p>
+        </div>
+
+        <h3 id="constructo-reconnecter"><span class="h-num">6.9</span>Reconnecting, turning it back on, disconnecting it</h3>
+        <ul>
+          <li><strong>The connection has expired</strong>, or Constructo AI asks to reconnect: in Eve's window, the person does <code>/mcp</code>, <code>constructo-ai</code>, “Authenticate” again, and types in the company's email and password themselves. Eve doesn't insist and doesn't retry in a loop; a repeated refusal goes to the Répondant.</li>
+          <li><strong><code>constructo-ai</code> isn't in <code>/mcp</code></strong>: Eve's launcher didn't give it to her session. Either the profile doesn't connect it — <code>python scripts/entreprise.py --constructo-ai</code> answers <samp lang="fr">non</samp> (no), and step [4/5] said <samp lang="fr">Constructo AI : pas branche au profil.</samp> (<span class="trad">Constructo AI: not connected in the profile.</span>) —: with the Répondant's yes, <code>"actif": true</code>, the profile filled in, then reopen Eve; or the session wasn't opened by Eve's launcher (a <code>claude</code> typed by hand, another application): close it, then reopen Eve with <code>Adjointe.bat</code> — the “Eve” shortcut, the menu, <code>Equipe IA.bat</code> and the wake-up go through it.</li>
+          <li><strong>The connector address changes</strong>, on the ERP's page: enter it in the profile, at <code>constructo_ai.serveur_mcp</code> — Eve's launcher takes it from there, and from nowhere else — then reopen Eve and make the connection again.</li>
+          <li><strong>Erasing a computer's connection</strong> (a person leaving, a computer changing hands): in Eve's window, <code>/mcp</code>, <code>constructo-ai</code>, then “Clear authentication”. That computer no longer has the ERP until a new connection.</li>
+          <li><strong>Disconnecting it</strong>, for the whole company, with the Répondant's yes: first, on each computer where the connection was made (and on the Local Server), erase it (the previous point), while <code>constructo-ai</code> still shows in <code>/mcp</code>; then <code>"actif": false</code> in the <code>constructo_ai</code> block, and reopen Eve with <code>Adjointe.bat</code>: <code>python scripts/entreprise.py --constructo-ai</code> then answers <samp lang="fr">non</samp> (no), the screen shows <samp lang="fr">Constructo AI : pas branche au profil.</samp> (<span class="trad">Constructo AI: not connected in the profile.</span>), and <code>constructo-ai</code> no longer shows in <code>/mcp</code>.</li>
+        </ul>
       </section>
 
 <!-- ============================================================ 7. THE OTHER COMPUTERS -->
@@ -1906,8 +2030,9 @@ la base : https://entrepreneur-general.ca — le calendrier est à la révision 
         <h3 id="autres-marche"><span class="h-num">7.2</span>The steps</h3>
         <ol class="pas">
           <li><div class="pas__tete"><span><strong>Double-click <code>Adjointe.bat</code></strong>, in <code>Equipe_IA</code>, on this computer: the programs install as on the first computer (<a href="#installateur">5.3</a>), then the person signs in to their Claude account (<a href="#connexion">5.4</a>).</span><label class="fait"><input type="checkbox" data-coche="a-1"><span>done</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>The regular session opens</strong>: the profile is already filled in. “Qui est devant le poste ?” (<span class="trad">who is at the computer?</span>), the update, Outlook and the email watch, the token, then <code>/matin</code>, which says at this first session that the computer record can't be found.</span><label class="fait"><input type="checkbox" data-coche="a-2"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>The regular session opens</strong>: the profile is already filled in. “Qui est devant le poste ?” (<span class="trad">who is at the computer?</span>), the update, Outlook and the email watch, the databases (Eve's token; Constructo AI, if the profile connects it), then <code>/matin</code>, which says at this first session that the computer record can't be found. If Claude Code asks you to approve the database's server, <code>entrepreneur-general</code>: “Use this MCP server”, never “Continue without…” — that choice holds for every computer.</span><label class="fait"><input type="checkbox" data-coche="a-2"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Ask that computer's Eve to set this computer up.</strong> She follows <code>Fichiers vivants\Ordis\Équipe IA sur chaque poste.md</code> and repeats steps <a href="#etape-1">1</a>, <a href="#etape-4">4</a>, <a href="#etape-6">6</a> and <a href="#etape-7">7</a> of <code>INSTALLER.md</code> with its user: the environment, this computer and its record, the first pass of the email watch, the yes to autonomy.</span><label class="fait"><input type="checkbox" data-coche="a-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Constructo AI</strong>, if the profile connects it and the person uses it here: its connection, once — <code>/mcp</code>, <code>constructo-ai</code>, “Authenticate”, the company's email and password typed in by the person on the Constructo AI page (<a href="#constructo-postes">6.7</a>). Otherwise, nothing to do: the connector stays waiting for sign-in in <code>/mcp</code>, and a request for the ERP goes to the leading computer.</span><label class="fait"><input type="checkbox" data-coche="a-cai"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>The workshops</strong>, if Jessica or Mathieu work here (<a href="#ateliers">chapter 8</a>). Paul, Hélène and Gabriel: nothing to install (<a href="#sur-demande">chapter 9</a>).</span><label class="fait"><input type="checkbox" data-coche="a-4"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Give the person</strong> the sheet <code>Fichiers vivants\Ordis\Quand un poste ne répond plus.md</code> (<span class="trad">when a computer stops responding</span>), printed or as a shortcut on their Desktop.</span><label class="fait"><input type="checkbox" data-coche="a-5"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Tell the leading computer</strong>: that computer's Eve writes in the thread, to the leading computer's Eve, what's done and what remains; the latter keeps track of every computer's status.</span><label class="fait"><input type="checkbox" data-coche="a-6"><span>done</span></label></div></li>
@@ -1965,7 +2090,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
             <p class="discret">Then model-viewer: copy <code>model-viewer.min.js</code> and <code>LICENSE</code> (in <code>Jessica - trousse à installer\model-viewer 3.5.0\</code>) into <code>C:\Dev\Dessinateur\_ENV\mv\node_modules\@google\model-viewer\dist\</code>, creating the folders.</p></li>
           <li><div class="pas__tete"><span><strong>The ODA File Converter, for .dwg files</strong> <span class="etiquette etiquette--option">optional</span>: free software from the Open Design Alliance, under its own licence, which the computer's user downloads from its website (opendesign.com) and installs themselves, accepting its licence. It never comes with the kit. Without it, Jessica delivers the PDF and the DXF files, and Mathieu doesn't read a .dwg.</span><label class="fait"><input type="checkbox" data-coche="d-5"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>The building code</strong> <span class="etiquette etiquette--option">optional</span>: the National Building Code of Canada 2015 as amended for Québec (in French, <i>Code national du bâtiment – Canada 2015 modifié pour le Québec</i>), in PDF, which the National Research Council Canada offers free of charge, under its licence. The computer's user downloads it themselves and puts it in <code>C:\Dev\Dessinateur\_REFERENCES\</code>; never in the kit, in the shared folder or in anything sent out. Without it, a value from the Code is written “à confirmer” (to be confirmed).</span><label class="fait"><input type="checkbox" data-coche="d-6"><span>done</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>The window tab</strong>: <code>C:\Dev\Dessinateur\.claude\settings.json</code>, an unchanged copy of <code>settings_atelier_modele.json</code> (in the same kit folder), put in place with the yes of the computer's user. It takes effect the next time Jessica opens.</span><label class="fait"><input type="checkbox" data-coche="d-7"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>The window tab</strong>: <code>C:\Dev\Dessinateur\.claude\settings.json</code>, an unchanged copy of <code>settings_atelier_modele.json</code> (in the same kit folder), put in place with the yes of the computer's user. It also cuts off, for Jessica, any connector from the Claude account, whatever its name, and denies those of the databases and of Outlook. It takes effect the next time Jessica opens.</span><label class="fait"><input type="checkbox" data-coche="d-7"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>The test</strong>, by Jessica, on the fictitious example in her kit, before any real plan.</span><label class="fait"><input type="checkbox" data-coche="d-8"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Check</strong>, without launching anything:</span><label class="fait"><input type="checkbox" data-coche="d-9"><span>done</span></label></div>
             <div class="cmd"><code>Dessinateur\_Jessica.bat /essai</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></li>
@@ -2000,12 +2125,12 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
           <li><div class="pas__tete"><span><strong>On the computer where he'll work</strong>, create his local workshop, outside the shared folder:</span><label class="fait"><input type="checkbox" data-coche="mt-1"><span>done</span></label></div>
             <div class="cmd" data-ou="PowerShell"><code>New-Item -ItemType Directory -Force C:\Dev\Metres</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></li>
           <li><div class="pas__tete"><span><strong>His Python modules</strong> (numpy, scipy, pymupdf) come with <code>requirements.txt</code>: the installer has already put them in place.</span><label class="fait"><input type="checkbox" data-coche="mt-2"><span>done</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>Check</strong>: <code>Metreur\Metreur.bat /essai</code> says what it would do, without launching anything (it first asks “Qui est devant le poste ?”, <span class="trad">who is at the computer?</span>).</span><label class="fait"><input type="checkbox" data-coche="mt-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Check</strong>: <code>Estimateur\Estimateur.bat /essai</code> says what it would do, without launching anything (it first asks “Qui est devant le poste ?”, <span class="trad">who is at the computer?</span>).</span><label class="fait"><input type="checkbox" data-coche="mt-3"><span>done</span></label></div></li>
         </ol>
         <div class="ecran">
-          <div class="ecran__barre">What you will see — <span>Metreur\Metreur.bat /essai</span></div>
+          <div class="ecran__barre">What you will see — <span>Estimateur\Estimateur.bat /essai</span></div>
 <pre lang="fr">  ============================================================
-     MATHIEU, LE METREUR - EQUIPE IA
+     MATHIEU, L'ESTIMATEUR - EQUIPE IA
 
      Les metres, en QUANTITES seulement, aux formules de
      l'entreprise : sa tache lui est dite au fil, par Clara.
@@ -2018,7 +2143,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
 
   [3/3] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
 <span class="c" lang="en">  [with autonomy on, this line reads: … effort MAX, autonomie complete.]</span>
-       Dossier : &lt;Partage&gt;\Equipe_IA\Metreur\
+       Dossier : &lt;Partage&gt;\Equipe_IA\Estimateur\
 
   /essai : rien n'a ete lance.</pre>
           <p class="ecran__trad"><span>In English</span><span>Mathieu, the Estimator — AI Team. Takeoffs, in QUANTITIES only, using the company's formulas: his task is given to him in the thread, by Clara. [2/3] Updating Claude Code… [3/3] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on: “autonomie complete”, full autonomy); his folder. /essai: nothing was launched.</span></p>
@@ -2059,7 +2184,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
 
         <h3 id="ouvrir-office"><span class="h-num">9.2</span>Opening them by default with a computer's team</h3>
         <p>Add their key to <code>sessions</code>, in the computer's block, in the profile; Eve always opens. Without the <code>sessions</code> key, a computer opens the core sessions: Eve, Clara, Jessica, Mathieu and Éric. For example, for Paul:</p>
-        <div class="cmd" data-ou="profil_entreprise.json"><code>"sessions": ["eve", "clara", "dessinateur", "ingenieur", "metreur", "eric"]</code><button class="copier" type="button" aria-label="Copy the line"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div>
+        <div class="cmd" data-ou="profil_entreprise.json"><code>"sessions": ["eve", "clara", "dessinateur", "ingenieur", "estimateur", "eric"]</code><button class="copier" type="button" aria-label="Copy the line"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div>
         <div class="ecran">
           <div class="ecran__barre">What you will see — <span>"Equipe IA.bat" --voir, without the sessions key</span></div>
 <pre lang="fr">  Equipe IA - les sessions Claude de ce poste - &lt;session&gt;
@@ -2121,6 +2246,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
           <li><div class="pas__tete"><span><strong>Check that it's the right computer</strong>: the command returns code 0; in the Command Prompt, <code>echo %ERRORLEVEL%</code>, typed right after it, displays the code.</span><label class="fait"><input type="checkbox" data-coche="s-3"><span>done</span></label></div>
             <div class="cmd"><code>python scripts/entreprise.py --est-serveur</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></li>
           <li><div class="pas__tete"><span><strong>On the same person's workstation</strong>, put <code>"sessions": ["eve"]</code> and <code>"veille": false</code> in its block: their Eve works there alone; the email watch and the team run on the Local Server.</span><label class="fait"><input type="checkbox" data-coche="s-4"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Eve's first launch on the Local Server, at the screen</strong>, before the wake-up and the recovery open her there with nobody present: what Claude Code asks at a first launch gets its answer there — trust the folder; approve the database's server, <code>entrepreneur-general</code>: “Use this MCP server”, never “Continue without…”. If Constructo AI is connected, the connection is also made there, once, in advance: <code>/mcp</code>, <code>constructo-ai</code>, “Authenticate”, the person typing in the company's email and password themselves (<a href="#constructo-postes">6.7</a>); without it, the Local Server's Eve doesn't have the ERP. Once expired, Eve says so, and the person makes it again.</span><label class="fait"><input type="checkbox" data-coche="s-5"><span>done</span></label></div></li>
         </ol>
 
         <h3 id="reveil"><span class="h-num">10.2</span>The morning wake-up <span class="etiquette etiquette--option">optional</span></h3>
@@ -2140,7 +2266,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
         </ol>
 
         <h3 id="reprise"><span class="h-num">10.3</span>Recovery after a restart <span class="etiquette etiquette--option">optional</span></h3>
-        <p>After Windows restarts (an update, a power outage), <code>scripts\reprise_equipe.py</code> reopens Eve alone when the Windows session opens, through <code>Equipe IA - reprise.bat</code> with <code>/reprise</code>; then Eve reopens those who were working, one at a time. It never opens a second Eve, and never closes anything.</p>
+        <p>After Windows restarts (an update, a power outage), <code>scripts\reprise_equipe.py</code> reopens Eve alone when the Windows session opens, through <code>Equipe IA - reprise.bat</code> with <code>/reprise</code>; then Eve reopens those who were working, one at a time. It never opens a second Eve, and never closes anything. <code>Equipe IA - reprise.bat</code> connects the databases like <code>Adjointe.bat</code>; with Constructo AI connected, it relies on the connection already made with <code>/mcp</code> (<a href="#serveur-declarer">10.1</a>).</p>
         <ol class="pas">
           <li><div class="pas__tete"><span><strong>Try it first</strong>: what it would do, without writing or opening anything.</span><label class="fait"><input type="checkbox" data-coche="rp-1"><span>done</span></label></div>
             <div class="cmd"><code>python scripts/reprise_equipe.py --voir</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></li>
@@ -2257,6 +2383,8 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-4" aria-label="Done: entreprise.py --poste"></td><td><code>python scripts/entreprise.py --poste</code></td><td><samp lang="fr">&lt;key&gt; : &lt;computer name&gt;</samp> — and not <samp lang="fr">inconnu du profil</samp> (<span class="trad">unknown to the profile</span>)</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-autonomie" aria-label="Done: entreprise.py --autonomie"></td><td><code>python scripts/entreprise.py --autonomie</code></td><td><samp lang="fr">non</samp> (<span class="trad">no</span>) by default; <samp lang="fr">oui</samp> (<span class="trad">yes</span>) if the Répondant has turned autonomy on for this computer (<a href="#etape-7">step 7</a>): the launchers then display <samp lang="fr">autonomie complete</samp></td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-5" aria-label="Done: acces_base.py --verifier"></td><td><code>python scripts/acces_base.py --verifier</code></td><td>if the company has connected its database: <samp lang="fr">jeton   : présent, de la bonne forme (acces_base.env ; jamais affiché)</samp> (<span class="trad">token present, in the right format</span>), then the database line</td></tr>
+              <tr><td class="coche-col"><input type="checkbox" data-coche="v-cai" aria-label="Done: entreprise.py --constructo-ai"></td><td><code>python scripts/entreprise.py --constructo-ai</code></td><td><samp lang="fr">non</samp> (no) by default; <samp lang="fr">oui</samp> (yes) if the company has connected Constructo AI (<a href="#etape-3-bis">step 3 bis</a>): <code>Adjointe.bat</code>'s line [4/5] then says so; with <code>/essai</code>, it reads <samp lang="fr">Constructo AI : le connecteur de l'ERP serait ouvert ; la connexion se fait par /mcp.</samp> (<span class="trad">the ERP's connector would be opened; the connection is made with /mcp</span>)</td></tr>
+              <tr><td class="coche-col"><input type="checkbox" data-coche="v-cai-mcp" aria-label="Done: /mcp in Eve's session"></td><td><code>/mcp</code>, typed in Eve's window</td><td>if Constructo AI is connected, where Eve uses it (and on the Local Server): <code>constructo-ai</code> connected; otherwise, “Authenticate” (<a href="#constructo-brancher">6.6</a>); not in the list: <a href="#constructo-reconnecter">6.9</a></td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-6" aria-label="Done: check_setup.py"></td><td><code>python scripts/check_setup.py</code></td><td>every line at <samp lang="fr">[ OK ]</samp>, then <samp lang="fr">Environnement prêt.</samp> (<span class="trad">environment ready</span>; Outlook open)</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-7" aria-label="Done: outlook_mail.py accounts"></td><td><code>python scripts/outlook_mail.py accounts</code></td><td>the computer's mailboxes, the same as in the profile</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-8" aria-label="Done: veille --statut"></td><td><code>python scripts/classer_courriels.py veille --statut</code></td><td><samp lang="fr">VEILLE ACTIVE sur ce poste.</samp> (<span class="trad">email watch active on this computer</span>; except on a computer with <code>"veille": false</code>)</td></tr>
@@ -2267,7 +2395,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-12" aria-label="Done: fil.py chemin"></td><td><code>python scripts/fil.py chemin</code></td><td><samp lang="fr">dossier : …</samp> and <samp lang="fr">journal de ce poste : …</samp> (<span class="trad">the thread's folder, and this computer's log</span>)</td></tr>
               <tr class="groupe"><td colspan="3">Where Jessica and Mathieu work</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-13" aria-label="Done: _Jessica.bat /essai"></td><td><code>Dessinateur\_Jessica.bat /essai</code></td><td><samp lang="fr">_ENV</samp>, <samp lang="fr">_PROJETS</samp>, <samp lang="fr">.claude</samp> and <samp lang="fr">claude</samp>: <samp lang="fr">present</samp></td></tr>
-              <tr><td class="coche-col"><input type="checkbox" data-coche="v-14" aria-label="Done: Metreur.bat /essai"></td><td><code>Metreur\Metreur.bat /essai</code></td><td><samp lang="fr">/essai : rien n'a ete lance.</samp>; and <code>C:\Dev\Metres</code> exists</td></tr>
+              <tr><td class="coche-col"><input type="checkbox" data-coche="v-14" aria-label="Done: Estimateur.bat /essai"></td><td><code>Estimateur\Estimateur.bat /essai</code></td><td><samp lang="fr">/essai : rien n'a ete lance.</samp>; and <code>C:\Dev\Metres</code> exists</td></tr>
               <tr class="groupe"><td colspan="3">On the Local Server</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-15" aria-label="Done: entreprise.py --est-serveur"></td><td><code>python scripts/entreprise.py --est-serveur</code></td><td>code 0 (<code>echo %ERRORLEVEL%</code> displays <samp lang="fr">0</samp>)</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-autonomie-serveur" aria-label="Done: entreprise.py --autonomie, on the Local Server"></td><td><code>python scripts/entreprise.py --autonomie</code></td><td><samp lang="fr">oui</samp> (<span class="trad">yes</span>): the wake-up and the recovery require autonomy (<a href="#serveur-local">chapter 10</a>)</td></tr>
@@ -2296,12 +2424,13 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           </div>
         </div>
 
-        <h3 id="securite-jeton"><span class="h-num">13.1</span>The token</h3>
+        <h3 id="securite-jeton"><span class="h-num">13.1</span>The token, and the Constructo AI connection</h3>
         <ul>
           <li>The kit's only secret, if there is one — the <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> software is optional: it opens the company's database, for reading and writing.</li>
           <li>It lives in <code>Equipe_IA\acces_base.env</code>, and nowhere else: not in a living file, a log, the instructions, an email or a conversation. Eve doesn't read it and never displays it.</li>
           <li>The shared folder holds it: share <code>Equipe_IA</code> only with the people in the office.</li>
           <li>Lost, revoked or leaked: create another one, replace it in this file, and revoke the old one in the software (<a href="#jeton-perdu">6.5</a>).</li>
+          <li>Constructo AI adds no secret to the kit: its connection lives in Claude Code, on each computer, and the company's email and password are typed in only by the person, on the ERP's page (<a href="#constructo-brancher">6.6</a>). A computer's connection is erased with <code>/mcp</code>, <code>constructo-ai</code>, “Clear authentication” (<a href="#constructo-reconnecter">6.9</a>).</li>
         </ul>
 
         <h3 id="autonomie"><span class="h-num">13.2</span>The autonomy choice</h3>
@@ -2339,9 +2468,10 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <li><strong>Always out of reach</strong>: a payment, banking details, a signature, a contract, a password.</li>
           <li><strong>Nothing is made up</strong>: no amount, no date, no name. What's missing is written “à compléter” (to be completed).</li>
           <li><strong>Professionals who aren't licensed</strong>: Paul affixes no seal; Hélène and Gabriel are neither a licensed lawyer nor a licensed notary.</li>
-          <li><strong>A password is typed by its owner</strong> (Outlook, Microsoft, the software), never in Eve's window.</li>
+          <li><strong>A password is typed by its owner</strong> (Outlook, Microsoft, Entrepreneur Général, Constructo AI), never in Eve's window.</li>
+          <li><strong>In the databases</strong> — Entrepreneur Général as well as Constructo AI: read before writing; a write follows the 85% rule; always a person for a deletion.</li>
         </ul>
-        <p class="discret">The kit's settings also deny the sessions the Claude account's Entrepreneur Général and Microsoft 365 connectors: the database goes through Eve's token, the emails through the computer's Outlook.</p>
+        <p class="discret">The kit's sessions load no connector from the Claude account (those added in claude.ai), whatever its name — not Entrepreneur Général, not Constructo AI, not Microsoft 365: the database goes through Eve's token, the ERP through the connector Eve's launcher gives to her session alone (<code>constructo-ai</code>), the emails through the computer's Outlook.</p>
 
         <h3 id="copie"><span class="h-num">13.4</span>A copy to give to someone</h3>
         <p>A folder that has been in use carries the company's data. The safest is to start again from the original kit. Otherwise, first remove:</p>
@@ -2368,12 +2498,13 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
         </div>
 
         <p>The kit arrives without any data; the installation and the work have added some. A new version replaces the instructions, the tools and the launchers; it never replaces what the company has written into it.</p>
+        <p><strong>The order</strong> — one person follows it, the Répondant or with them, on a single computer; the shared folder carries the rest to the other computers: close everything and keep a copy (<a href="#maj-avant">14.1</a>); copy the new kit over, then Mathieu's point, before launching the team (<a href="#maj-remplacer">14.4</a>); carrying over what the company had put into the kit's files (<a href="#maj-reporter">14.3</a>); finally, check (<a href="#maj-apres">14.5</a>).</p>
 
         <h3 id="maj-avant"><span class="h-num">14.1</span>Before</h3>
         <ol class="pas">
           <li><div class="pas__tete"><span><strong>Read <code>NOUVEAUTES.md</code></strong> (<span class="trad">what's new</span>), in the new kit: what changes, and what to keep.</span><label class="fait"><input type="checkbox" data-coche="u-0"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Close everything, on every computer</strong>: Eve and her colleagues, the “Veille courriels - ne pas fermer” window, the menu. The folder is shared: a replaced file is replaced everywhere at once. On the Local Server, avoid the wake-up time.</span><label class="fait"><input type="checkbox" data-coche="u-1"><span>done</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>Make a complete copy</strong> of the current <code>Equipe_IA</code> folder, outside the shared folder. It holds the token and the data: keep it private, and delete it once the update has been checked.</span><label class="fait"><input type="checkbox" data-coche="u-2"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Keep a copy of the old folder, outside the shared folder</strong>: right-click <code>Equipe_IA</code>, “Compress to ZIP file” (on Windows 10: “Send to”, then “Compressed (zipped) folder”), then move that <code>.zip</code> outside the shared folder — for example to <code>C:\Sauvegardes</code>, on this computer. Never a copy in the shared folder: the computers would see Mathieu's old launcher and the old settings there. It holds the token and the data: keep it private, and delete it once the update has been checked.</span><label class="fait"><input type="checkbox" data-coche="u-2"><span>done</span></label></div></li>
         </ol>
 
         <h3 id="maj-garder"><span class="h-num">14.2</span>What you keep as is</h3>
@@ -2390,6 +2521,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>Clara\</code>: the thread, the action logs (<code>journal_autonomie_&lt;key&gt;.md</code>), the handovers, <code>projets_suivis.txt</code>, <code>besoins_base_EG.md</code></td><td>the team's work and each person's yes</td></tr>
               <tr><td><code>Ingenieur\</code>, <code>Avocat\</code>, <code>Notaire\</code>: <code>fichier_vivant_*.md</code> and <code>Notes\</code></td><td>the files of Paul, Hélène and Gabriel</td></tr>
               <tr><td><code>Dessinateur\_ENTREPRISE\</code></td><td>Jessica's profiles, adjusted to the company</td></tr>
+              <tr><td><code>Eric\Dossiers des Éric.md</code>, if you already have it</td><td>which of the Érics handles what</td></tr>
             </tbody>
           </table>
         </div>
@@ -2403,19 +2535,46 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
             <tbody>
               <tr><td><code>scripts\courriels_projet.py</code></td><td>the <code>PROJETS</code> table: the current jobs (step 5)</td></tr>
               <tr><td><code>Generateurdemandesdeprix.html</code></td><td>the sections' contacts, and its <code>ENTREPRISE</code> and <code>SIGNATURES</code> fields (step 5); then run <code>python scripts/gabarits_demandes_prix.py</code> again</td></tr>
-              <tr><td><code>.mcp.json</code></td><td>the MCP server address, if it differs from the example's</td></tr>
+              <tr><td><code>.mcp.json</code></td><td>the address of <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>'s MCP server, <code>entrepreneur-general</code>, if it had been changed — the line only, never the old file</td></tr>
               <tr><td>the launchers, <code>.claude\settings.json</code>, <code>scripts\trieur_courriels.py</code></td><td>the <code>opus</code> model instead of <code>claude-opus-5-5</code> (<a href="#modele">troubleshooting</a>), if that was done</td></tr>
               <tr><td><code>Fichiers vivants\</code>: <code>Base de données\Carte de la base.md</code>, <code>Ordis\LISEZ-MOI.md</code>, <code>Ordis\Équipe IA sur chaque poste.md</code>, <code>Le rythme du jour.md</code></td><td>the number of tables recorded (§ 10), the tables of computers, the times set with the Répondant</td></tr>
+              <tr><td><code>Clara\qui_fait_quoi.md</code> (§ 1), <code>Clara\SAVOIR_DESSINATRICE.md</code></td><td>how the project folders are shared among the Claras; Jessica's lessons</td></tr>
             </tbody>
           </table>
         </div>
+        <p>The copy from point 2 of <a href="#maj-avant">14.1</a> is unzipped if needed, outside the shared folder. Then <code>python scripts/entreprise.py --verifier</code>: the team can open.</p>
 
         <h3 id="maj-remplacer"><span class="h-num">14.4</span>What you replace</h3>
-        <p>Everything else: each member's instructions (<code>CLAUDE.md</code>, <code>.claude\</code>), Eve's and Clara's tools (<code>scripts\</code>, <code>Clara\scripts\</code>), Jessica's kit (<code>Dessinateur\</code>, except <code>_ENTREPRISE\</code>), Mathieu's tools (<code>Metreur\outils\</code>), the launchers, <code>modeles\</code>, <code>INSTALLER.md</code>, <code>LISEZ-MOI.md</code>, <code>DEMARRER.md</code>, <code>NOUVEAUTES.md</code>, <code>LICENSE</code> and <code>NOTICE</code>, the menu and the manuals, in French and in English.</p>
+        <p>Everything else: each member's instructions (<code>CLAUDE.md</code>, <code>.claude\</code>), Eve's and Clara's tools (<code>scripts\</code>, <code>Clara\scripts\</code>), Jessica's kit (<code>Dessinateur\</code>, except <code>_ENTREPRISE\</code>), Mathieu's tools (<code>Estimateur\outils\</code>), the launchers, <code>modeles\</code>, <code>INSTALLER.md</code>, <code>LISEZ-MOI.md</code>, <code>DEMARRER.md</code>, <code>NOUVEAUTES.md</code>, <code>LICENSE</code> and <code>NOTICE</code>, the menu and the manuals, in French and in English.</p>
+        <p><strong>Copying over</strong>, on a single computer, without deleting anything:</p>
+        <ol class="pas">
+          <li><div class="pas__tete"><span><strong>Unzip the new kit</strong> (<code>Equipe_IA.zip</code>) outside the shared folder.</span><label class="fait"><input type="checkbox" data-coche="u-c-1"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>First remove from it the examples</strong> of the files the company keeps as they are (<a href="#maj-garder">14.2</a>), so the copy doesn't replace them — in its <code>Equipe_IA</code> folder: <code>profil_entreprise.json</code>, <code>trieur_mode.txt</code>, the <code>Fichiers vivants\Entreprise</code> folder, <code>Fichiers vivants\Suivis datés.md</code>, <code>Clara\projets_suivis.txt</code>, <code>Clara\besoins_base_EG.md</code>, the <code>Dessinateur\_ENTREPRISE</code> folder, and, if you already have them, <code>Eric\Dossiers des Éric.md</code> and the living files of Paul, Hélène and Gabriel (<code>Ingenieur\fichier_vivant_paul.md</code>, <code>Avocat\fichier_vivant_helene.md</code>, <code>Notaire\fichier_vivant_gabriel.md</code>).</span><label class="fait"><input type="checkbox" data-coche="u-c-2"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Copy that <code>Equipe_IA</code> folder over the old one</strong>, in the shared folder; when Windows asks, choose “Replace the files in the destination”. Nothing is deleted: what belongs only to the company stays where it is.</span><label class="fait"><input type="checkbox" data-coche="u-c-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Put in the recycle bin what the new kit removes</strong>: <code>scripts\extras_vivant.py</code> and <code>modeles\gabarit_projet\04. Contrat\Extras\00 - Fichier vivant des extras.xlsx</code> (the extras are kept in the software's Extras module). Mathieu's former folder: below.</span><label class="fait"><input type="checkbox" data-coche="u-c-4"><span>done</span></label></div></li>
+        </ol>
+        <p><strong>Mathieu, the Estimator — before launching the team.</strong> His <code>Metreur\</code> folder becomes <code>Estimateur\</code> (his launcher, <code>Estimateur\Estimateur.bat</code>), and his knowledge file, <code>Clara\SAVOIR_METREUR.md</code>, becomes <code>Clara\SAVOIR_ESTIMATEUR.md</code>. The copy put the new ones next to the old ones, which stay there, with Mathieu's old launcher (<code>Metreur\Metreur.bat</code>): it must no longer be used. Until the end of this point, launch neither <code>Equipe IA.bat</code>, nor the menu, nor Mathieu, nor an old shortcut: open only Eve, with <code>Adjointe.bat</code> — it installs what the computer is missing, and warns as long as the old launcher is there (below) —, to carry out this point with her.</p>
+        <ol class="pas">
+          <li><div class="pas__tete"><span><strong>Move Mathieu's notes</strong>: what he wrote in the former folder — his deliveries (<code>Metreur\_Livraisons\</code>), his notes — goes into <code>Estimateur\</code>, in the same place. Eve takes only those files: the former folder's instructions (<code>Metreur\CLAUDE.md</code>) no longer apply.</span><label class="fait"><input type="checkbox" data-coche="u-est-1"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Carry over his lessons</strong>, from <code>Clara\SAVOIR_METREUR.md</code> into <code>Clara\SAVOIR_ESTIMATEUR.md</code>: a merging of texts, which Eve does and shows you.</span><label class="fait"><input type="checkbox" data-coche="u-est-2"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Put in the recycle bin</strong> the whole former <code>Metreur\</code> folder, <code>Clara\SAVOIR_METREUR.md</code> and <code>Clara\.claude\agents\metreur.md</code>. <code>Adjointe.bat</code>'s warning goes away.</span><label class="fait"><input type="checkbox" data-coche="u-est-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Make the shortcuts again</strong>: on each computer where a “Mathieu - Estimateur” shortcut is on the Desktop, in the command prompt — first see what would be done, then do it; it then points to <code>Estimateur\Estimateur.bat</code>; it also remakes the “Menu Équipe IA”, “Eve” and “Équipe IA” shortcuts, even if the person removed them:</span><label class="fait"><input type="checkbox" data-coche="u-est-4"><span>done</span></label></div>
+            <div class="cmd"><code>python scripts/raccourci_eve.py --membres estimateur --refaire --voir</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div>
+            <div class="cmd"><code>python scripts/raccourci_eve.py --membres estimateur --refaire</code><button class="copier" type="button" aria-label="Copy the command"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copy</button></div></li>
+          <li><div class="pas__tete"><span><strong>Trust the new folder.</strong> The first time Mathieu opens in <code>Estimateur\</code>, Claude Code asks, once, whether you trust the folder; accept.</span><label class="fait"><input type="checkbox" data-coche="u-est-5"><span>done</span></label></div></li>
+        </ol>
+        <div class="ecran">
+          <div class="ecran__barre">What you will see — <span>Adjointe.bat, under its header, as long as the old folder is there</span></div>
+<pre lang="fr">  ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir.
+  Le mettre a la corbeille apres en avoir deplace les notes - NOUVEAUTES.md, etape 4.</pre>
+          <p class="ecran__trad"><span>In English</span><span>WARNING — an old Metreur folder has stayed next to Estimateur: don't open it anymore. Put it in the recycle bin after moving its notes out — NOUVEAUTES.md, step 4.</span></p>
+        </div>
+        <p><code>Equipe IA.bat</code> says so too, in one line, as long as the old launcher is there. The profile you kept has nothing to change: Mathieu's former name counts as the new one, in a computer's <code>sessions</code> key as in the thread's logs and in commands.</p>
 
         <h3 id="maj-apres"><span class="h-num">14.5</span>After</h3>
         <ol class="pas">
-          <li><div class="pas__tete"><span>Double-click <code>Adjointe.bat</code>: it installs whatever the computer is missing (a new module, for example), then opens the session.</span><label class="fait"><input type="checkbox" data-coche="u-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span>Mathieu's point done (14.4) and the carrying over finished (14.3): <code>python scripts/entreprise.py --verifier</code>; the team can open. On each other computer, the first <code>Adjointe.bat</code> installs whatever the computer is missing (a new module, for example), then opens the session.</span><label class="fait"><input type="checkbox" data-coche="u-3"><span>done</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Jessica's workshop</strong>, on each computer where it exists (<code>C:\Dev\Dessinateur</code>): its settings are taken again from the new model, with Jessica closed — copy <code>Fichiers vivants\Ordis\Jessica - trousse à installer\settings_atelier_modele.json</code> over <code>C:\Dev\Dessinateur\.claude\settings.json</code> (<a href="#atelier-jessica">8.1</a>): it closes to Jessica the connectors of the databases, of Outlook and of the Claude account.</span><label class="fait"><input type="checkbox" data-coche="u-jessica"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span>Go through the checklist (<a href="#verifier">chapter 12</a>), on each computer.</span><label class="fait"><input type="checkbox" data-coche="u-4"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span>Delete the backup copy, once everything has been checked.</span><label class="fait"><input type="checkbox" data-coche="u-5"><span>done</span></label></div></li>
         </ol>
@@ -2424,6 +2583,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <span class="encadre__titre">Caution — autonomy after the update</span>
           <p>The previous kit opened the sessions without permission prompts as soon as the profile was filled in. This one waits for the <code>"autonomie"</code> key in the profile, which the profile you kept doesn't have yet: the team therefore opens with the permission prompts. For it to work on its own again, the Répondant gives their explicit yes again, then Eve sets <code>"autonomie": true</code> in the profile (<a href="#autonomie">13.2</a>); on the Local Server, the wake-up and the recovery wait for it.</p>
           <p>The copies of <code>Emails_Fournisseurs.bat</code> in the project folders already created keep the old version, which always opens without permission prompts: replace them with the one in <code>modeles\gabarit_projet\03. Soumission Client\</code>, a simple file copy (it has no line to fill in).</p>
+          <p>The profile you kept doesn't have the <code>constructo_ai</code> block either, which counts as “not connected” (<code>python scripts/entreprise.py --constructo-ai</code> answers <samp lang="fr">non</samp>, no): the team opens without it. To connect it: copy that block from the new kit's profile into yours, then <a href="#etape-3-bis">step 3 bis</a>. Its address lives only in the profile (<code>serveur_mcp</code>): <code>.mcp.json</code> carries only Entrepreneur Général's server. Where it was already connected, the profile has nothing to change; if <code>/mcp</code> shows <code>constructo-ai</code> waiting for sign-in, the person makes the connection again (<a href="#constructo-brancher">6.6</a>).</p>
         </div>
         <div class="encadre encadre--attention">
           <svg aria-hidden="true"><use href="#i-alerte"/></svg>
@@ -2468,8 +2628,21 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><samp lang="fr">le profil ne se lit pas : …</samp> (<span class="trad">the profile can't be read</span>)</td><td>a comma, a quotation mark or a brace too many or too few</td><td>Eve corrects it: the message gives the line and the column.</td></tr>
               <tr><td><code>entreprise.py --poste</code>: <samp lang="fr">… : inconnu du profil</samp> (<span class="trad">unknown to the profile</span>)</td><td>the Windows user name in the profile isn't this computer's</td><td>Correct <code>session_windows</code> in the computer's block.</td></tr>
               <tr><td><samp lang="fr">!! Aucun jeton d'Eve utilisable</samp>, <samp lang="fr">401</samp>, “Trop d'essais” (<span class="trad">no usable Eve token; too many attempts</span>)</td><td>the token is missing, badly pasted or revoked; repeated attempts</td><td><a href="#jeton-verifier">Chapter 6</a>; one try at a time.</td></tr>
-              <tr><td><samp lang="fr">Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp><br><span class="trad">MCP server: no valid Eve token on this computer — Claude starts without it.</span></td><td>no valid token</td><td>Put the token in place or correct it, check it, then run <code>Adjointe.bat</code> again.</td></tr>
+              <tr><td><samp lang="fr">Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp><br><span class="trad"><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>: no valid Eve token on this computer — Claude starts without it.</span></td><td>no valid token</td><td>Put the token in place or correct it, check it, then run <code>Adjointe.bat</code> again.</td></tr>
+              <tr><td>Eve doesn't have Entrepreneur Général's tools (<code>schema</code>, <code>sql</code>, <code>api</code>), the token valid; <code>/mcp</code> shows <code>entrepreneur-general</code> disabled</td><td>the server's approval question got a no (“Continue without…”): that choice is written in the shared folder (<code>Equipe_IA\.claude\settings.local.json</code>) and holds for every computer</td><td>In <code>/mcp</code>, choose <code>entrepreneur-general</code> and enable it again; failing that, <code>claude mcp reset-project-choices</code> in <code>Equipe_IA</code>, then reopen Eve with <code>Adjointe.bat</code> and choose “Use this MCP server” (<a href="#mcp">6.4</a>).</td></tr>
+              <tr class="groupe"><td colspan="3">Constructo AI</td></tr>
+              <tr><td><samp lang="fr">Constructo AI : pas branche au profil.</samp><br><span class="trad">Constructo AI: not connected in the profile.</span> — and the company wants it</td><td>the profile doesn't connect it: <code>"actif"</code> isn't <code>true</code> in the <code>constructo_ai</code> block, the profile is still to be filled in, or the connector address doesn't have the expected form (<code>python scripts/entreprise.py --verifier</code> says so); Eve's launcher then doesn't give the connector to her session</td><td>With the Répondant's yes, <code>"actif": true</code> (no quotes), the profile filled in; <code>python scripts/entreprise.py --constructo-ai</code> must answer <samp lang="fr">oui</samp> (yes); then reopen Eve with <code>Adjointe.bat</code> (<a href="#constructo-brancher">6.6</a>).</td></tr>
+              <tr><td>Eve finds no Constructo AI tool; <code>/mcp</code> shows <code>constructo-ai</code> waiting for authentication</td><td>the connection hasn't been made on this computer</td><td>The person does <code>/mcp</code>, <code>constructo-ai</code>, “Authenticate”, then types in the company's email and password themselves (<a href="#constructo-brancher">6.6</a>).</td></tr>
+              <tr><td>Eve says Constructo AI asks to reconnect, or that a tool refuses access (401)</td><td>the connection has expired</td><td>The same again, by the person. Eve doesn't insist and doesn't retry in a loop; a repeated refusal: the Répondant.</td></tr>
+              <tr><td><code>constructo-ai</code> isn't in <code>/mcp</code></td><td>Eve's launcher didn't give it to the session: the profile doesn't connect it, or Eve was opened some other way than with <code>Adjointe.bat</code></td><td><code>python scripts/entreprise.py --constructo-ai</code> must answer <samp lang="fr">oui</samp> (yes) (otherwise, the first row of this group); then close Eve and reopen her with <code>Adjointe.bat</code>, or her “Eve” shortcut (<a href="#constructo-reconnecter">6.9</a>).</td></tr>
+              <tr><td>The browser doesn't open at “Authenticate”</td><td>—</td><td>Claude Code shows the page's address: copy it into the browser, then come back to the session.</td></tr>
+              <tr><td>The Constructo AI page refuses the email or the password</td><td>a typo; an account without access</td><td>Check what you type (the same as for the ERP). After a second refusal, stop and call the Répondant; never the password in a message to Eve.</td></tr>
+              <tr><td>An expected tool or module is missing; or too many tools, and Eve's session gets heavy</td><td>the connection only sees what the ERP opens to it: its tool profile</td><td>The Répondant sets the ERP's “Configuration › MCP” page (a profile reduced to the modules the company uses), then reopen Eve's session (<a href="#constructo-outils">6.8</a>).</td></tr>
+              <tr><td>The connector doesn't answer: a timeout, a server error</td><td>the ERP's server</td><td>Try once more, a minute later; otherwise, tell the Répondant, who reports it to Constructo AI's support. Nothing to do on the computer.</td></tr>
+              <tr><td>On the Local Server, the Eve opened by the wake-up or the recovery doesn't have the ERP</td><td>the connection wasn't made there in advance, or it has expired</td><td>At the Local Server's screen: <code>/mcp</code>, <code>constructo-ai</code>, “Authenticate”, the person typing in the company's email and password themselves (<a href="#constructo-postes">6.7</a>).</td></tr>
+              <tr><td>Clara, Éric or another colleague “doesn't see” Constructo AI; a connector from the Claude account (claude.ai) appears in no session</td><td>intended: Eve alone, through the connector her launcher gives her; the kit's sessions load no connector from the Claude account, whatever its name</td><td>The colleague asks Eve, through the thread. Nothing to set.</td></tr>
               <tr class="groupe"><td colspan="3">Sessions and launchers</td></tr>
+              <tr><td><samp lang="fr">ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir.</samp> (<code>Adjointe.bat</code>); <samp lang="fr">ATTENTION - ancien dossier Metreur : …</samp> (<code>Equipe IA.bat</code>)<br><span class="trad">WARNING — an old Metreur folder has stayed next to Estimateur: don't open it anymore.</span></td><td>an unfinished update: Mathieu's former folder, <code>Metreur\</code>, stayed next to <code>Estimateur\</code></td><td>Open nothing through it. Open only Eve, with <code>Adjointe.bat</code>, to carry out Mathieu's point: his notes moved into <code>Estimateur\</code>, his lessons carried over, then <code>Metreur\</code> in the recycle bin, and his shortcut remade (<a href="#maj-remplacer">14.4</a>).</td></tr>
               <tr><td>Claude Code stops at startup, with an error about the model</td><td>the account doesn't have Opus 5.5</td><td>Replace it with <code>opus</code>: the steps are <a href="#modele">just below</a>.</td></tr>
               <tr><td>A message says the usage limit has been reached</td><td>the Claude account's limit</td><td>Don't relaunch anything: the limit resets at the time given in the message. The Répondant decides what happens next.</td></tr>
               <tr><td>A session asks permission for every action; its launcher displayed <samp lang="fr">avec les demandes de permission</samp><br><span class="trad">with the permission prompts</span></td><td>autonomy is off for this computer: the default setting, as long as the Répondant hasn't said yes to it; or the computer's block has its own <code>"autonomie": false</code> key, which wins</td><td>Answer the prompts: read, then accept or decline. For the team to work on its own: the Répondant's explicit yes, then <code>"autonomie": true</code> in the profile (no quotation marks around <code>true</code>); <code>python scripts/entreprise.py --autonomie</code> must answer <samp lang="fr">oui</samp> (<span class="trad">yes</span>); close and reopen the sessions (<a href="#autonomie">13.2</a>).</td></tr>
@@ -2498,7 +2671,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <li><div class="pas__tete"><span><strong>Close all the team's windows</strong>, on every computer.</span><label class="fait"><input type="checkbox" data-coche="mo-1"><span>done</span></label></div></li>
           <li><div class="pas__tete"><span><strong>In each file below</strong>, opened with Notepad: <kbd>Ctrl</kbd>+<kbd>H</kbd>, replace <code>claude-opus-5-5</code> with <code>opus</code>, “Replace All”, save.</span><label class="fait"><input type="checkbox" data-coche="mo-2"><span>done</span></label></div>
             <ul>
-              <li>the launchers: <code>Adjointe.bat</code>, <code>Chargé de projet.bat</code>, <code>Dessinateur\_Jessica.bat</code>, <code>Dessinateur\DEMARRER_CLAUDE.bat</code>, <code>Ingenieur\Ingenieur.bat</code>, <code>Metreur\Metreur.bat</code>, <code>Eric\Eric.bat</code>, <code>Avocat\Avocat.bat</code>, <code>Notaire\Notaire.bat</code>, <code>Equipe IA - reprise.bat</code>, and <code>modeles\gabarit_projet\03. Soumission Client\Emails_Fournisseurs.bat</code> (with its copies in the project folders already created);</li>
+              <li>the launchers: <code>Adjointe.bat</code>, <code>Chargé de projet.bat</code>, <code>Dessinateur\_Jessica.bat</code>, <code>Dessinateur\DEMARRER_CLAUDE.bat</code>, <code>Ingenieur\Ingenieur.bat</code>, <code>Estimateur\Estimateur.bat</code>, <code>Eric\Eric.bat</code>, <code>Avocat\Avocat.bat</code>, <code>Notaire\Notaire.bat</code>, <code>Equipe IA - reprise.bat</code>, and <code>modeles\gabarit_projet\03. Soumission Client\Emails_Fournisseurs.bat</code> (with its copies in the project folders already created);</li>
               <li>Eve's settings: <code>.claude\settings.json</code>.</li>
             </ul></li>
           <li><div class="pas__tete"><span><strong>Start <code>Adjointe.bat</code> again</strong>. Once Eve is open, ask her to make the same change in the email sorter, <code>scripts\trieur_courriels.py</code>, which also names this model.</span><label class="fait"><input type="checkbox" data-coche="mo-3"><span>done</span></label></div></li>
@@ -2524,7 +2697,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>Adjointe.bat /essai</code></td><td>what <code>Adjointe.bat</code> would do; if programs are missing, which ones</td></tr>
               <tr><td><code>"Equipe IA.bat" --voir</code></td><td>the sessions the computer would open</td></tr>
               <tr><td><code>"Menu Equipe IA.bat" --voir</code></td><td>what the menu would serve</td></tr>
-              <tr><td><code>"Chargé de projet.bat" /essai</code>, <code>Dessinateur\_Jessica.bat /essai</code>, <code>Ingenieur\Ingenieur.bat /essai</code>, <code>Metreur\Metreur.bat /essai</code>, <code>Eric\Eric.bat /essai</code>, <code>Avocat\Avocat.bat /essai</code>, <code>Notaire\Notaire.bat /essai</code></td><td>each member, from Clara to Gabriel: what their launcher would do</td></tr>
+              <tr><td><code>"Chargé de projet.bat" /essai</code>, <code>Dessinateur\_Jessica.bat /essai</code>, <code>Ingenieur\Ingenieur.bat /essai</code>, <code>Estimateur\Estimateur.bat /essai</code>, <code>Eric\Eric.bat /essai</code>, <code>Avocat\Avocat.bat /essai</code>, <code>Notaire\Notaire.bat /essai</code></td><td>each member, from Clara to Gabriel: what their launcher would do</td></tr>
               <tr><td><code>"Equipe IA - reveil.bat" --voir</code>, <code>"Equipe IA - reprise.bat" --voir</code></td><td>on the Local Server: what the wake-up, or the recovery, would open</td></tr>
               <tr class="groupe"><td colspan="2">The programs and the environment</td></tr>
               <tr><td><code>powershell -NoProfile -ExecutionPolicy Bypass -File scripts\installer_poste.ps1 -Voir</code></td><td>the state of the computer's programs, without installing anything (<code>-Oui</code>: without the question; <code>-AvecNode</code>: Node.js too)</td></tr>
@@ -2536,12 +2709,15 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>python scripts/entreprise.py --sessions</code></td><td>the sessions this computer opens</td></tr>
               <tr><td><code>python scripts/entreprise.py --est-serveur</code></td><td>code 0 on the Local Server</td></tr>
               <tr><td><code>python scripts/entreprise.py --autonomie</code></td><td>this computer's autonomy, which the launchers read: <samp lang="fr">oui</samp> (yes, code 0) or <samp lang="fr">non</samp> (no)</td></tr>
+              <tr><td><code>python scripts/entreprise.py --constructo-ai</code></td><td>is Constructo AI connected in the profile? <samp lang="fr">oui</samp> (yes, code 0) or <samp lang="fr">non</samp> (no); on <samp lang="fr">oui</samp>, Eve's launcher gives its connector to her session</td></tr>
               <tr><td><code>python scripts/poste_local.py</code>; <code>--qui-mene</code>; <code>--poser serveur</code></td><td>this computer's key; the leading computer's key; the Local Server's identity</td></tr>
               <tr><td><code>python scripts/chemins.py</code></td><td>where each folder is, on this computer</td></tr>
               <tr><td><code>echo %USERNAME%</code></td><td>the Windows user name (in PowerShell: <code>$env:USERNAME</code>)</td></tr>
-              <tr class="groupe"><td colspan="2">The token and the database</td></tr>
+              <tr class="groupe"><td colspan="2">The databases: the token, Constructo AI</td></tr>
               <tr><td><code>python scripts/acces_base.py --verifier</code></td><td>is the token there, in the right format, and does the database answer? (a single try)</td></tr>
               <tr><td><code>python scripts/entre_postes.py tables</code>; <code>--ecrire</code></td><td>the two tables for questions between computers: the simulation, then the creation</td></tr>
+              <tr><td><code>/mcp</code> (in Eve's window)</td><td>the session's MCP servers; <code>constructo-ai</code>, “Authenticate”: the connection to Constructo AI; “Clear authentication”: erasing it from this computer</td></tr>
+              <tr><td><code>claude mcp reset-project-choices</code></td><td>forgets the answer to the approval question for the folder's server, for every computer: Claude Code asks it again at the next session (an <code>entrepreneur-general</code> refused by mistake)</td></tr>
               <tr class="groupe"><td colspan="2">Outlook and emails</td></tr>
               <tr><td><code>python scripts/outlook_mail.py accounts</code>; <code>folders</code></td><td>the mailboxes Outlook serves on this computer; their folders</td></tr>
               <tr><td><code>python scripts/classer_courriels.py voir --tout</code>; <code>ecrire --tout</code></td><td>the email watch's first pass: the list, then the filing</td></tr>
@@ -2588,9 +2764,9 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>LISEZ-MOI.md</code></td><td>the kit on one page</td><td>to read</td></tr>
               <tr><td><code>NOUVEAUTES.md</code></td><td>what has changed since the previous kit; updating a kit that's already installed</td><td>to read before an update</td></tr>
               <tr><td><code>DEMARRER.md</code>, <code>prompt-demarrage.txt</code></td><td>starting a session, once the kit is installed</td><td>—</td></tr>
-              <tr><td><code>profil_entreprise.json</code></td><td>the company profile: everything specific to the company</td><td><span class="etiquette etiquette--vous">to fill in</span> step 2</td></tr>
+              <tr><td><code>profil_entreprise.json</code></td><td>the company profile: everything specific to the company (and its <code>constructo_ai</code> block)</td><td><span class="etiquette etiquette--vous">to fill in</span> step 2; Constructo AI, step 3 bis</td></tr>
               <tr><td><code>acces_base.env.exemple</code> → <code>acces_base.env</code></td><td>Eve's token, the only secret</td><td><span class="etiquette etiquette--vous">to put in place yourself</span> step 3, if the company connects its database</td></tr>
-              <tr><td><code>.mcp.json</code></td><td>the software's MCP server</td><td>its address, if it differs</td></tr>
+              <tr><td><code>.mcp.json</code></td><td>the MCP server of <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>'s database, <code>entrepreneur-general</code> (Eve's token); Constructo AI isn't there: Eve's launcher gives it to her session alone</td><td>its address, if it differs</td></tr>
               <tr><td><code>CLAUDE.md</code>, <code>.claude\</code></td><td>Eve's instructions, her commands (<code>/matin</code>, <code>/quitte</code>, <code>/fin</code>, <code>/reprise</code>), her settings</td><td>—</td></tr>
               <tr><td><code>requirements.txt</code></td><td>the Python modules</td><td>the installer puts them in place</td></tr>
               <tr><td><code>trieur_mode.txt</code></td><td>the sorter's mode: <code>simulation</code>, then <code>reel</code></td><td>step 6</td></tr>
@@ -2602,7 +2778,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>Clara\</code></td><td>Clara: her instructions, how the tasks are shared, a client's journey, her tools</td><td>the action logs, step 7</td></tr>
               <tr><td><code>Dessinateur\</code></td><td>Jessica: her drafting kit, her launcher, her profiles</td><td>her workshop, chapter 8</td></tr>
               <tr><td><code>Ingenieur\</code></td><td>Paul: his instructions</td><td>nothing</td></tr>
-              <tr><td><code>Metreur\</code></td><td>Mathieu: his instructions and his tools</td><td>his workshop, chapter 8</td></tr>
+              <tr><td><code>Estimateur\</code></td><td>Mathieu: his instructions and his tools</td><td>his workshop, chapter 8</td></tr>
               <tr><td><code>Eric\</code></td><td>Éric: his instructions</td><td>nothing</td></tr>
               <tr><td><code>Avocat\</code>, <code>Notaire\</code></td><td>Hélène and Gabriel: their instructions</td><td>nothing</td></tr>
               <tr><td><code>Fichiers vivants\</code></td><td>the file organization chart, the database map, the computer records (<code>Ordis\</code>), the rhythm of the day</td><td>the computer record, step 4</td></tr>
@@ -2635,6 +2811,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
         </div>
         <dl class="glossaire">
           <dt><code>%LOCALAPPDATA%\EquipeIA</code></dt><dd>The small folder specific to each computer, outside the share: the Local Server's identity, the email watch's logs, the recovery records.</dd>
+          <dt><code>/mcp</code></dt><dd>The Claude Code command that shows the session's MCP servers; in Eve's window, it is used for the connection to Constructo AI (“Authenticate”), and to erase it (“Clear authentication”).</dd>
           <dt>Action log (<i>journal des gestes</i>)</dt><dd><code>Clara\journal_autonomie_&lt;computer key&gt;.md</code>: what the computer's team did on its own, and the yes (or the no) of its user.</dd>
           <dt>Adjointe.bat</dt><dd>Eve's launcher: it installs what the computer is missing, then opens the installation or the session. Always the first step.</dd>
           <dt>Autonomy (<i>autonomie</i>)</dt><dd>What lets the team work on its own; off at the start, each session asks permission before a sensitive action. The Répondant's explicit yes turns it on (<code>"autonomie": true</code> in the profile, <a href="#etape-7">step 7</a>): the sessions then open without permission prompts, and at 85% certainty or more the team acts on its own and writes it in its log (Eve's rule 10); below that, it asks.</dd>
@@ -2644,9 +2821,11 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <dt>cmd (the Command Prompt)</dt><dd>The window where commands are typed; it opens in a folder when you type <kbd>cmd</kbd> in File Explorer's address bar.</dd>
           <dt>Company profile</dt><dd><code>profil_entreprise.json</code>: everything specific to the company. The only file to fill in.</dd>
           <dt>Computer (<i>poste</i>)</dt><dd>One of the company's computers, described by a block in the profile: its key, its person, its Windows user name, its mailbox.</dd>
+          <dt><a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a></dt><dd>Optional: the construction ERP (<code>app.constructoai.ca</code>) the company can connect, through its MCP connector. Eve alone uses it, on request, for reading and writing, under the team's rules; the connection is made on each computer where she uses it.</dd>
           <dt>Core sessions, on demand</dt><dd>Eve, Clara, Jessica, Mathieu and Éric open with the computer's team; Paul, Hélène and Gabriel, on demand.</dd>
           <dt>Email watch (<i>veille des courriels</i>)</dt><dd>The program that files each job email into its project folder, in its own window, “Veille courriels - ne pas fermer”.</dd>
           <dt><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a></dt><dd>Optional: the management software where the company can keep its database — the calendar, accounting, quotes, price requests, extras, client follow-up — and connect the team to it, through Eve's token.</dd>
+          <dt>ERP</dt><dd>Enterprise Resource Planning: software that manages a whole company. Constructo AI is one, for construction.</dd>
           <dt>Eve's token (<i>jeton d'Eve</i>)</dt><dd>Optional: the key that opens the company's database in Entrepreneur Général, for reading and writing; the kit's only secret, in <code>acces_base.env</code>.</dd>
           <dt>GCR</dt><dd>The Garantie de construction résidentielle, Québec's residential construction guarantee.</dd>
           <dt>Launcher</dt><dd>A <code>.bat</code> file that opens a session or the team: <code>Adjointe.bat</code>, <code>Equipe IA.bat</code>…</dd>
@@ -2654,7 +2833,8 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <dt>Living file (<i>fichier vivant</i>)</dt><dd>A document the team keeps up to date (a register, a notebook, a follow-up); it arrives empty with the kit.</dd>
           <dt>Local Server (<i>Serveur local</i>)</dt><dd>Optional: the computer where the team stays open all day, with its wake-up and its recovery.</dd>
           <dt>MAPI</dt><dd>The interface through which the tools talk to classic Outlook.</dd>
-          <dt>MCP server</dt><dd>The bridge that gives Eve direct access to the software's database, with her token; declared in <code>.mcp.json</code>.</dd>
+          <dt>MCP connector (<i>connecteur MCP</i>)</dt><dd>The MCP server an online application offers Claude Code. Constructo AI's, the <code>constructo-ai</code> server, at the address on the ERP's “Configuration › MCP” page, isn't in <code>.mcp.json</code>: Eve's launcher gives it to her session alone, when the profile turns it on; the person signs in to it with <code>/mcp</code>.</dd>
+          <dt>MCP server</dt><dd>The bridge that gives Eve direct access to a database: Entrepreneur Général's, with her token; Constructo AI's, its connector, after the sign-in with <code>/mcp</code>. The first is declared in <code>.mcp.json</code>; the second, Eve's launcher gives to her session alone.</dd>
           <dt>Model</dt><dd>The version of Claude the launchers ask for: Opus 5.5 (<code>claude-opus-5-5</code>), at maximum effort.</dd>
           <dt>OIQ</dt><dd>The Ordre des ingénieurs du Québec, Québec's professional order of engineers.</dd>
           <dt>OneDrive</dt><dd>The Microsoft 365 service that syncs the shared folder on each computer. It must be running.</dd>

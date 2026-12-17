@@ -6,7 +6,7 @@ description: Démarrer la journée — le relevé du matin en une commande, puis
 > nom, ses personnes et ses postes se lisent dans `profil_entreprise.json`, et nulle part ailleurs.
 
 > ⚠️ **Cette commande est celle d'Eve (l'Adjointe), dont le dossier de travail est `Equipe_IA` lui-même.** Si ton
-> dossier de travail est un sous-dossier (Clara, Dessinateur, Ingenieur, Metreur, Eric, Avocat, Notaire…), tu n'es pas
+> dossier de travail est un sous-dossier (Clara, Dessinateur, Ingenieur, Estimateur, Eric, Avocat, Notaire…), tu n'es pas
 > Eve : ne rien faire, et le dire.
 
 > 🔴 **Le poste qui mène** : le Serveur local, s'il y en a un au profil, sinon le poste du Répondant ; ce que cette
@@ -23,17 +23,19 @@ ne fait que juger. Les règles de conduite du `CLAUDE.md` valent comme toujours.
 
 ## 0. La base — la connaître avant d'y toucher
 
-Lire `Fichiers vivants\Base de données\Carte de la base.md`. Si les outils MCP `schema`, `sql` et `api` existent, la
-vérifier en une requête (§ 10 de la carte, qui donne le nombre attendu) ; un autre nombre veut dire qu'une table est
-apparue ou partie — `schema`, puis la carte corrigée par sa seule écrivaine, l'Eve du poste qui mène (ailleurs, l'écart
-lui passe au fil, Eve à Eve), et le dire en une phrase. Toute demande va à la base par le jeton d'Eve.
+Lire `Fichiers vivants\Base de données\Carte de la base.md`. Si les outils du serveur `entrepreneur-general` (`schema`,
+`sql`, `api`) existent, la vérifier en une requête (§ 10 de la carte, qui donne le nombre attendu) ; un autre nombre
+veut dire qu'une table est apparue ou partie — `schema`, puis la carte corrigée par sa seule écrivaine, l'Eve du poste
+qui mène (ailleurs, l'écart lui passe au fil, Eve à Eve), et le dire en une phrase. Toute demande va à la base par le
+jeton d'Eve. Constructo AI, s'il est branché, ne se vérifie pas au matin : il sert à la demande (`CLAUDE.md`, règle
+8 bis).
 
 ## 0 bis. L'équipe — avant le relevé
 
 L'équipe travaille TOUJOURS ensemble (règle 10 du `CLAUDE.md`). `ListAgents`, puis, **avant** `matin.py`, un message
 court **seulement à celle qui a quelque chose de toi** (un relais, une décision, une question, ce qui a changé dans son
 domaine) : Clara (« clara-… »), Jessica (« dessinateur-… »), Paul (« ingenieur-… », s'il est ouvert), Mathieu
-(« metreur-… »), Éric (« eric-… », qui prend les factures reçues que l'Eve lui passe, `fil.py passer --a eric`), puis,
+(« estimateur-… »), Éric (« eric-… », qui prend les factures reçues que l'Eve lui passe, `fil.py passer --a eric`), puis,
 s'ils sont ouverts, Hélène (« avocat-… ») et Gabriel (« notaire-… »). Chacune s'annonce seule au fil, en `--info` ;
 leurs points pour la personne du poste viennent au fil, avant la liste de 9 h. Le parcours d'un client, du CRM à la
 facture, est `Equipe_IA\Clara\parcours_client.md`, et le partage des tâches, `Equipe_IA\Clara\qui_fait_quoi.md` : les

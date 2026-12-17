@@ -4,19 +4,21 @@ L'Eve du poste lance le lanceur de la collègue dans sa propre fenêtre, au oui 
 travaille sur un plan, Clara pour un dossier de projet, Paul pour une question de structure, Hélène pour une question de
 droit de la construction, Gabriel pour une question de notaire. La collègue s'ouvre sans la question « Qui est devant
 le poste ? » : EQUIPE_QUI, que les lanceurs connaissent (scripts\\qui.bat), lui donne le prénom de la personne du poste
-— celui de l'environnement s'il y est déjà (le réveil, la reprise), sinon celui du profil de l'entreprise.
+— celui de l'environnement s'il y est déjà (le réveil, la reprise), sinon celui du profil de l'entreprise. Elle ne
+reçoit ni le jeton d'Eve (EG_JETON) ni la configuration des bases d'Eve : environnement_propre().
 
     python scripts/ouvrir_collegue.py <clé>             # dit ce qui serait fait, n'ouvre rien
     python scripts/ouvrir_collegue.py <clé> --ouvrir    # ouvre la fenêtre
     python scripts/ouvrir_collegue.py --voir            # qui est ouverte sur ce poste
 
 Les clés (entreprise.MEMBRES) :
-  - les sessions de base — clara, dessinateur (Jessica), metreur (Mathieu), eric : sur un poste qui les ouvre
+  - les sessions de base — clara, dessinateur (Jessica), estimateur (Mathieu), eric : sur un poste qui les ouvre
     (entreprise.sessions_du_poste() : la clé « sessions » du poste au profil, sinon toutes les quatre) ; Mathieu et
     Jessica seulement là où leur atelier existe (C:\\Dev\\Metres, C:\\Dev\\Dessinateur avec son CLAUDE.md) ;
   - les sessions sur demande — ingenieur (Paul), avocat (Hélène), notaire (Gabriel) : sur n'importe quel poste, quand
     la personne du poste le demande.
-Eve elle-même s'ouvre par Adjointe.bat. Le nom au fil d'une collègue sert aussi de clé (ce sont les mêmes).
+Eve elle-même s'ouvre par Adjointe.bat. Le nom au fil d'une collègue sert aussi de clé (ce sont les mêmes) ; un ancien
+nom (entreprise.ANCIENS_NOMS) vaut le nouveau.
 
 Une seule session de chacune à la fois (CLAUDE.md, règle 10) : le script refuse d'ouvrir une collègue déjà ouverte sur
 ce poste. Il le lit dans les fiches des sessions vivantes de Claude Code (%USERPROFILE%\\.claude\\sessions\\*.json :
@@ -57,7 +59,7 @@ COLLEGUES = tuple(k for k in entreprise.SESSIONS if k != "eve")
 NOMS = {k: "%s, %s" % (entreprise.MEMBRES[k]["prenom"], entreprise.MEMBRES[k]["titre"]) for k in COLLEGUES}
 # Le titre de la fenêtre : en ASCII, sans guillemets.
 TITRES = {k: entreprise.sans_accent(entreprise.MEMBRES[k]["prenom"]) for k in COLLEGUES}
-METREUR_LOCAL = r"C:\Dev\Metres"  # l'atelier de Mathieu, propre au poste
+ESTIMATEUR_LOCAL = r"C:\Dev\Metres"  # l'atelier de Mathieu, propre au poste
 
 
 def lanceurs():
@@ -82,8 +84,8 @@ def absente(role, bat):
     de Mathieu (le même test qu'Equipe IA.bat)."""
     if not bat.exists():
         return "%s introuvable" % bat
-    if role == "metreur" and not os.path.isdir(METREUR_LOCAL):
-        return "son atelier, %s, n'existe pas sur ce poste" % METREUR_LOCAL
+    if role == "estimateur" and not os.path.isdir(ESTIMATEUR_LOCAL):
+        return "son atelier, %s, n'existe pas sur ce poste" % ESTIMATEUR_LOCAL
     return ""
 
 
@@ -132,6 +134,21 @@ def ouvertes():
 def deja_ouverte(dossier):
     """Les PID des sessions vivantes de Claude Code ouvertes dans ce dossier ([] : aucune)."""
     return [pid for pid, cwd in ouvertes() if _meme_dossier(cwd, dossier)]
+
+
+# Ce que le lanceur d'Eve (Adjointe.bat, la reprise) pose pour SA seule séance, et qui ne passe jamais à une collègue :
+# le jeton d'Eve, et la configuration de ses bases (le connecteur de Constructo AI est pour Eve seule).
+PROPRES_A_EVE = ("EG_JETON", "JETONMCP", "SANSMCP", "MCPCAI", "URLCAI")
+
+
+def environnement_propre(source=None):
+    """L'environnement d'une collègue : celui-ci, sans les variables de la séance d'Eve (CLAUDECODE,
+    CLAUDE_CODE_CHILD_SESSION, son identifiant, sa prise de messages…) — héritées, elles feraient de la collègue une
+    séance « enfant » d'Eve, absente du registre des séances (pas de nom « estimateur-… » dans ListAgents) —, ni ce que
+    le lanceur d'Eve pose pour sa seule séance (PROPRES_A_EVE)."""
+    source = os.environ if source is None else source
+    return {k: v for k, v in source.items()
+            if not (k.upper().startswith(("CLAUDE", "ANTHROPIC")) or k.upper() in ("AI_AGENT",) + PROPRES_A_EVE)}
 
 
 def main():
@@ -186,11 +203,7 @@ def main():
         print("SIMULATION : ouvrirait la session de %s (%s), sur ce poste (%s), sans la question « Qui est devant le "
               "poste ? ». --ouvrir pour de vrai." % (NOMS[role], bat, poste))
         return
-    # Un environnement PROPRE : sans les variables de la séance d'Eve (CLAUDECODE, CLAUDE_CODE_CHILD_SESSION, son
-    # identifiant, sa prise de messages…). Héritées, elles feraient de la collègue une séance « enfant » d'Eve, absente
-    # du registre des séances (pas de nom « metreur-… » dans ListAgents).
-    env = {k: v for k, v in os.environ.items()
-           if not (k.upper().startswith(("CLAUDE", "ANTHROPIC")) or k.upper() in ("AI_AGENT",))}
+    env = environnement_propre()
     qui = re.sub(r"[^A-Za-z0-9\-]", "", env.get("EQUIPE_QUI") or "") or PERSONNE_DU_POSTE.get(cle)
     if qui:
         env["EQUIPE_QUI"] = qui

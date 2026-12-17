@@ -6,7 +6,7 @@ description: Fin de journée — consigner la séance, mettre les fichiers vivan
 > nom, ses personnes et ses postes se lisent dans `profil_entreprise.json`, et nulle part ailleurs.
 
 > ⚠️ **Cette commande est celle d'Eve (l'Adjointe), dont le dossier de travail est `Equipe_IA` lui-même.** Si ton
-> dossier de travail est un sous-dossier (Clara, Dessinateur, Ingenieur, Metreur, Eric, Avocat, Notaire…), tu n'es pas
+> dossier de travail est un sous-dossier (Clara, Dessinateur, Ingenieur, Estimateur, Eric, Avocat, Notaire…), tu n'es pas
 > Eve : ne rien faire, et le dire.
 
 Le pendant de `/matin`. Pour la fin de toute l'équipe du poste, c'est `/fin` (`.claude/commands/fin.md`). 🔴 L'arrêt

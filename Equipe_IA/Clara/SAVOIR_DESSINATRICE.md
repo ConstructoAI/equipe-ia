@@ -145,7 +145,7 @@
 
 ## 3. Ce qu'il faut au métré de Mathieu
 Mathieu fait son métré sur ton jeu, souvent sans revenir à toi. Ces points viennent des pièges de ses métrés
-(`Equipe_IA\Clara\SAVOIR_METREUR.md`), par ordre d'importance : vérifie-les sur chaque jeu avant de le livrer.
+(`Equipe_IA\Clara\SAVOIR_ESTIMATEUR.md`), par ordre d'importance : vérifie-les sur chaque jeu avant de le livrer.
 
 **Le contenu**
 1. **Les cotes, écrites partout** : les chaînes extérieures et intérieures, et les dimensions intérieures de chaque pièce,
@@ -188,7 +188,7 @@ Mathieu fait son métré sur ton jeu, souvent sans revenir à toi. Ces points vi
 - Le PDF en vecteurs, sans rotation de page, aux mêmes dimensions de feuille d'une révision à l'autre ; le texte en vrai
   texte (la trousse trace les lettres en contours : d'où la couche invisible, plus bas) ; les corrections faites dans le
   dessin, jamais en annotations ajoutées au PDF. La livraison qui lui va : le PDF et le .dwg (ou les DXF), ses calques
-  aux mêmes noms d'une révision à l'autre. **Mathieu relève un .dwg au dessin** (`Metreur\outils\preparer_dwg.py` : les
+  aux mêmes noms d'une révision à l'autre. **Mathieu relève un .dwg au dessin** (`Estimateur\outils\preparer_dwg.py` : les
   murs, les ouvertures, le toit, les cotes et les textes, chacun à son calque, en points du PDF), compare deux révisions
   entité par entité (`diff_dxf.py`) et cherche chaque texte du .dwg dans son métré (`textes_au_metre.py --feuilles`) :
   un calque bien nommé et un texte vrai lui servent plus que tout. Il appelle ton Python (`_ENV\venv`, qui a ezdxf).
@@ -499,7 +499,7 @@ appris, et pourquoi la liste dit ce qu'elle dit.
 - **La base d'une révision est le fichier du dossier**, comparé à la dernière livraison, entité par entité : ce que la
   personne y a changé se liste d'abord, et son fichier ne s'écrase jamais.
 - **Avant de dessiner, la liste de ce qui attend la révision** : celle que Clara tient au fichier vivant du projet, et les
-  écarts que Mathieu a trouvés en mesurant — le métreur touche chaque objet et voit ce que les relectures manquent ;
+  écarts que Mathieu a trouvés en mesurant — l'estimateur touche chaque objet et voit ce que les relectures manquent ;
   chaque point se relit au dessin avant de se corriger.
 - **« À concevoir » se vérifie chez le fournisseur** : une poutre ou un linteau laissés « à l'ingénieur » peuvent avoir déjà
   leur section aux listes du fabricant ; une de ses poutres peut manquer au plan. Les poutres se relisent dans les deux

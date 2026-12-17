@@ -91,7 +91,7 @@ def _ouvert(cle):
 def _present(cle):
     if not _lanceur(cle):
         return False
-    if cle == "metreur":
+    if cle == "estimateur":
         return os.path.isdir(r"C:\Dev\Metres")
     if cle == "dessinateur":
         return os.path.isfile(r"C:\Dev\Dessinateur\CLAUDE.md")
@@ -121,7 +121,8 @@ def _demarrer(titre, chemin):
 
 
 def ouvrir(cible):
-    """Ouvre une cible ; rend (ok, message)."""
+    """Ouvre une cible ; rend (ok, message). Un ancien nom de membre vaut le nouveau (entreprise.ANCIENS_NOMS)."""
+    cible = entreprise.nom_actuel(cible)
     if cible not in CIBLES:
         return False, "Cible inconnue."
     if not entreprise.est_rempli() and cible not in ("eve", "equipe"):

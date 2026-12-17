@@ -42,7 +42,8 @@ Chaque ordinateur est **un bloc de `postes`** dans `profil_entreprise.json` (le 
 | `autres_boites` | les autres boîtes qu'Outlook y sert, s'il y en a (une boîte partagée, par exemple) |
 | `veille` | `true` : la veille des courriels tourne ici ; `false` : ni veille ni relevé (le poste de travail du Répondant, quand un Serveur local existe) |
 | `serveur_local` | `true` pour le Serveur local seulement |
-| `sessions` | facultatif : les sessions qu'`Equipe IA.bat` ouvre sur ce poste, parmi `eve`, `clara`, `dessinateur`, `ingenieur`, `metreur`, `eric`, `avocat`, `notaire` ; sans elle, les sessions de base (Eve, Clara, Jessica, Mathieu, Éric) ; Eve s'ouvre toujours |
+| `sessions` | facultatif : les sessions qu'`Equipe IA.bat` ouvre sur ce poste, parmi `eve`, `clara`, `dessinateur`, `ingenieur`, `estimateur`, `eric`, `avocat`, `notaire` ; sans elle, les sessions de base (Eve, Clara, Jessica, Mathieu, Éric) ; Eve s'ouvre toujours |
+| `autonomie` | facultatif : `true` ou `false`, pour ce poste seulement ; elle l'emporte sur la clé `autonomie` de l'entreprise. Sans elle, le poste suit l'entreprise (et, sans l'une ni l'autre, les demandes de permission). `python scripts/entreprise.py --autonomie` dit « oui » ou « non » pour le poste où l'on est (`INSTALLER.md`, étape 7) |
 
 Un poste se reconnaît **par sa session Windows** ; le Serveur local, lui, par `%LOCALAPPDATA%\EquipeIA\poste.txt`
 (`python scripts/poste_local.py --poser serveur`), parce que deux ordinateurs clonés l'un de l'autre peuvent ouvrir la

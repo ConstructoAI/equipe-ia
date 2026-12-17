@@ -1,15 +1,15 @@
 @echo off
 setlocal
-title Mathieu, le Metreur - Equipe IA
+title Mathieu, l'Estimateur - Equipe IA
 
 REM ============================================================================
-REM  Metreur.bat - ouvre Mathieu, le Metreur, dans cette fenetre : Claude Code,
+REM  Estimateur.bat - ouvre Mathieu, l'Estimateur, dans cette fenetre : Claude Code,
 REM  sur ce dossier - son CLAUDE.md, ses profils d'agents dans .claude\agents,
 REM  ses outils -, en Opus 5.5, effort max, autonomie si le profil l'active. Les metres, en
 REM  QUANTITES seulement : jamais un prix. Son savoir vivant, qu'il lit en
-REM  entier au demarrage : ..\Clara\SAVOIR_METREUR.md.
+REM  entier au demarrage : ..\Clara\SAVOIR_ESTIMATEUR.md.
 REM
-REM  Metreur.bat /essai : dit ce qu'il ferait, sans rien lancer.
+REM  Estimateur.bat /essai : dit ce qu'il ferait, sans rien lancer.
 REM
 REM  Aucun caractere accentue dans ce fichier, fins de ligne CRLF, aucun octet de
 REM  controle. Tout appel a claude passe par call. Ne pas modifier ce fichier
@@ -17,10 +17,10 @@ REM  pendant qu'une session qu'il a lancee est ouverte : cmd reprend un .bat a
 REM  son ancien decalage en octets.
 REM ============================================================================
 
-set "METREUR=%~dp0"
-if not exist "%METREUR%CLAUDE.md" goto :pas_de_metreur
-cd /d "%METREUR%"
-if errorlevel 1 goto :pas_de_metreur
+set "ESTIMATEUR=%~dp0"
+if not exist "%ESTIMATEUR%CLAUDE.md" goto :pas_d_estimateur
+cd /d "%ESTIMATEUR%"
+if errorlevel 1 goto :pas_d_estimateur
 set "ESSAI="
 if /i "%~1"=="/essai" set "ESSAI=1"
 
@@ -31,7 +31,7 @@ if errorlevel 1 goto :pas_de_claude
 
 echo.
 echo   ============================================================
-echo      MATHIEU, LE METREUR - EQUIPE IA
+echo      MATHIEU, L'ESTIMATEUR - EQUIPE IA
 echo.
 echo      Les metres, en QUANTITES seulement, aux formules de
 echo      l'entreprise : sa tache lui est dite au fil, par Clara.
@@ -59,7 +59,7 @@ python "%~dp0..\scripts\entreprise.py" --autonomie >nul 2>nul
 if not errorlevel 1 set "AUTONOMIE=--dangerously-skip-permissions"
 if defined AUTONOMIE echo   [3/3] Demarrage : Opus 5.5, effort MAX, autonomie complete.
 if not defined AUTONOMIE echo   [3/3] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
-echo        Dossier : %METREUR%
+echo        Dossier : %ESTIMATEUR%
 echo.
 if defined ESSAI goto :fin_essai
 if not defined QUI goto :sans_nom
@@ -80,10 +80,10 @@ exit /b 0
 echo   /essai : rien n'a ete lance.
 exit /b 0
 
-:pas_de_metreur
+:pas_d_estimateur
 echo.
-echo   Le dossier du Metreur est introuvable ou incomplet :
-echo   il lui faut CLAUDE.md, dans %METREUR%
+echo   Le dossier de Mathieu, l'Estimateur, est introuvable ou incomplet :
+echo   il lui faut CLAUDE.md, dans %ESTIMATEUR%
 echo.
 pause
 exit /b 1

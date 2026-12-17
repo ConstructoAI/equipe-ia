@@ -3,7 +3,8 @@
   "env": {
     "CLAUDE_CODE_EFFORT_LEVEL": "max",
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
-    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1"
+    "CLAUDE_CODE_DISABLE_TERMINAL_TITLE": "1",
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
   },
   "hooks": {
     "SessionStart": [
@@ -20,7 +21,7 @@
   },
   "claudeMdExcludes": [
     "**/Equipe_IA/Clara/**",
-    "**/Equipe_IA/Metreur/**",
+    "**/Equipe_IA/Estimateur/**",
     "**/Equipe_IA/Eric/**",
     "**/Equipe_IA/Ingenieur/**",
     "**/Equipe_IA/Avocat/**",
@@ -33,7 +34,40 @@
   "permissions": {
     "deny": [
       "mcp__claude_ai_Entrepreneur-general_MCP",
-      "mcp__claude_ai_Microsoft_365"
+      "mcp__claude_ai_Microsoft_365",
+      "mcp__claude_ai_Constructo_AI",
+      "mcp__constructo-ai__confirmer_l_envoi",
+      "mcp__constructo-ai__envoyer_message"
+    ],
+    "ask": [
+      "mcp__constructo-ai__supprimer_article_location",
+      "mcp__constructo-ai__supprimer_attestation",
+      "mcp__constructo-ai__supprimer_bon_achat",
+      "mcp__constructo-ai__supprimer_bon_commande",
+      "mcp__constructo-ai__supprimer_bon_travail",
+      "mcp__constructo-ai__supprimer_carte_ccq",
+      "mcp__constructo-ai__supprimer_commentaire_bt",
+      "mcp__constructo-ai__supprimer_contact",
+      "mcp__constructo-ai__supprimer_contrat_location",
+      "mcp__constructo-ai__supprimer_coordination",
+      "mcp__constructo-ai__supprimer_demande_subvention",
+      "mcp__constructo-ai__supprimer_devis",
+      "mcp__constructo-ai__supprimer_document_subvention",
+      "mcp__constructo-ai__supprimer_employe",
+      "mcp__constructo-ai__supprimer_entreprise",
+      "mcp__constructo-ai__supprimer_equipement",
+      "mcp__constructo-ai__supprimer_facture",
+      "mcp__constructo-ai__supprimer_licence_rbq",
+      "mcp__constructo-ai__supprimer_ligne_bt",
+      "mcp__constructo-ai__supprimer_ligne_contrat_location",
+      "mcp__constructo-ai__supprimer_ligne_facture",
+      "mcp__constructo-ai__supprimer_livraison",
+      "mcp__constructo-ai__supprimer_maintenance",
+      "mcp__constructo-ai__supprimer_opportunite",
+      "mcp__constructo-ai__supprimer_pointage",
+      "mcp__constructo-ai__supprimer_produit",
+      "mcp__constructo-ai__supprimer_projet",
+      "mcp__constructo-ai__supprimer_vehicule"
     ]
   }
 }

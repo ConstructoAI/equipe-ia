@@ -86,7 +86,9 @@ licence Apache 2.0 : Node.js n'est pas nécessaire, étape 4).
      posée, passe avant) et y lance `scripts\onglet.py`. Il lit ces variables par Python (`os.environ`), et non par le
      shell : il marche sous cmd comme sous Bash, et le même fichier vaut sur tous les postes, quels que soient la racine
      OneDrive et le lecteur. Une séance ouverte autrement n'a pas ces variables : le crochet ne fait rien, sans erreur ;
-   - il refuse les connecteurs de la base et d'Outlook (`permissions.deny`) : Jessica n'en a pas l'usage.
+   - il coupe tout connecteur du compte Claude, quel que soit son nom (`ENABLE_CLAUDEAI_MCP_SERVERS` à `false`), et
+     refuse en double garde ceux des deux bases (Entrepreneur Général, Constructo AI) et d'Outlook, et les outils de
+     `constructo-ai` (`permissions.deny`) : Jessica n'en a pas l'usage.
 
    Il prend effet à l'ouverture suivante. Avant de l'écrire : `python -m json.tool settings.json` (un JSON valide).
 8. **L'essai**, par Jessica, avant tout vrai plan : elle copie `<Equipe_IA>\Dessinateur\3_CONNAISSANCES\boite_a_outils`

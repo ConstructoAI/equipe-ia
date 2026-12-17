@@ -705,7 +705,7 @@ class LesFonctions(unittest.TestCase):
         vrai = E.lecteur_du_partage
         E.lecteur_du_partage = lambda: "Q"  # un lecteur court inventé (« lecteur_partage » au profil de l'entreprise)
         try:
-            for refuse in [r"Q:\Metreur\rapports", "q:/x", r"Q:\Dossier Clients\101. X\import",
+            for refuse in [r"Q:\Estimateur\rapports", "q:/x", r"Q:\Dossier Clients\101. X\import",
                            r"C:\Users\<nom>\OneDrive (Exemple)\rapports", r"D:\OneDrive\x",
                            r"C:\Temp\Dossier Clients\x", os.path.join(E.PARTAGE, "Equipe_IA", "rapports")]:
                 self.assertIsNotNone(E.raison_onedrive(refuse), refuse)
@@ -1594,7 +1594,7 @@ class LAide(unittest.TestCase):
         with contextlib.redirect_stdout(sortie):
             self.assertEqual(E.main(["--help"]), 0)
         t = sortie.getvalue()
-        for x in ("envoyer_metre_eg.py : l'envoi d'un métré gelé du Métreur au Métré d'Entrepreneur Général",
+        for x in ("envoyer_metre_eg.py : l'envoi d'un métré gelé de l'Estimateur au Métré d'Entrepreneur Général",
                   "LES ENTRÉES", "LES GARDES", "LES CODES DE SORTIE", "--certitude"):
             self.assertIn(x, t)
 

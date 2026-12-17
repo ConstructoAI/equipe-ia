@@ -2,6 +2,9 @@
 
 > Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI.
 
+> **Entrepreneur Général seulement**, au jeton d'Eve. Pour l'ERP Constructo AI, s'il est branché, le mode d'emploi
+> est à côté : `Constructo AI.md`.
+
 > **But.** Qu'une session connaisse la base AVANT de la toucher : ce qu'elle contient, où vit chaque information,
 > comment la lire et l'écrire par le jeton, ce qui piège. **À lire au démarrage.**
 >
@@ -547,7 +550,7 @@ passent par `/api/compta/…`. Les pièces s'ouvrent dans la visionneuse (une pa
   fiche du catalogue ; chaque mesure porte `metadata_json.passerelle = {signature, cle}`.
 - `?essai=1` : tout s'annule, et la réponse donne le rapport ; un remplacement passe par `?remplacer=`. Chaque import ou
   remplacement s'inscrit à `metre_imports`.
-- L'essai d'abord, puis l'écriture (règle 8, ou règle 10) : par l'outil du Métreur, `Metreur\outils\envoyer_metre_eg.py`,
+- L'essai d'abord, puis l'écriture (règle 8, ou règle 10) : par l'outil de l'Estimateur, `Estimateur\outils\envoyer_metre_eg.py`,
   que l'Eve de son poste lance au jeton. Un import fait se dit au fil, « → toutes », et l'Eve du poste qui mène le
   reporte ici (§ 5).
 - Le nom affiché d'un document se change au bureau seulement (`PUT /metre/api/metre/documents/<id>` `{original_filename,

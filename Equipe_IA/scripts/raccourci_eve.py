@@ -51,8 +51,8 @@ ICONES = {"eve": 83, "equipe": 320, "membre": 124}
 ICONE_MENU = os.path.join(ICI, "menu_equipe.ico")  # l'icône du menu, livrée avec la trousse
 BASE = ("menu", "eve", "equipe")                    # les raccourcis de base, posés par check_setup.py --lancer
 # La fonction de chaque membre, courte, pour le nom de son raccourci.
-FONCTIONS = {"clara": "Chargée de projet", "metreur": "Estimateur", "dessinateur": "Dessinatrice", "eric": "Comptable",
-             "ingenieur": "Ingénieur", "avocat": "Avocate", "notaire": "Notaire"}
+FONCTIONS = {"clara": "Chargée de projet", "estimateur": "Estimateur", "dessinateur": "Dessinatrice",
+             "eric": "Comptable", "ingenieur": "Ingénieur", "avocat": "Avocate", "notaire": "Notaire"}
 
 
 # ------------------------------------------------------------------ ce qu'on pose

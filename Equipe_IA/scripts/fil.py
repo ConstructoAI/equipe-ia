@@ -18,8 +18,9 @@ Les fichiers, dans `Equipe_IA\\Clara\\` :
     à chacun de ses relais, et à chaque ligne nouvelle que son « suivre » voit arriver d'un autre poste.
 
 Les noms sont fixes — ceux de l'équipe (entreprise.MEMBRES), plus le Répondant et « toutes » :
-    adjointe (Eve), clara (Clara), dessinateur (Jessica), ingenieur (Paul), metreur (Mathieu), eric (Éric),
+    adjointe (Eve), clara (Clara), dessinateur (Jessica), ingenieur (Paul), estimateur (Mathieu), eric (Éric),
     avocat (Hélène), notaire (Gabriel), repondant, toutes.
+Un ancien nom (entreprise.ANCIENS_NOMS), dans une commande ou une ligne d'avant au journal, se lit au nouveau.
 Le Monitor de chaque session :
     python -u scripts/fil.py suivre --pour clara
 (une ligne par relais nouveau qui lui est adressé, ou à « toutes » ; ne s'arrête pas de lui-même.)
@@ -198,6 +199,14 @@ def journaux():
     return sorted(Path(p) for p in glob.glob(str(DOSSIER / "fil_du_parcours_*.log")) if Path(p).name in noms)
 
 
+def ligne_lue(m):
+    """Une ligne du journal (LIGNE), en dictionnaire ; un ancien nom au fil (entreprise.ANCIENS_NOMS) y vaut le
+    nouveau."""
+    l = m.groupdict()
+    l["de"], l["a"] = entreprise.nom_actuel(l["de"]), entreprise.nom_actuel(l["a"])
+    return l
+
+
 def lire_fichier(p):
     out = []
     try:
@@ -207,7 +216,7 @@ def lire_fichier(p):
     for brut in texte.splitlines():
         m = LIGNE.match(brut)
         if m:
-            out.append(m.groupdict())
+            out.append(ligne_lue(m))
     return out
 
 
@@ -315,7 +324,7 @@ def refaire_tableau():
 
 
 def nom(v, quoi):
-    v = (v or "").strip().lower()
+    v = entreprise.nom_actuel(v)
     if v not in NOMS:
         sys.exit("refus : %s « %s » inconnu ; les noms : %s" % (quoi, v, ", ".join(NOMS)))
     return v
@@ -410,8 +419,8 @@ _FIN_VISE = re.compile(r",\s*d['’]|,\s*de l['’]|,\s*de la\b|\s:|\s\(|,\s*a p
                        r"|\s[—–]\s", re.I)
 _PARTIE = re.compile(r"^\s*\(\s*\d+\s*(?:de|/)\s*\d+\s*\)\s*")   # « (1 de 2) » ou « (1/2) »
 # Les mots qui nomment un membre de l'équipe (prénoms et titres, sans accent) : « Pour la Clara du poste de … ».
-TITRES_DES_MEMBRES = ("Adjointe", "Estimateur", "Metreur", "Dessinatrice", "Dessinateur", "Comptable", "Ingenieur",
-                      "Avocate", "Avocat", "Notaire")
+TITRES_DES_MEMBRES = ("Adjointe", "Estimateur", "Dessinatrice", "Dessinateur", "Comptable", "Ingenieur", "Avocate",
+                      "Avocat", "Notaire")
 
 
 def sans_partie(texte):
@@ -460,9 +469,11 @@ def _motifs_des_postes():
 
 @functools.lru_cache(maxsize=1)
 def _mots_des_membres():
-    """Les prénoms des membres (sans accent) et leurs titres : ce qui suit « l' », « la » ou « le » dans une adresse."""
+    """Les prénoms des membres (sans accent) et leurs titres : ce qui suit « l' », « la » ou « le » dans une adresse.
+    Un ancien nom (entreprise.ANCIENS_NOMS) était aussi un titre : un relais d'avant qui le dit vise encore son
+    poste."""
     prenoms = [entreprise.sans_accent(m["prenom"]) for m in entreprise.MEMBRES.values()]
-    return prenoms + list(TITRES_DES_MEMBRES)
+    return prenoms + list(TITRES_DES_MEMBRES) + list(entreprise.ANCIENS_NOMS)
 
 
 @functools.lru_cache(maxsize=1)
@@ -797,14 +808,14 @@ def cmd_suivre(a):
                 m = LIGNE.match(brut.decode("utf-8", "replace").rstrip("\r"))
                 if not m:
                     continue
+                l = ligne_lue(m)
                 if p != journal_local():
                     nouveau_ailleurs = True
                 # Ses propres gestes ne la réveillent pas (une annonce à « toutes », un relais qu'elle ferme elle-
                 # même) : seulement ceux du journal de SON poste. Ceux d'une autre Eve, d'une autre Clara, d'un autre
                 # Mathieu (même nom, autre poste) la réveillent : un relais Eve à Eve, une annonce à « toutes ».
-                if pour_elle(pour, m["a"], p == journal_local() or est_d_ici(m["n"]), a.tous_postes,
-                             ligne=m.groupdict()) and (
-                        m["de"] != pour or p != journal_local()):
+                if pour_elle(pour, l["a"], p == journal_local() or est_d_ici(l["n"]), a.tous_postes, ligne=l) and (
+                        l["de"] != pour or p != journal_local()):
                     print("FIL %s" % m.group(0), flush=True)
         if nouveau_ailleurs and poste()[0] == POSTE_DU_TABLEAU:
             try:

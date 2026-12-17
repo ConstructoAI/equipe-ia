@@ -20,8 +20,8 @@ import urllib.parse
 import urllib.request
 
 sys.dont_write_bytecode = True
-# Equipe_IA\scripts (acces_base.py, entreprise.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Metreur\outils\x.py),
-# jamais d'après le dossier courant.
+# Equipe_IA\scripts (acces_base.py, entreprise.py) : deux niveaux au-dessus de ce fichier
+# (Equipe_IA\Estimateur\outils\x.py), jamais d'après le dossier courant.
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts"))
 
 

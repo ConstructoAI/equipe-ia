@@ -26,10 +26,15 @@ définitive, rien d'inventé, aucun secret affiché.
    les lanceurs pour retrouver les scripts.
 2. **Sur le poste** : Outlook classique (Microsoft 365), ouvert et connecté à la boîte de la personne. C'est le seul
    programme que la trousse ne peut pas installer : il vient avec la licence de l'entreprise.
-3. **Facultatif — le logiciel [Entrepreneur Général](https://entrepreneur-general.ca)**, si l'entreprise veut brancher
-   sa base de données : avoir sous la main un compte d'administrateur de l'entreprise ; le jeton d'Eve se créera à
-   l'étape 3. Sans lui, l'installation se fait quand même : l'équipe tient les courriels, le journal, le fil et les
-   dossiers de projet (créés sans numéro), et l'étape 3 se saute.
+3. **Facultatif — les bases de l'entreprise**, l'une, l'autre, les deux ou aucune :
+   - **le logiciel [Entrepreneur Général](https://entrepreneur-general.ca)**, si l'entreprise veut brancher sa base de
+     données : avoir sous la main un compte d'administrateur de l'entreprise ; le jeton d'Eve se créera à l'étape 3 ;
+   - **l'ERP [Constructo AI](https://app.constructoai.ca)**, par son connecteur MCP, pour Eve seule : avoir sous la
+     main le courriel et le mot de passe de l'entreprise dans l'ERP — la personne les tapera elle-même, à l'étape
+     3 bis, sur la page de Constructo AI, jamais Claude.
+
+   Sans elles, l'installation se fait quand même : l'équipe tient les courriels, le journal, le fil et les dossiers de
+   projet (créés sans numéro), et les étapes 3 et 3 bis se sautent.
 4. **Double-cliquer sur `Adjointe.bat`.** Il fait tout le reste, dans l'ordre :
    - il vérifie les programmes du poste — Python 3, Git pour Windows, Claude Code, les modules Python de
      `requirements.txt`. S'il en manque, il lance l'installateur (`scripts\installer_poste.ps1`), qui dit ce qui
@@ -70,9 +75,11 @@ ce qu'il ne sait pas reste vide.
    une, son téléphone, le domaine de ses courriels.
 2. **Microsoft 365** : le locataire (ce qui précède `-my.sharepoint.com` dans l'adresse de OneDrive), le compte dont le
    OneDrive porte le dossier partagé, et le nom de ce dossier. Ils servent à bâtir le lien qui ouvre une pièce.
-3. **Le logiciel** (s'il est branché) : l'adresse de l'entreprise dans Entrepreneur Général, et celle de son serveur MCP. Si l'adresse du
-   serveur MCP de l'entreprise diffère de celle du profil d'exemple, la reporter aussi dans `.mcp.json` (sa ligne
-   `url`).
+3. **Les bases** (si elles sont branchées) : pour Entrepreneur Général (`logiciel`), l'adresse de l'entreprise dans le
+   logiciel, et celle de son serveur MCP ; si l'adresse du serveur MCP de l'entreprise diffère de celle du profil
+   d'exemple, la reporter aussi dans `.mcp.json` (la ligne `url` d'`entrepreneur-general`). Pour Constructo AI
+   (`constructo_ai`) : demander au Répondant si l'entreprise s'en sert ; `"actif"` reste à `false` ici, et l'étape
+   3 bis le branche, avec son oui.
 4. **Les personnes du bureau, et leurs rôles** :
    - **le Répondant** : il répond de l'équipe IA, tient le suivi de projet, confirme ce qui est sous 85 % ;
    - **le Dirigeant** : la relation avec le client, le prix au client ;
@@ -115,8 +122,9 @@ python scripts/acces_base.py --verifier
 
 4. Le jeton vérifié, lire la carte de la base (`Fichiers vivants\Base de données\Carte de la base.md`), lancer la
    requête de son § 10 par l'outil `sql` du serveur MCP (à la séance suivante, ouverte par `Adjointe.bat` : c'est le
-   lanceur qui branche le serveur), et écrire dans ce § 10 le nombre de tables relevé, avec la date. Les deux tables
-   des questions entre postes se créent ensuite, avec le oui du Répondant :
+   lanceur qui branche le serveur ; la première fois, Claude Code y demande d'approuver ce serveur du dossier,
+   `entrepreneur-general` : choisir « Use this MCP server »), et écrire dans ce § 10 le nombre de tables relevé, avec
+   la date. Les deux tables des questions entre postes se créent ensuite, avec le oui du Répondant :
    `python scripts/entre_postes.py tables` (simulation), puis `--ecrire` ; de même, les deux tables des courriels
    rangés dans la base : `python scripts/courriels_base.py tables`, puis `--ecrire`. Si la base refuse de les créer (l'abonnement
    ne le permet pas), la création se demande au soutien d'Entrepreneur Général, par le Répondant ; en attendant, les
@@ -124,6 +132,67 @@ python scripts/acces_base.py --verifier
 
 Sans jeton, l'installation continue : les courriels et le journal marchent sans la base, et un dossier de projet se
 crée sans numéro (étape 5) — le numéro, lui, vient de la base. Le dire, et y revenir.
+
+## Étape 3 bis — Constructo AI (facultatif)
+
+L'ERP Constructo AI se branche par son connecteur MCP, **pour Eve seule**, en lecture et en écriture, sous les règles
+de `CLAUDE.md` (règle 8 bis). Il n'est pas déclaré dans `.mcp.json` : quand le profil le branche, le lanceur d'Eve
+(`Adjointe.bat`) le donne à sa seule séance, à l'adresse du profil — aucune autre séance ne le voit, et Claude Code ne
+demande aucune approbation pour lui. Il n'y a aucun jeton à poser : l'autorisation se fait dans Claude Code, sur la page
+de Constructo AI, **par la personne**. Si l'entreprise ne s'en sert pas, cette étape se saute. Avec le oui du
+Répondant :
+
+1. Dans l'ERP, page « Configuration › MCP » : vérifier l'adresse du connecteur (celle du profil d'exemple :
+   `https://constructo-mcp.onrender.com/mcp`). La même page choisit ce que verra la connexion (le profil d'outils : les
+   modules ouverts ; sans profil, jusqu'à 470 outils) : un profil réduit aux modules dont l'entreprise se sert est
+   recommandé ; le Répondant le règle lui-même.
+2. Au profil, dans le bloc `constructo_ai` : `"actif": true`, et, si la page montre une autre adresse, celle-ci à
+   `serveur_mcp` (le lanceur la prend là, et nulle part ailleurs). Puis :
+
+   ```bash
+   python scripts/entreprise.py --constructo-ai
+   ```
+
+   Il répond `oui` (il faut le profil rempli : étape 2).
+3. **Rouvrir Eve, la personne prévenue d'avance.** Une fois fermée, Eve ne peut plus guider la personne : avant que
+   celle-ci la ferme, Eve lui dit, pas à pas, ce qu'elle va voir et quoi faire, puis attend son « compris » :
+   - fermer cette séance : taper `/exit`, ou fermer la fenêtre ;
+   - double-cliquer sur `Adjointe.bat` (ou le raccourci « Eve » du Bureau) ; à « Qui est devant le poste ? », taper le
+     numéro de son nom, puis Entrée ; le lanceur ouvre Outlook et la veille des courriels (une fenêtre réduite, à
+     laisser ouverte), puis affiche, à son étape [4/5],
+     `Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.` ;
+   - si le jeton d'Eve vient d'être posé (étape 3), Claude Code demande d'abord, une fois, d'approuver le serveur du
+     dossier, `entrepreneur-general` : choisir « Use this MCP server ». Pour Constructo AI, aucune question ;
+   - la séance rouverte commence d'elle-même par `/matin` — Outlook, la veille, le point du matin, et peut-être des
+     demandes de permission, auxquelles répondre comme d'habitude : le laisser finir, ou appuyer sur Échap pour
+     l'arrêter ;
+   - puis écrire à Eve : « reprends INSTALLER.md, étape 3 bis, point 4 ».
+4. Dans la séance rouverte, **la personne** tape `/mcp` : `constructo-ai` y paraît, à authentifier. Elle le choisit,
+   puis « Authenticate » : le navigateur ouvre la page d'autorisation de Constructo AI, où elle entre le courriel et le
+   mot de passe de l'entreprise (les mêmes que pour l'ERP). 🔴 **Jamais Claude** : il ne les demande pas, ne les tape
+   pas et ne les lit pas ; un mot de passe écrit dans la conversation ne sert pas, et la personne le change. De retour,
+   `/mcp` montre `constructo-ai` connecté. S'il n'est pas dans la liste de `/mcp` : le profil (point 2), et Eve
+   ouverte par `Adjointe.bat`, pas autrement (`Fichiers vivants\Base de données\Constructo AI.md`, § 6).
+5. Un premier essai, en lecture : « liste les projets en cours dans Constructo AI ». Rien ne s'écrit à cette étape.
+   Si le jeton d'Eve est posé, la requête du § 10 de la carte de la base, laissée pour cette séance (étape 3, point 4),
+   se fait aussi maintenant.
+6. Sur chaque autre poste où Eve doit s'en servir (étape 9), et au Serveur local s'il y en a un, pour le réveil et la
+   reprise (étape 8 bis) : les points 3 à 5, une fois. La connexion reste dans Claude Code, pour cette session
+   Windows ; expirée, la personne refait `/mcp`. Un poste où personne ne s'en sert n'a rien à faire : sans la
+   connexion, son Eve n'a pas l'ERP.
+
+**Le débrancher**, au oui du Répondant : d'abord, sur chaque poste où la connexion a été faite (et au Serveur local),
+dans la séance d'Eve, `/mcp`, `constructo-ai`, puis « Clear authentication » (effacer l'authentification) ; ensuite,
+`"actif": false` au bloc `constructo_ai` du profil, et rouvrir Eve par `Adjointe.bat` : `constructo-ai` ne paraît plus
+dans `/mcp`.
+
+Ce qu'il fait, et ce qu'il ne fait pas : Eve s'en sert **à la demande** — la personne lui demande de lire ou d'écrire
+dans l'ERP, ou une collègue le lui demande au fil. Une écriture suit la règle 10 (à 85 % ou plus, l'avant montré et
+gardé ; dessous, le oui de la personne) ; une suppression attend toujours le oui de la personne, pour celle-là (montrée
+d'abord ; jamais à 85 %, ni en lot sans la liste) ; jamais un envoi depuis l'ERP, un paiement, une signature ni un
+contrat. Les routines de la trousse — la veille de la base, « Ma journée », les questions entre postes, les tables de
+l'équipe, les scripts au jeton, la carte de la base et ses recettes — restent celles d'Entrepreneur Général. Le mode
+d'emploi : `Fichiers vivants\Base de données\Constructo AI.md`.
 
 ## Étape 4 — Ce poste
 
@@ -135,8 +204,9 @@ python scripts/entreprise.py --poste
 
 - Comparer les boîtes que sert Outlook avec le profil ; corriger le profil s'ils diffèrent.
 - Écrire la fiche du poste, `Fichiers vivants\Ordis\Ordi <Prénom>.md` (au Serveur local : `Ordi Serveur local.md`),
-  d'après `Ordi MODELE.md` : comptes Outlook, fichiers OST, imprimantes, état de Python et du dossier partagé. Le
-  relevé se fait par les commandes de `Fichiers vivants\Ordis\LISEZ-MOI.md`.
+  d'après `Ordi MODELE.md` : comptes Outlook, fichiers OST, imprimantes, état de Python et du dossier partagé, et les
+  bases vues du poste (le jeton d'Eve ; Constructo AI, connecté ou non). Le relevé se fait par les commandes de
+  `Fichiers vivants\Ordis\LISEZ-MOI.md`.
 - Sur le Serveur local seulement : `python scripts/poste_local.py --poser serveur`.
 
 ## Étape 5 — Les dossiers de projet
@@ -198,7 +268,7 @@ avant chaque geste sensible. Le réveil et la reprise du Serveur local demandent
 
 ## Étape 8 — Le reste de l'équipe
 
-Dans l'ordre du travail : on dessine, on calcule, puis on métré.
+Dans l'ordre du travail : on dessine, on calcule, puis on mètre.
 
 - **Clara** : `Chargé de projet.bat`. Rien à installer.
 - **Jessica** : son atelier local, `C:\Dev\Dessinateur`, s'installe par
@@ -207,7 +277,7 @@ Dans l'ordre du travail : on dessine, on calcule, puis on métré.
 - **Paul** (`Ingenieur\Ingenieur.bat`) : rien à installer. Il s'ouvre **sur demande** : la personne le demande à Eve, qui
   l'ouvre (`python scripts/ouvrir_collegue.py ingenieur --ouvrir`), ou double-clique son lanceur. Dire sa limite à la
   personne : aucun sceau.
-- **Mathieu** : `Metreur\Metreur.bat`. Sur le poste où il travaillera, créer son atelier local, hors du dossier
+- **Mathieu** : `Estimateur\Estimateur.bat`. Sur le poste où il travaillera, créer son atelier local, hors du dossier
   partagé : `New-Item -ItemType Directory -Force C:\Dev\Metres` (PowerShell). `Equipe IA.bat` ne l'ouvre que là où ce
   dossier existe.
 - **Éric** : `Eric\Eric.bat`. Rien à installer.
@@ -250,11 +320,19 @@ avec le oui du Répondant :
    `shutdown /a` annule un arrêt en cours.
 6. Au poste de travail de la même personne : `"sessions": ["eve"]` et `"veille": false` dans son bloc ; son Eve y
    travaille seule, la veille et l'équipe tournent au Serveur local.
+7. **Le premier lancement d'Eve au Serveur local se fait devant l'écran**, avant que le réveil et la reprise l'y
+   ouvrent sans personne : ce que Claude Code demande à un premier lancement (faire confiance au dossier ; approuver le
+   serveur `entrepreneur-general` du dossier, « Use this MCP server ») y reçoit sa réponse. Si Constructo AI est
+   branché (étape 3 bis), la connexion s'y fait aussi, une fois, d'avance : `/mcp`, `constructo-ai`, « Authenticate »,
+   la personne entrant elle-même le courriel et le mot de passe de l'entreprise ; sans elle, l'Eve du Serveur local
+   n'a pas l'ERP. Expirée, Eve le dit, et la personne la refait.
 
 ## Étape 9 — Les autres postes
 
-Sur chaque autre poste, l'Eve de ce poste refait les étapes 1, 4, 6 et 7 avec sa personne. Le profil et le jeton sont
-déjà là : le dossier est partagé. La marche détaillée : `Fichiers vivants\Ordis\Équipe IA sur chaque poste.md`.
+Sur chaque autre poste, l'Eve de ce poste refait les étapes 1, 4, 6 et 7 avec sa personne, et les points 3 à 5 de
+l'étape 3 bis si la personne s'y sert de Constructo AI (sinon, rien à faire pour lui sur ce poste). Le profil et le
+jeton sont déjà là : le dossier est partagé. La marche détaillée :
+`Fichiers vivants\Ordis\Équipe IA sur chaque poste.md`.
 
 ## Étape 10 — Dire ce qui est fait
 
@@ -263,6 +341,7 @@ python scripts/journal.py seance  "Installation de l'équipe IA : ce qui est fai
 python scripts/journal.py suspens "ce qui reste à faire"
 ```
 
-Puis se présenter à la personne, en quelques lignes : le compte détecté, ce qui est installé, ce qui reste, et ce
-qu'elle peut demander maintenant. La séance suivante commence par `Adjointe.bat` : le profil rempli (`a_remplir` à
-`false`), il ouvre la séance ordinaire, avec la veille et `/matin`.
+Puis se présenter à la personne, en quelques lignes : le compte détecté, les bases branchées (Entrepreneur Général :
+`python scripts/acces_base.py --verifier` ; Constructo AI : `python scripts/entreprise.py --constructo-ai`, et `/mcp`
+connecté), ce qui est installé, ce qui reste, et ce qu'elle peut demander maintenant. La séance suivante commence par
+`Adjointe.bat` : le profil rempli (`a_remplir` à `false`), il ouvre la séance ordinaire, avec la veille et `/matin`.

@@ -8,9 +8,10 @@ Le geste, dans le settings.json du dossier de chaque session :
 Le crochet tourne sans la console de la session : le script remonte donc jusqu'au claude.exe qui l'a lancé, s'attache
 à sa console (AttachConsole), puis pose le titre. Lancé hors de Claude (un .bat), il pose le titre de sa propre console.
 
-    python onglet.py adjointe|clara|dessinateur|ingenieur|metreur|eric|avocat|notaire [--voir]
+    python onglet.py adjointe|clara|dessinateur|ingenieur|estimateur|eric|avocat|notaire [--voir]
 
-Le membre se donne par son nom au fil ou par sa clé de session (« adjointe » ou « eve ») : entreprise.MEMBRES. Le
+Le membre se donne par son nom au fil ou par sa clé de session (« adjointe » ou « eve ») : entreprise.MEMBRES ; un
+ancien nom vaut le nouveau (entreprise.ANCIENS_NOMS). Le
 « Poste » est le prénom de la personne du poste, d'après le profil de l'entreprise ; « Serveur » au Serveur local.
 Rien n'est écrit sur la sortie, sauf avec --voir : un crochet SessionStart verse sa sortie dans la conversation.
 """
@@ -22,7 +23,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # La fonction de chaque membre, courte, pour l'onglet ; son prénom vient de entreprise.MEMBRES.
-FONCTIONS = {"eve": "Adjointe", "clara": "Chargée de projet", "metreur": "Estimateur", "dessinateur": "Dessinatrice",
+FONCTIONS = {"eve": "Adjointe", "clara": "Chargée de projet", "estimateur": "Estimateur", "dessinateur": "Dessinatrice",
              "eric": "Comptable", "ingenieur": "Ingénieur", "avocat": "Avocate", "notaire": "Notaire"}
 
 

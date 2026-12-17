@@ -67,7 +67,7 @@ et la carte de la base ; ici, le reste.)*
 | `Courriels\` | `Courriels <Prénom>.md` — un par boîte |
 | `Comptabilité\` | `Comptabilité dans la base.md`, le mode d'emploi du module, et un `LISEZ-MOI.md` qui renvoie à la base ; le fichier vivant des factures reçues, `Factures Fournisseurs.md`, se tire de la base dans `Equipe_IA\Fichiers vivants comptables\` (`scripts/fichiers_vivants_compta.py`, qui **ne lit que la base**) |
 | `Ordis\` | `Ordi <Prénom>.md` — un par poste —, le modèle, la mise en place de l'équipe, `Quand un poste ne répond plus.md` |
-| `Base de données\` | `Carte de la base.md`, à lire au démarrage · `Recettes au jeton.md` · `Le calendrier.md` |
+| `Base de données\` | `Carte de la base.md`, à lire au démarrage · `Recettes au jeton.md` · `Le calendrier.md` · `Constructo AI.md` (l'ERP, s'il est branché ; à la demande) |
 | `CRM\` | `CRM dans la base.md` |
 | `Soumissions\` | `Soumissions dans la base.md` · `Demandes de prix et fournisseurs.md` |
 

@@ -123,7 +123,7 @@ Le courriel court vaut pour un **sous-traitant**, qui chiffre sur le plan. Un **
 quincaillerie) chiffre plutôt une liste : ses volets portent l'option « après le métré » au générateur, et le script ne
 les propose jamais. Le geste :
 
-1. **Les quantités viennent du Métreur (Mathieu), aux recettes de l'entreprise** (celles de son gabarit du Métré, avec
+1. **Les quantités viennent de l'Estimateur (Mathieu), aux recettes de l'entreprise** (celles de son gabarit du Métré, avec
    leur perte) — jamais la formule abrégée du profil métier.
    - Les quantités se donnent par type et par format (gypse : 54 po x 12 pi, 4 x 12, 4 x 8 hydrofuge, 5/8 po type X) ;
      à chaque format son nombre.
@@ -137,7 +137,7 @@ les propose jamais. Le geste :
      la date exacte confirmée deux semaines d'avance ».
 4. **Une demande de soumission, jamais une commande** : une commande est un geste réservé, que la personne du rôle fait.
 5. **Une liste corrigée répond au fil de la première soumission** (« RE: … »), et nomme la révision du plan jointe.
-   - ⚠️ **La révision des quantités n'est pas celle du plan joint** tant que le Métreur n'a pas relevé ce plan. Un plan
+   - ⚠️ **La révision des quantités n'est pas celle du plan joint** tant que l'Estimateur n'a pas relevé ce plan. Un plan
      remplacé dans un brouillon ne change que la pièce jointe : écrire « relevées sur la rév. N ; la rév. M, ci-jointe,
      ne change pas … ».
 6. **Les questions sur la soumission précédente** se mettent sous « Quelques précisions », numérotées. Exemples :

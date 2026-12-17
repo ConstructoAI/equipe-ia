@@ -540,7 +540,8 @@ ul.coches li:first-child { border-top: 0; }
           <tr><th scope="row">Le premier geste</th><td>double-cliquer sur <code>Adjointe.bat</code></td></tr>
           <tr><th scope="row">Qui mène</th><td>Eve, avec vous, d'après <code>INSTALLER.md</code></td></tr>
           <tr><th scope="row">Le seul fichier à remplir</th><td><code>profil_entreprise.json</code></td></tr>
-          <tr><th scope="row">Le seul secret</th><td>le jeton d'Eve, dans <code>acces_base.env</code> — seulement si l'entreprise branche sa base d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, facultatif</td></tr>
+          <tr><th scope="row">Les bases, facultatives</th><td><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, par le jeton d'Eve ; <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, par son connecteur MCP — l'une, l'autre, les deux ou aucune</td></tr>
+          <tr><th scope="row">Le seul secret</th><td>le jeton d'Eve, dans <code>acces_base.env</code> — seulement si l'entreprise branche Entrepreneur Général</td></tr>
           <tr><th scope="row">Le temps</th><td>une demi-journée pour le premier poste, environ une heure par autre poste (à titre indicatif)</td></tr>
         </table>
       </aside>
@@ -563,7 +564,7 @@ ul.coches li:first-child { border-top: 0; }
       <p class="sommaire__sep">Installer</p>
       <ol>
         <li><a href="#premier-poste"><span class="n">05</span><span>Le premier poste, pas à pas</span></a></li>
-        <li><a href="#jeton"><span class="n">06</span><span>Le jeton d'Eve, facultatif</span></a></li>
+        <li><a href="#jeton"><span class="n">06</span><span>Les bases, facultatives</span></a></li>
         <li><a href="#autres-postes"><span class="n">07</span><span>Les autres postes</span></a></li>
         <li><a href="#ateliers"><span class="n">08</span><span>Les ateliers de Jessica et de Mathieu</span></a></li>
         <li><a href="#sur-demande"><span class="n">09</span><span>Paul, Hélène et Gabriel</span></a></li>
@@ -657,6 +658,7 @@ ul.coches li:first-child { border-top: 0; }
               <li><label class="coche"><input type="checkbox" data-coche="main-outlook"><span>Outlook classique, ouvert sur la boîte de la personne du poste.</span></label></li>
               <li><label class="coche"><input type="checkbox" data-coche="main-claude"><span>Le compte Claude de la personne du poste : elle tape elle-même son mot de passe.</span></label></li>
               <li><label class="coche"><input type="checkbox" data-coche="main-eg"><span>Facultatif — si l'entreprise branche sa base d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> : un compte d'administrateur dans le logiciel, pour créer le jeton d'Eve.</span></label></li>
+              <li><label class="coche"><input type="checkbox" data-coche="main-cai"><span>Facultatif — si l'entreprise branche l'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> : le courriel et le mot de passe de l'entreprise dans l'ERP, que la personne tape elle-même sur la page de Constructo AI (<a href="#etape-3-bis">étape 3 bis</a>).</span></label></li>
               <li><label class="coche"><input type="checkbox" data-coche="main-droits"><span>Internet, et le droit d'installer des programmes sur le poste.</span></label></li>
             </ul>
           </div>
@@ -693,9 +695,9 @@ ul.coches li:first-child { border-top: 0; }
         <figure class="schema" id="schema-a">
           <figcaption><b>Schéma A — L'installation en un coup d'œil</b><span>de la préparation à la vérification</span></figcaption>
           <div class="schema__toile">
-            <svg viewBox="0 0 1000 418" role="img" aria-labelledby="sa-t sa-d">
+            <svg viewBox="0 0 1000 478" role="img" aria-labelledby="sa-t sa-d">
               <title id="sa-t">Schéma A — L'installation en un coup d'œil</title>
-              <desc id="sa-d">Cinq phases : préparer, le premier poste, les autres postes, le Serveur local (facultatif), vérifier. Le premier poste se détaille : le double-clic sur Adjointe.bat, les programmes, le compte Claude, puis Eve mène les étapes 1 à 10 d'INSTALLER.md. En orange, ce qui demande une personne ; en pointillé, ce qui est facultatif, dont l'étape 3, le jeton.</desc>
+              <desc id="sa-d">Cinq phases : préparer, le premier poste, les autres postes, le Serveur local (facultatif), vérifier. Le premier poste se détaille : le double-clic sur Adjointe.bat, les programmes, le compte Claude, puis Eve mène les étapes 1 à 10 d'INSTALLER.md, avec les étapes 3 bis et 8 bis. En orange, ce qui demande une personne ; en pointillé, ce qui est facultatif : l'étape 3, le jeton d'Eve pour Entrepreneur Général ; l'étape 3 bis, la connexion à Constructo AI ; l'étape 8 bis, le Serveur local.</desc>
               <defs>
                 <marker id="sa-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe"/></marker>
               </defs>
@@ -737,7 +739,7 @@ ul.coches li:first-child { border-top: 0; }
 
               <!-- le detail de 02 -->
               <path class="s-trait s-trait--fin s-trait--pointille" d="M211 112 L10 146 M387 112 L990 146"/>
-              <rect class="s-boite s-boite--douce" x="10" y="146" width="980" height="258" rx="8"/>
+              <rect class="s-boite s-boite--douce" x="10" y="146" width="980" height="318" rx="8"/>
               <text class="s-m s-m--petit" x="26" y="168">DÉTAIL DE 02 — LE PREMIER POSTE</text>
 
               <rect class="s-boite" x="30" y="182" width="190" height="52" rx="5"/>
@@ -757,7 +759,7 @@ ul.coches li:first-child { border-top: 0; }
               <path class="s-trait" d="M714 208 H754" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M863 234 V248 H102 V260" marker-end="url(#sa-f)"/>
 
-              <!-- les etapes 1 a 6 -->
+              <!-- les etapes 1 a 5, avec 3 bis -->
               <rect class="s-boite" x="30" y="262" width="145" height="48" rx="4"/>
               <text class="s-m s-m--petit" x="42" y="280">ÉTAPE 1</text>
               <text class="s-t" x="42" y="299">Environnement</text>
@@ -767,15 +769,15 @@ ul.coches li:first-child { border-top: 0; }
               <rect class="s-boite s-boite--humain s-boite--option" x="344" y="262" width="145" height="48" rx="4"/>
               <text class="s-m s-m--petit" x="356" y="280">ÉTAPE 3</text>
               <text class="s-t" x="356" y="299">Le jeton d'Eve</text>
-              <rect class="s-boite" x="501" y="262" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="513" y="280">ÉTAPE 4</text>
-              <text class="s-t" x="513" y="299">Ce poste</text>
+              <rect class="s-boite s-boite--humain s-boite--option" x="501" y="262" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="513" y="280">ÉTAPE 3 BIS</text>
+              <text class="s-t" x="513" y="299">Constructo AI</text>
               <rect class="s-boite" x="658" y="262" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="670" y="280">ÉTAPE 5</text>
-              <text class="s-t" x="670" y="299">Dossiers de projet</text>
-              <rect class="s-boite s-boite--humain" x="815" y="262" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="827" y="280">ÉTAPE 6</text>
-              <text class="s-t" x="827" y="299">Veille et trieur</text>
+              <text class="s-m s-m--petit" x="670" y="280">ÉTAPE 4</text>
+              <text class="s-t" x="670" y="299">Ce poste</text>
+              <rect class="s-boite" x="815" y="262" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="827" y="280">ÉTAPE 5</text>
+              <text class="s-t" x="827" y="299">Dossiers de projet</text>
               <path class="s-trait" d="M175 286 H185" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M332 286 H342" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M489 286 H499" marker-end="url(#sa-f)"/>
@@ -783,30 +785,33 @@ ul.coches li:first-child { border-top: 0; }
               <path class="s-trait" d="M803 286 H813" marker-end="url(#sa-f)"/>
               <path class="s-trait" d="M887 310 V324 H102 V336" marker-end="url(#sa-f)"/>
 
-              <!-- les etapes 7 a 10 -->
+              <!-- les etapes 6 a 10 -->
               <rect class="s-boite s-boite--humain" x="30" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="42" y="356">ÉTAPE 7</text>
-              <text class="s-t" x="42" y="375">Oui à l'autonomie</text>
-              <rect class="s-boite" x="187" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="199" y="356">ÉTAPE 8</text>
-              <text class="s-t" x="199" y="375">Le reste de l'équipe</text>
-              <rect class="s-boite s-boite--option" x="344" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="356" y="356">ÉTAPE 8 BIS</text>
-              <text class="s-t" x="356" y="375">Le Serveur local</text>
-              <rect class="s-boite" x="501" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="513" y="356">ÉTAPE 9</text>
-              <text class="s-t" x="513" y="375">Les autres postes</text>
+              <text class="s-m s-m--petit" x="42" y="356">ÉTAPE 6</text>
+              <text class="s-t" x="42" y="375">Veille et trieur</text>
+              <rect class="s-boite s-boite--humain" x="187" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="199" y="356">ÉTAPE 7</text>
+              <text class="s-t" x="199" y="375">Oui à l'autonomie</text>
+              <rect class="s-boite" x="344" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="356" y="356">ÉTAPE 8</text>
+              <text class="s-t" x="356" y="375">Le reste de l'équipe</text>
+              <rect class="s-boite s-boite--option" x="501" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="513" y="356">ÉTAPE 8 BIS</text>
+              <text class="s-t" x="513" y="375">Le Serveur local</text>
               <rect class="s-boite" x="658" y="338" width="145" height="48" rx="4"/>
-              <text class="s-m s-m--petit" x="670" y="356">ÉTAPE 10</text>
-              <text class="s-t" x="670" y="375">Dire ce qui est fait</text>
+              <text class="s-m s-m--petit" x="670" y="356">ÉTAPE 9</text>
+              <text class="s-t" x="670" y="375">Les autres postes</text>
+              <rect class="s-boite" x="815" y="338" width="145" height="48" rx="4"/>
+              <text class="s-m s-m--petit" x="827" y="356">ÉTAPE 10</text>
+              <text class="s-t" x="827" y="375">Dire ce qui est fait</text>
               <path class="s-trait" d="M175 362 H185" marker-end="url(#sa-f)"/>
-              <path class="s-trait s-trait--pointille" d="M332 362 H342" marker-end="url(#sa-f)"/>
+              <path class="s-trait" d="M332 362 H342" marker-end="url(#sa-f)"/>
               <path class="s-trait s-trait--pointille" d="M489 362 H499" marker-end="url(#sa-f)"/>
-              <path class="s-trait" d="M646 362 H656" marker-end="url(#sa-f)"/>
-              <path class="s-trait s-trait--pointille" d="M803 362 H813" marker-end="url(#sa-f)"/>
-              <rect class="s-boite s-boite--douce s-boite--option" x="815" y="338" width="155" height="48" rx="4"/>
-              <text class="s-t s-t--petit" x="827" y="358">ensuite : la séance</text>
-              <text class="s-t s-t--petit" x="827" y="375">ordinaire, avec /matin</text>
+              <path class="s-trait s-trait--pointille" d="M646 362 H656" marker-end="url(#sa-f)"/>
+              <path class="s-trait" d="M803 362 H813" marker-end="url(#sa-f)"/>
+              <path class="s-trait s-trait--pointille" d="M887 386 V400 H102 V412" marker-end="url(#sa-f)"/>
+              <rect class="s-boite s-boite--douce s-boite--option" x="30" y="414" width="300" height="36" rx="4"/>
+              <text class="s-t s-t--petit" x="42" y="436">ensuite : la séance ordinaire, avec /matin</text>
             </svg>
           </div>
           <ul class="legende">
@@ -815,7 +820,7 @@ ul.coches li:first-child { border-top: 0; }
             <li><span class="ech ech--pointille"></span>facultatif</li>
             <li><span class="ech ech--boite"></span>une personne répond, agit ou décide</li>
           </ul>
-          <p class="schema__note">Tout part d'un seul geste, le double-clic sur <code>Adjointe.bat</code> : il installe ce qui manque, puis Eve mène <code>INSTALLER.md</code> avec vous. Les étapes en orange attendent une réponse, un geste ou un oui de votre part ; l'étape 3, en pointillé, ne sert que si l'entreprise branche sa base d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>. Les autres postes reprennent ensuite quatre de ces étapes, avec leur propre personne.</p>
+          <p class="schema__note">Tout part d'un seul geste, le double-clic sur <code>Adjointe.bat</code> : il installe ce qui manque, puis Eve mène <code>INSTALLER.md</code> avec vous. Les étapes en orange attendent une réponse, un geste ou un oui de votre part ; les étapes 3 et 3 bis, en pointillé, ne servent que si l'entreprise branche une base : <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> par le jeton d'Eve (étape 3), <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> par son connecteur MCP (étape 3 bis). Les autres postes reprennent ensuite quatre de ces étapes, avec leur propre personne.</p>
         </figure>
 
         <h3 id="qui-fait-quoi">Qui fait quoi pendant l'installation</h3>
@@ -828,6 +833,7 @@ ul.coches li:first-child { border-top: 0; }
               <tr><th scope="row">Le compte Claude</th><td>se connecter, en suivant l'écran</td><td>ouvre Claude Code sur l'installation</td><td>—</td></tr>
               <tr><th scope="row">Le profil (étape 2)</th><td>répondre aux questions ; relire</td><td>—</td><td>écrit <code>profil_entreprise.json</code>, puis le vérifie</td></tr>
               <tr><th scope="row">Le jeton (étape 3, facultative)</th><td>si l'entreprise branche sa base : le créer dans le logiciel ; le poser vous-même</td><td>—</td><td>le vérifie, sans jamais le lire</td></tr>
+              <tr><th scope="row">Constructo AI (étape 3 bis, facultative)</th><td>si l'entreprise le branche : dire oui ; dans l'ERP, régler sa page « Configuration › MCP » ; rouvrir Eve par <code>Adjointe.bat</code> et laisser finir <code>/matin</code> ; dans <code>/mcp</code>, entrer vous-même le courriel et le mot de passe de l'entreprise, sur la page de Constructo AI</td><td>donne le connecteur à la seule séance d'Eve, quand le profil l'active</td><td>met <code>"actif": true</code> au profil, vérifie ; avant de se fermer, vous dit ce que vous verrez et quoi faire ; puis fait un premier essai, en lecture</td></tr>
               <tr><th scope="row">Le reste (étapes 4 à 10)</th><td>confirmer ; dire oui ou non</td><td>—</td><td>le poste, les dossiers de projet, la veille, le reste de l'équipe</td></tr>
             </tbody>
           </table>
@@ -860,7 +866,8 @@ ul.coches li:first-child { border-top: 0; }
               <tr><th scope="row">Le dossier partagé (OneDrive ou SharePoint), synchronisé sur le poste</th><td><code>Equipe_IA</code> y vit, à côté de <code>Dossier Clients</code>, <code>Scan</code>, <code>Inventaire</code> et <code>Logo</code></td><td>l'entreprise</td><td>l'installateur : <samp>[ OK ] OneDrive - il tourne</samp></td></tr>
               <tr><th scope="row">Un <a href="#compte-claude">compte Claude</a> par personne</th><td>chaque membre de l'équipe est une session Claude Code</td><td>chaque personne, ou l'entreprise</td><td>la connexion, au premier lancement</td></tr>
               <tr><th scope="row">Le logiciel <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, et un compte d'administrateur de l'entreprise <span class="etiquette etiquette--option">facultatif</span></th><td>pour <a href="#entrepreneur-general">brancher la base de l'entreprise</a> ; le jeton d'Eve se crée avec ce compte. Sans lui, l'équipe travaille quand même</td><td>l'entreprise, si elle veut brancher sa base</td><td><code>python scripts/acces_base.py --verifier</code>, le jeton posé</td></tr>
-              <tr><th scope="row">Internet</th><td>les programmes s'installent par winget et pip ; Claude Code et la base sont en ligne</td><td>l'entreprise</td><td>—</td></tr>
+              <tr><th scope="row">L'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, et le compte de l'entreprise dans l'ERP <span class="etiquette etiquette--option">facultatif</span></th><td>pour <a href="#constructo-ai">brancher l'ERP</a>, dont Eve se sert à la demande, par son connecteur MCP. Sans lui, l'équipe travaille quand même</td><td>l'entreprise, si elle a l'ERP</td><td><code>python scripts/entreprise.py --constructo-ai</code> : <samp>oui</samp> ; puis <code>/mcp</code>, dans la séance d'Eve</td></tr>
+              <tr><th scope="row">Internet</th><td>les programmes s'installent par winget et pip ; Claude Code et les bases sont en ligne</td><td>l'entreprise</td><td>—</td></tr>
               <tr><th scope="row"><a href="#droits">Le droit d'installer</a> : winget, l'autorisation de Windows</th><td>l'installateur passe par winget, le gestionnaire de paquets de Windows</td><td>Windows (l'application App Installer)</td><td>l'installateur : <samp>[ OK ] winget</samp></td></tr>
               <tr><th scope="row">Python 3, Git pour Windows, Claude Code, les modules Python</th><td>les outils et les sessions de l'équipe</td><td><strong>la trousse les installe</strong>, par <code>Adjointe.bat</code></td><td><code>Adjointe.bat /essai</code></td></tr>
               <tr><th scope="row">Node.js <span class="etiquette etiquette--option">facultatif</span></th><td>l'import d'un classeur dans une soumission</td><td>l'installateur, avec <code>-AvecNode</code></td><td>l'installateur : la ligne <samp>Node.js</samp></td></tr>
@@ -908,6 +915,21 @@ ul.coches li:first-child { border-top: 0; }
           </table>
         </div>
         <p>Sans le logiciel, l'étape 3 de l'installation (le jeton) se saute, et la famille « le logiciel » de la fiche reste vide. La base peut se brancher plus tard : <a href="#jeton">chapitre 6</a>.</p>
+
+        <h3 id="constructo-ai">Constructo AI, facultatif</h3>
+        <p>L'ERP de construction <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> (<code>app.constructoai.ca</code>) peut aussi se brancher, <strong>par son connecteur MCP</strong> : le serveur <code>constructo-ai</code>, à l'adresse de la page « Configuration › MCP » de l'ERP. Il n'est pas déclaré dans <code>.mcp.json</code> : quand le profil l'active, le lanceur d'Eve le donne à sa seule séance, et aucune autre séance ne le voit. <strong>Eve seule</strong> s'y branche, en lecture et en écriture, et s'en sert <strong>à la demande</strong> ; les autres membres le lui demandent par le fil. Aucun jeton dans la trousse : la connexion se fait dans la séance d'Eve, par <code>/mcp</code>, et c'est la personne qui entre le courriel et le mot de passe de l'entreprise, sur la page de Constructo AI.</p>
+        <div class="tableau-cadre">
+          <table class="tableau">
+            <thead><tr><th scope="col"><span class="sr">La question</span></th><th scope="col">Entrepreneur Général</th><th scope="col">Constructo AI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Comment l'équipe s'y branche</th><td>le jeton d'Eve, posé une fois dans <code>acces_base.env</code>, pour tous les postes</td><td>son connecteur MCP, que le lanceur d'Eve donne à sa seule séance : une connexion par <code>/mcp</code>, sur chaque poste où Eve s'en sert</td></tr>
+              <tr><th scope="row">Qui s'en sert</th><td>Eve ; les outils de Clara, de Mathieu et d'Éric lisent le même jeton</td><td>Eve seule ; les autres le lui demandent par le fil</td></tr>
+              <tr><th scope="row">Ce qui s'y fait</th><td>les routines de l'équipe : la veille de la base, « Ma journée », les questions entre postes, les outils de Clara, de Mathieu et d'Éric, la carte de la base et ses recettes</td><td>ce que la personne demande à Eve, ou une collègue au fil ; aucune routine ne s'en sert d'office</td></tr>
+              <tr><th scope="row">À l'installation</th><td><a href="#etape-3">étape 3</a> ; <a href="#jeton">chapitre 6</a>, 6.1 à 6.5</td><td><a href="#etape-3-bis">étape 3 bis</a> ; <a href="#constructo-brancher">chapitre 6</a>, 6.6 à 6.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Les règles sont les mêmes dans les deux : lire avant d'écrire ; une écriture suit la règle des 85 % ; toujours une personne pour une suppression ; jamais un envoi, un paiement ni une signature ; et jamais un mot de passe tapé par Eve. Une entreprise branche l'un, l'autre, les deux, ou aucun. <strong>Sans Entrepreneur Général, ses routines ne se font pas, même avec Constructo AI branché</strong> : les deux bases ne se parlent pas, et aucune ne recopie l'autre.</p>
 
         <h3 id="droits">Les droits pour installer</h3>
         <ul>
@@ -979,6 +1001,20 @@ ul.coches li:first-child { border-top: 0; }
           </table>
         </div>
 
+        <h3 id="fiche-constructo-ai"><span class="h-num">3.3 bis</span>L'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> <span class="etiquette etiquette--option">facultatif</span></h3>
+        <p class="discret">Seulement si l'entreprise branche l'ERP. Le bloc <code>constructo_ai</code> du profil se règle à l'<a href="#etape-3-bis">étape 3 bis</a>, après votre oui ; sans l'ERP, il reste tel quel, à <code>false</code>.</p>
+        <div class="tableau-cadre">
+          <table class="tableau">
+            <thead><tr><th scope="col">L'information</th><th scope="col">Où la trouver</th><th scope="col" class="rep">Votre réponse</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Le brancher<span class="cle">constructo_ai.actif</span></th><td><code>true</code> pour le brancher, après votre oui ; <code>false</code> par défaut</td><td class="vide"></td></tr>
+              <tr><th scope="row">L'adresse de son connecteur<span class="cle">constructo_ai.serveur_mcp</span></th><td>celle de la page « Configuration › MCP » de l'ERP ; par défaut <code>https://constructo-mcp.onrender.com/mcp</code> ; une autre adresse s'écrit là, et nulle part ailleurs : le lanceur d'Eve la prend au profil, sous la forme <code>https://…</code></td><td class="vide"></td></tr>
+              <tr><th scope="row">Qui a le compte de l'entreprise dans l'ERP</th><td>il sert à la connexion (<a href="#constructo-brancher">6.6</a>) ; son mot de passe ne s'écrit nulle part</td><td class="vide"></td></tr>
+              <tr><th scope="row">Les postes où Eve s'en servira</th><td>la connexion se refait une fois sur chacun, et au Serveur local s'il y en a un (<a href="#constructo-postes">6.7</a>)</td><td class="vide"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <h3 id="fiche-personnes"><span class="h-num">3.4</span>Les personnes et leurs rôles</h3>
         <ul>
           <li><strong>le Répondant</strong> : il répond de l'équipe IA, tient le suivi de projet, confirme ce qui est sous 85 % de certitude ;</li>
@@ -1040,6 +1076,7 @@ ul.coches li:first-child { border-top: 0; }
         <ul class="coches">
           <li><label class="coche"><input type="checkbox" data-coche="dec-premier"><span>Le poste où commence l'installation : ______________________</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-eg"><span>Brancher la base d'Entrepreneur Général par le jeton d'Eve (<a href="#entrepreneur-general">facultatif</a>) : oui ☐ non ☐ plus tard ☐</span></label></li>
+          <li><label class="coche"><input type="checkbox" data-coche="dec-cai"><span>Brancher l'ERP Constructo AI par son connecteur MCP (<a href="#constructo-ai">facultatif</a>) : oui ☐ non ☐ plus tard ☐ — les postes où Eve s'en servira : ______________________</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-serveur"><span>Un Serveur local (<a href="#serveur-local">chapitre 10</a>) : oui ☐ non ☐ — lequel : ____________ ; l'heure du réveil : ______ ; la reprise après un démarrage : oui ☐ non ☐</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-ateliers"><span>Les postes où travaillent Jessica et Mathieu (un atelier chacun) : ______________________</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="dec-sessions"><span>Les postes qui ouvrent d'office Paul, Hélène ou Gabriel : ______________________</span></label></li>
@@ -1078,7 +1115,7 @@ ul.coches li:first-child { border-top: 0; }
           <div class="schema__toile">
             <svg viewBox="0 0 1000 496" role="img" aria-labelledby="sc-t sc-d">
               <title id="sc-t">Schéma C — Le dossier partagé et les postes</title>
-              <desc id="sc-d">À gauche, le dossier partagé, synchronisé par OneDrive : Equipe_IA (le profil, le jeton dans acces_base.env, les lanceurs, les dossiers des membres), Dossier Clients, Scan, Inventaire, Logo et la carte STRUCTURE.md ; un chemin y garde 260 caractères au plus. À droite, ce qui reste sur chaque poste : OneDrive, Outlook classique, le dossier local EquipeIA, les ateliers de Jessica et de Mathieu, la connexion au compte Claude et les raccourcis du Bureau.</desc>
+              <desc id="sc-d">À gauche, le dossier partagé, synchronisé par OneDrive : Equipe_IA (le profil, le jeton dans acces_base.env, les lanceurs, les dossiers des membres), Dossier Clients, Scan, Inventaire, Logo et la carte STRUCTURE.md ; un chemin y garde 260 caractères au plus. À droite, ce qui reste sur chaque poste : OneDrive, Outlook classique, le dossier local EquipeIA, les ateliers de Jessica et de Mathieu, la connexion au compte Claude et les raccourcis du Bureau ; et, si l'entreprise branche Constructo AI, sa connexion, faite sur chaque poste par /mcp.</desc>
               <defs>
                 <marker id="sc-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe"/></marker>
                 <marker id="sc-o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe--orange"/></marker>
@@ -1098,7 +1135,7 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m" x="100" y="174">acces_base.env</text>
               <text class="s-orange" x="292" y="174">le jeton d'Eve : ici seulement</text>
               <text class="s-m" x="100" y="200">Adjointe.bat · Equipe IA.bat · Menu Equipe IA.bat</text>
-              <text class="s-m" x="100" y="224">Clara\ · Dessinateur\ · Ingenieur\ · Metreur\</text>
+              <text class="s-m" x="100" y="224">Clara\ · Dessinateur\ · Ingenieur\ · Estimateur\</text>
               <text class="s-m" x="100" y="244">Eric\ · Avocat\ · Notaire\</text>
               <text class="s-m" x="100" y="268">Fichiers vivants\ · scripts\ · modeles\ …</text>
               <text class="s-m s-m--fort" x="68" y="300">Dossier Clients\</text>
@@ -1138,12 +1175,13 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m s-m--fort" x="648" y="246">C:\Dev\Dessinateur\</text>
               <text class="s-t s-t--petit" x="648" y="264">l'atelier de Jessica, si elle dessine ici</text>
               <text class="s-m s-m--fort" x="648" y="296">C:\Dev\Metres\</text>
-              <text class="s-t s-t--petit" x="648" y="314">l'atelier de Mathieu, s'il métré ici</text>
+              <text class="s-t s-t--petit" x="648" y="314">l'atelier de Mathieu, s'il mètre ici</text>
               <text class="s-m s-m--fort" x="648" y="346">%USERPROFILE%\.claude\</text>
               <text class="s-t s-t--petit" x="648" y="364">la connexion au compte Claude, la mémoire</text>
               <text class="s-m s-m--fort" x="648" y="396">Le Bureau</text>
               <text class="s-t s-t--petit" x="648" y="414">Menu Équipe IA · Eve · Équipe IA</text>
-              <text class="s-orange" x="648" y="448">AUCUNE COPIE DU JETON SUR LE POSTE</text>
+              <text class="s-orange" x="648" y="440">AUCUNE COPIE DU JETON SUR LE POSTE</text>
+              <text class="s-orange" x="648" y="458">Constructo AI : une connexion par poste, par /mcp</text>
             </svg>
           </div>
           <ul class="legende">
@@ -1191,6 +1229,7 @@ ul.coches li:first-child { border-top: 0; }
           <li><label class="coche"><input type="checkbox" data-coche="p1-onedrive"><span>OneDrive tourne, et <code>Equipe_IA</code> est arrivé en entier sur ce poste (<a href="#dossier-partage">chapitre 4</a>).</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="p1-fiche"><span>La <a href="#fiche">fiche de préparation</a> est remplie, à portée de main.</span></label></li>
           <li><label class="coche"><input type="checkbox" data-coche="p1-eg"><span>Si l'entreprise branche sa base : le compte d'administrateur d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> est à portée, pour le jeton (étape 3, facultative).</span></label></li>
+          <li><label class="coche"><input type="checkbox" data-coche="p1-cai"><span>Si l'entreprise branche <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> : la personne qui a le compte de l'entreprise dans l'ERP est là, pour s'y connecter elle-même (étape 3 bis, facultative).</span></label></li>
         </ul>
 
         <h3 id="ce-que-fait-adjointe"><span class="h-num">5.2</span>Ce que fait <code>Adjointe.bat</code></h3>
@@ -1199,9 +1238,9 @@ ul.coches li:first-child { border-top: 0; }
         <figure class="schema" id="adjointe">
           <figcaption><b>Schéma B — Ce que fait Adjointe.bat</b><span>le logigramme du lanceur d'Eve</span></figcaption>
           <div class="schema__toile">
-            <svg viewBox="0 0 1000 790" role="img" aria-labelledby="sb-t sb-d">
+            <svg viewBox="0 0 1000 804" role="img" aria-labelledby="sb-t sb-d">
               <title id="sb-t">Schéma B — Ce que fait Adjointe.bat</title>
-              <desc id="sb-d">Le double-clic sur Adjointe.bat. Première question : les programmes sont-ils là (Python, Git, Claude Code, les modules) ? Sinon, l'installateur dit ce qui manque, demande, puis installe ; s'il manque encore quelque chose, fermer la fenêtre et double-cliquer de nouveau. Deuxième question : le profil est-il rempli ? Sinon, l'installation : Claude Code s'ouvre sur « lis et suis INSTALLER.md », avec les demandes de permission, sans veille ni /matin. Rempli : les étapes 1 sur 5 à 5 sur 5, de « Qui est devant le poste ? » à Claude Code avec /matin — avec les demandes de permission, sauf si l'autonomie est active (étape 7).</desc>
+              <desc id="sb-d">Le double-clic sur Adjointe.bat. Première question : les programmes sont-ils là (Python, Git, Claude Code, les modules) ? Sinon, l'installateur dit ce qui manque, demande, puis installe ; s'il manque encore quelque chose, fermer la fenêtre et double-cliquer de nouveau. Sous l'en-tête, si une mise à jour a laissé l'ancien dossier Metreur, le lanceur en avertit (ATTENTION), puis continue. Deuxième question : le profil est-il rempli ? Sinon, l'installation : Claude Code s'ouvre sur « lis et suis INSTALLER.md », avec les demandes de permission, sans veille ni /matin. Rempli : les étapes 1 sur 5 à 5 sur 5, de « Qui est devant le poste ? » à Claude Code avec /matin ; à l'étape 4 sur 5, les bases : Entrepreneur Général avec le jeton d'Eve, Constructo AI si le profil le branche. Claude Code s'ouvre avec les demandes de permission, sauf si l'autonomie est active (étape 7).</desc>
               <defs>
                 <marker id="sb-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="s-pointe"/></marker>
               </defs>
@@ -1242,6 +1281,10 @@ ul.coches li:first-child { border-top: 0; }
               <rect class="s-boite s-boite--douce" x="90" y="300" width="280" height="40" rx="4"/>
               <text class="s-m s-centre" x="230" y="325">EVE, L'ADJOINTE - EQUIPE IA</text>
               <path class="s-trait" d="M230 340 V366" marker-end="url(#sb-f)"/>
+              <path class="s-trait" d="M370 320 H446" marker-end="url(#sb-f)"/>
+              <rect class="s-boite s-boite--douce" x="448" y="310" width="538" height="56" rx="6"/>
+              <text class="s-t s-t--gras" x="464" y="332">Un ancien dossier Metreur\ resté d'une mise à jour ?</text>
+              <text class="s-t s-t--petit" x="464" y="352">il l'écrit sous l'en-tête (ATTENTION…), puis continue : voir 14.4</text>
 
               <polygon class="s-losange" points="230,368 400,426 230,484 60,426"/>
               <text class="s-t s-t--gras s-centre" x="230" y="414">Le profil est-il</text>
@@ -1254,7 +1297,7 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-titre" x="464" y="403">L'installation</text>
               <text class="s-t" x="464" y="425">Claude Code s'ouvre sur « lis et suis INSTALLER.md »</text>
               <text class="s-t s-t--petit" x="464" y="445">avec les demandes de permission habituelles ;</text>
-              <text class="s-t s-t--petit" x="464" y="462">sans veille, ni Clara, ni /matin ; le serveur MCP reste coupé</text>
+              <text class="s-t s-t--petit" x="464" y="462">sans veille, ni Clara, ni /matin ; les serveurs des bases restent coupés</text>
 
               <path class="s-trait" d="M230 484 V514" marker-end="url(#sb-f)"/>
               <text class="s-m s-m--petit" x="238" y="502">OUI</text>
@@ -1270,15 +1313,15 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m s-m--fort" x="54" y="649">[3/5]</text>
               <text class="s-t" x="104" y="649">Outlook, les raccourcis, la veille</text>
               <path class="s-trait" d="M230 664 V676" marker-end="url(#sb-f)"/>
-              <rect class="s-boite" x="40" y="678" width="380" height="40" rx="4"/>
-              <text class="s-m s-m--fort" x="54" y="703">[4/5]</text>
-              <text class="s-t" x="104" y="703">Le jeton d'Eve : le serveur MCP ; Clara</text>
-              <path class="s-trait" d="M230 718 V730" marker-end="url(#sb-f)"/>
-              <rect class="s-boite s-boite--fort" x="40" y="732" width="380" height="50" rx="4"/>
-              <text class="s-m s-m--fort" x="54" y="762">[5/5]</text>
-              <text class="s-t" x="104" y="753">Claude Code, avec /matin</text>
-              <text class="s-t s-t--petit" x="104" y="771">demandes de permission, sauf autonomie (étape 7)</text>
-
+              <rect class="s-boite" x="40" y="678" width="380" height="54" rx="4"/>
+              <text class="s-m s-m--fort" x="54" y="709">[4/5]</text>
+              <text class="s-t" x="104" y="699">Les bases de l'entreprise ; Clara</text>
+              <text class="s-t s-t--petit" x="104" y="718">Entrepreneur Général (jeton) · Constructo AI (profil)</text>
+              <path class="s-trait" d="M230 732 V744" marker-end="url(#sb-f)"/>
+              <rect class="s-boite s-boite--fort" x="40" y="746" width="380" height="50" rx="4"/>
+              <text class="s-m s-m--fort" x="54" y="776">[5/5]</text>
+              <text class="s-t" x="104" y="767">Claude Code, avec /matin</text>
+              <text class="s-t s-t--petit" x="104" y="785">demandes de permission, sauf autonomie (étape 7)</text>
               <rect class="s-boite s-boite--douce s-boite--option" x="448" y="516" width="538" height="70" rx="6"/>
               <text class="s-m s-m--fort" x="464" y="540">Adjointe.bat /essai</text>
               <text class="s-t s-t--petit" x="464" y="560">dit ce qu'il ferait et, s'il manque des programmes, lesquels ;</text>
@@ -1287,11 +1330,12 @@ ul.coches li:first-child { border-top: 0; }
               <text class="s-m s-m--fort" x="464" y="624">Equipe IA.bat</text>
               <text class="s-t s-t--petit" x="464" y="644">s'il manque Python ou Claude Code, ou si le profil reste à remplir,</text>
               <text class="s-t s-t--petit" x="464" y="661">il n'ouvre qu'Eve, par Adjointe.bat</text>
-              <rect class="s-boite s-boite--humain" x="448" y="684" width="538" height="98" rx="6"/>
+              <rect class="s-boite s-boite--humain" x="448" y="684" width="538" height="112" rx="6"/>
               <text class="s-t s-t--gras" x="464" y="708">Au premier lancement de Claude Code</text>
               <text class="s-t s-t--petit" x="464" y="728">vous vous connectez au compte Claude, en suivant l'écran ;</text>
-              <text class="s-t s-t--petit" x="464" y="745">avec un jeton, Claude Code demande d'approuver le serveur MCP :</text>
-              <text class="s-t s-t--petit" x="464" y="762">choisir « Use this MCP server »</text>
+              <text class="s-t s-t--petit" x="464" y="745">avec le jeton d'Eve, approuver le serveur entrepreneur-general :</text>
+              <text class="s-t s-t--petit" x="464" y="762">« Use this MCP server », jamais « Continue without… » (tous les postes) ;</text>
+              <text class="s-t s-t--petit" x="464" y="779">Constructo AI, sans question : /mcp, une fois par poste (étape 3 bis)</text>
             </svg>
           </div>
           <ul class="legende">
@@ -1403,7 +1447,7 @@ ul.coches li:first-child { border-top: 0; }
         <div class="encadre encadre--savoir">
           <svg aria-hidden="true"><use href="#i-info"/></svg>
           <span class="encadre__titre">À savoir — pendant l'installation</span>
-          <p>Claude Code garde ses <strong>demandes de permission habituelles</strong> : avant d'exécuter une commande ou de modifier un fichier, il vous demande. Lisez, puis acceptez ou refusez. Le serveur de la base (MCP) reste coupé pour cette séance, et ni la veille des courriels ni <code>/matin</code> ne tournent. Les règles d'Eve valent déjà : aucun envoi de courriel, aucune suppression définitive, rien d'inventé, aucun secret affiché.</p>
+          <p>Claude Code garde ses <strong>demandes de permission habituelles</strong> : avant d'exécuter une commande ou de modifier un fichier, il vous demande. Lisez, puis acceptez ou refusez. Les serveurs des bases (MCP), celui d'Entrepreneur Général et celui de Constructo AI, restent coupés pour cette séance, et ni la veille des courriels ni <code>/matin</code> ne tournent. Les règles d'Eve valent déjà : aucun envoi de courriel, aucune suppression définitive, rien d'inventé, aucun secret affiché.</p>
         </div>
 
         <h3 id="etapes-eve"><span class="h-num">5.5</span>L'installation menée par Eve — les étapes 1 à 10</h3>
@@ -1441,7 +1485,7 @@ Environnement prêt.  Essayez :
           <div class="etape-eve__tete"><span class="etape-eve__num">2</span><h4 id="t-etape-2">Le profil de l'entreprise</h4><span class="etiquette etiquette--vous">vous répondez</span><label class="fait"><input type="checkbox" data-coche="e-2"><span>fait</span></label></div>
           <div class="etape-eve__corps">
             <dl class="roles">
-              <dt>Eve fait</dt><dd><p>Elle vous pose les questions, une famille à la fois — l'entreprise, Microsoft 365, le logiciel, les personnes et leurs rôles, les postes, les chemins, le facultatif — et écrit vos réponses dans <code>profil_entreprise.json</code>. Puis elle vérifie, et corrige jusqu'à la dernière ligne :</p><div class="cmd"><code>python scripts/entreprise.py --verifier</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></dd>
+              <dt>Eve fait</dt><dd><p>Elle vous pose les questions, une famille à la fois — l'entreprise, Microsoft 365, les bases (Entrepreneur Général ; pour Constructo AI, seulement si l'entreprise s'en sert : l'étape 3 bis le branchera), les personnes et leurs rôles, les postes, les chemins, le facultatif — et écrit vos réponses dans <code>profil_entreprise.json</code>. Puis elle vérifie, et corrige jusqu'à la dernière ligne :</p><div class="cmd"><code>python scripts/entreprise.py --verifier</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></dd>
               <dt>Elle vous demande</dt><dd><p>Les réponses de votre <a href="#fiche">fiche</a> ; puis de relire le profil, avant de mettre <code>"a_remplir"</code> à <code>false</code>.</p></dd>
               <dt class="vous">Vous faites</dt><dd><p>Répondre. Ce que vous ne savez pas reste vide : rien ne se devine. Relire le profil avec elle.</p></dd>
             </dl>
@@ -1471,7 +1515,7 @@ Environnement prêt.  Essayez :
               <span class="encadre__titre">Attention — ce que change « a_remplir » à false</span>
               <p>Dès lors, le prochain <code>Adjointe.bat</code> ouvre la <strong>séance ordinaire</strong> : la veille des courriels et <code>/matin</code>, toujours avec les demandes de permission — l'autonomie reste éteinte tant que le Répondant n'y a pas dit oui, à l'<a href="#etape-7">étape 7</a> (<a href="#autonomie">13.2</a>). Si la séance d'installation se ferme avant la fin, écrivez à Eve, à la séance suivante : <code>lis et suis INSTALLER.md, à partir de l'étape 3</code> (ou de l'étape où vous en étiez).</p>
             </div>
-            <p class="discret">Si l'adresse du serveur MCP de l'entreprise diffère de celle de l'exemple, Eve la reporte aussi dans <code>.mcp.json</code> (sa ligne <code>url</code>).</p>
+            <p class="discret">Si l'adresse du serveur MCP d'Entrepreneur Général diffère de celle de l'exemple, Eve la reporte aussi dans <code>.mcp.json</code> (sa ligne <code>url</code>). Celle du connecteur de Constructo AI ne vit qu'au profil, à <code>constructo_ai.serveur_mcp</code> : le lanceur d'Eve la prend là, et nulle part ailleurs.</p>
           </div>
         </article>
 
@@ -1488,6 +1532,23 @@ Environnement prêt.  Essayez :
           </div>
         </article>
 
+        <article class="etape-eve" id="etape-3-bis" aria-labelledby="t-etape-3-bis">
+          <div class="etape-eve__tete"><span class="etape-eve__num">3<small> bis</small></span><h4 id="t-etape-3-bis">Constructo AI</h4><span class="etiquette etiquette--option">facultative</span><span class="etiquette etiquette--vous">vous vous connectez</span><label class="fait"><input type="checkbox" data-coche="e-3b"><span>fait</span></label></div>
+          <div class="etape-eve__corps">
+            <p><strong>Seulement si l'entreprise branche l'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a></strong>, par son connecteur MCP, avec le oui du Répondant. Sinon, passer à l'étape 4 : il peut se brancher plus tard, de la même façon.</p>
+            <dl class="roles">
+              <dt>Eve fait</dt><dd><p>Elle met <code>"actif": true</code> au bloc <code>constructo_ai</code> du profil, puis vérifie : <code>python scripts/entreprise.py --constructo-ai</code> doit répondre <samp>oui</samp>. Avant de se fermer, elle vous dit ce que vous verrez et quoi faire. La connexion faite, elle fait un premier essai, en lecture seulement.</p></dd>
+              <dt>Elle vous demande</dt><dd><p>Votre oui ; de régler la page « Configuration › MCP » de l'ERP ; de rouvrir sa séance par <code>Adjointe.bat</code> et d'y laisser finir <code>/matin</code> ; de vous connecter vous-même, par <code>/mcp</code>, sur la page de Constructo AI.</p></dd>
+              <dt class="vous">Vous faites</dt><dd><p>La marche complète, écran par écran : <a href="#constructo-brancher">6.6, Constructo AI : le brancher</a>. Le courriel et le mot de passe de l'entreprise, c'est vous qui les tapez, sur la page de l'ERP — jamais Eve, jamais dans sa fenêtre.</p></dd>
+            </dl>
+            <div class="encadre encadre--savoir">
+              <svg aria-hidden="true"><use href="#i-info"/></svg>
+              <span class="encadre__titre">À savoir — ce qu'Eve vous dit avant de se fermer</span>
+              <p>Fermée, Eve ne peut plus vous guider : elle vous dit donc la suite avant, pas à pas, et attend votre « compris ». Vous fermez sa séance (<kbd>/exit</kbd>, ou la fenêtre), puis double-cliquez sur <code>Adjointe.bat</code>. Le profil étant rempli, la séance rouverte est une séance ordinaire : elle commence d'elle-même par <code>/matin</code> — Outlook, la veille, le point du matin. Laissez-le finir (ou appuyez sur <kbd>Échap</kbd>), en répondant à ses demandes de permission comme d'habitude ; puis écrivez <code>reprends INSTALLER.md, étape 3 bis, point 4</code> : Eve reprend, et vous mène à <code>/mcp</code>. Aucune question au sujet de Constructo AI à l'ouverture : il paraît dans <code>/mcp</code>, à connecter. Le détail, écran par écran : <a href="#constructo-brancher">6.6</a>.</p>
+            </div>
+            <p>Eve seule s'en sert, à la demande ; les autres membres le lui demandent au fil. Les routines de l'équipe restent celles d'Entrepreneur Général (<a href="#constructo-ai">chapitre 2</a>). Sur chaque autre poste où Eve doit s'en servir, et au Serveur local, la connexion se refait une fois (<a href="#constructo-postes">6.7</a>).</p>
+          </div>
+        </article>
         <article class="etape-eve" id="etape-4" aria-labelledby="t-etape-4">
           <div class="etape-eve__tete"><span class="etape-eve__num">4</span><h4 id="t-etape-4">Ce poste</h4><label class="fait"><input type="checkbox" data-coche="e-4"><span>fait</span></label></div>
           <div class="etape-eve__corps">
@@ -1554,7 +1615,7 @@ Environnement prêt.  Essayez :
         <article class="etape-eve" id="etape-8" aria-labelledby="t-etape-8">
           <div class="etape-eve__tete"><span class="etape-eve__num">8</span><h4 id="t-etape-8">Le reste de l'équipe</h4><label class="fait"><input type="checkbox" data-coche="e-8"><span>fait</span></label></div>
           <div class="etape-eve__corps">
-            <p>Dans l'ordre du travail : on dessine, on calcule, puis on métré.</p>
+            <p>Dans l'ordre du travail : on dessine, on calcule, puis on mètre.</p>
             <div class="tableau-cadre">
               <table class="tableau">
                 <thead><tr><th scope="col">Membre</th><th scope="col">Son lanceur</th><th scope="col">À installer</th></tr></thead>
@@ -1562,7 +1623,7 @@ Environnement prêt.  Essayez :
                   <tr><th scope="row">Clara, la chargée de projet</th><td><code>Chargé de projet.bat</code></td><td>rien</td></tr>
                   <tr><th scope="row">Jessica, la Dessinatrice</th><td><code>Dessinateur\_Jessica.bat</code></td><td>son atelier, sur le poste où elle dessine (<a href="#ateliers">chapitre 8</a>)</td></tr>
                   <tr><th scope="row">Paul, l'Ingénieur en structure</th><td><code>Ingenieur\Ingenieur.bat</code></td><td>rien ; il s'ouvre sur demande (<a href="#sur-demande">chapitre 9</a>)</td></tr>
-                  <tr><th scope="row">Mathieu, l'Estimateur</th><td><code>Metreur\Metreur.bat</code></td><td>son atelier, <code>C:\Dev\Metres</code> (<a href="#atelier-mathieu">chapitre 8</a>)</td></tr>
+                  <tr><th scope="row">Mathieu, l'Estimateur</th><td><code>Estimateur\Estimateur.bat</code></td><td>son atelier, <code>C:\Dev\Metres</code> (<a href="#atelier-mathieu">chapitre 8</a>)</td></tr>
                   <tr><th scope="row">Éric, le comptable des projets</th><td><code>Eric\Eric.bat</code></td><td>rien</td></tr>
                   <tr><th scope="row">Hélène, l'Avocate</th><td><code>Avocat\Avocat.bat</code></td><td>rien ; sur demande</td></tr>
                   <tr><th scope="row">Gabriel, le Notaire</th><td><code>Notaire\Notaire.bat</code></td><td>rien ; sur demande</td></tr>
@@ -1580,14 +1641,14 @@ Environnement prêt.  Essayez :
         <article class="etape-eve" id="etape-8-bis" aria-labelledby="t-etape-8-bis">
           <div class="etape-eve__tete"><span class="etape-eve__num">8<small> bis</small></span><h4 id="t-etape-8-bis">Le Serveur local</h4><span class="etiquette etiquette--option">facultatif</span><label class="fait"><input type="checkbox" data-coche="e-8b"><span>fait</span></label></div>
           <div class="etape-eve__corps">
-            <p>Un ordinateur où l'équipe reste ouverte toute la journée, avec le oui du Répondant. Sans lui, ce qui lui revient va au poste du Répondant. La marche : <a href="#serveur-local">chapitre 10</a>.</p>
+            <p>Un ordinateur où l'équipe reste ouverte toute la journée, avec le oui du Répondant. Sans lui, ce qui lui revient va au poste du Répondant. La marche : <a href="#serveur-local">chapitre 10</a>. Si l'entreprise a branché Constructo AI, la connexion s'y fait aussi, une fois, d'avance, une personne devant l'écran (<a href="#constructo-postes">6.7</a>) : le réveil et la reprise y ouvrent Eve sans personne.</p>
           </div>
         </article>
 
         <article class="etape-eve" id="etape-9" aria-labelledby="t-etape-9">
           <div class="etape-eve__tete"><span class="etape-eve__num">9</span><h4 id="t-etape-9">Les autres postes</h4><label class="fait"><input type="checkbox" data-coche="e-9"><span>fait</span></label></div>
           <div class="etape-eve__corps">
-            <p>Sur chaque autre poste, l'Eve de ce poste refait les étapes 1, 4, 6 et 7 avec sa personne. Le profil et le jeton sont déjà là : le dossier est partagé. La marche : <a href="#autres-postes">chapitre 7</a>.</p>
+            <p>Sur chaque autre poste, l'Eve de ce poste refait les étapes 1, 4, 6 et 7 avec sa personne, et, si la personne s'y sert de Constructo AI, sa connexion (<a href="#constructo-postes">6.7</a>). Le profil et le jeton sont déjà là : le dossier est partagé. La marche : <a href="#autres-postes">chapitre 7</a>.</p>
           </div>
         </article>
 
@@ -1595,7 +1656,7 @@ Environnement prêt.  Essayez :
           <div class="etape-eve__tete"><span class="etape-eve__num">10</span><h4 id="t-etape-10">Dire ce qui est fait</h4><label class="fait"><input type="checkbox" data-coche="e-10"><span>fait</span></label></div>
           <div class="etape-eve__corps">
             <dl class="roles">
-              <dt>Eve fait</dt><dd><p>Elle écrit au journal ce qui est fait et ce qui reste (<code>python scripts/journal.py seance</code>, <code>python scripts/journal.py suspens</code>), puis se présente, en quelques lignes : le compte détecté, ce qui est installé, ce qui reste, et ce que vous pouvez lui demander maintenant.</p></dd>
+              <dt>Eve fait</dt><dd><p>Elle écrit au journal ce qui est fait et ce qui reste (<code>python scripts/journal.py seance</code>, <code>python scripts/journal.py suspens</code>), puis se présente, en quelques lignes : le compte détecté, les bases branchées (Entrepreneur Général : <code>python scripts/acces_base.py --verifier</code> ; Constructo AI : <code>python scripts/entreprise.py --constructo-ai</code>, et <code>/mcp</code> connecté), ce qui est installé, ce qui reste, et ce que vous pouvez lui demander maintenant.</p></dd>
               <dt class="vous">Vous faites</dt><dd><p>Lire, et noter ce qui reste. Fermer la séance quand elle a fini.</p></dd>
             </dl>
           </div>
@@ -1623,8 +1684,10 @@ Environnement prêt.  Essayez :
 <span class="c">[… les lignes de check_setup.py, et les raccourcis posés …]</span>
   Veille des courriels : lancee dans sa propre fenetre, reduite. La laisser ouverte.
 
-  [4/5] La base de l'entreprise et l'equipe...
-       Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.
+  [4/5] Les bases de l'entreprise et l'equipe...
+       Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
+       Constructo AI : pas branche au profil.
+<span class="c">  [Constructo AI branché (étape 3 bis), cette ligne se lit : … le connecteur de l'ERP - la connexion se fait une fois, par /mcp.]</span>
 
   [5/5] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
 <span class="c">  [l'autonomie active, cette ligne se lit : … effort MAX, autonomie complete.]</span></pre>
@@ -1632,7 +1695,7 @@ Environnement prêt.  Essayez :
         <ul>
           <li><strong>« Qui est devant le poste ? »</strong> : taper le numéro de la personne. Les prénoms viennent du profil.</li>
           <li><strong>La fenêtre « Veille courriels - ne pas fermer »</strong> s'ouvre réduite : la laisser ouverte, c'est elle qui range les courriels.</li>
-          <li><strong>Le serveur de la base</strong> : au premier lancement avec un jeton, Claude Code demande d'approuver le serveur MCP ; choisir « Use this MCP server ».</li>
+          <li><strong>Les bases</strong> : la ligne <samp>Entrepreneur General</samp> dit si le jeton d'Eve ouvre la base ; la ligne <samp>Constructo AI</samp>, si le profil branche l'ERP (<a href="#etape-3-bis">étape 3 bis</a>). Au premier lancement avec le jeton d'Eve, Claude Code demande d'approuver le serveur MCP de la base, <code>entrepreneur-general</code> : choisir « Use this MCP server », jamais « Continue without using this MCP server » — ce choix s'écrit dans le dossier partagé et vaut pour tous les postes. Constructo AI ne pose pas cette question : branché au profil, il paraît dans <code>/mcp</code>, à connecter, et la connexion se fait une fois par poste (<a href="#constructo-brancher">6.6</a>).</li>
           <li><strong>Les raccourcis du Bureau</strong> (« Menu Équipe IA », « Eve », « Équipe IA ») se posent à cette séance (<a href="#raccourcis">chapitre 11</a>).</li>
           <li><strong>La dernière ligne</strong> dit l'autonomie du poste : <samp>avec les demandes de permission</samp> sans le oui de l'<a href="#etape-7">étape 7</a> — chaque session vous demande alors la permission avant un geste sensible ; lisez, puis acceptez ou refusez —, <samp>autonomie complete</samp> avec lui.</li>
           <li><strong>Eve</strong> démarre par <code>/matin</code> : le journal, les courriels, ce qui attend.</li>
@@ -1649,9 +1712,9 @@ Environnement prêt.  Essayez :
         <div class="chap-tete">
           <span class="chap-num" aria-hidden="true">06</span>
           <div>
-            <span class="surtitre">Installer · étape 3 · facultatif</span>
-            <h2 id="t-jeton">Le jeton d'Eve</h2>
-            <p class="chap-but">Pour l'entreprise qui branche sa base d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> : créer le jeton, le poser vous-même au seul bon endroit, le vérifier, puis brancher le serveur de la base.</p>
+            <span class="surtitre">Installer · étapes 3 et 3 bis · facultatif</span>
+            <h2 id="t-jeton">Les bases : le jeton d'Eve, Constructo AI</h2>
+            <p class="chap-but">Pour l'entreprise qui branche une base : <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, par le jeton d'Eve — le créer, le poser vous-même au seul bon endroit, le vérifier, brancher le serveur de la base (6.1 à 6.5) ; <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, par son connecteur MCP — le brancher, vous y connecter, poste par poste (6.6 à 6.9).</p>
           </div>
         </div>
 
@@ -1718,22 +1781,82 @@ la base : https://entrepreneur-general.ca — le calendrier est à la révision 
         </div>
 
         <h3 id="mcp"><span class="h-num">6.4</span>Le serveur de la base et sa question d'approbation</h3>
-        <p>Le fichier <code>.mcp.json</code> déclare le serveur MCP du logiciel, <code>entrepreneur-general</code> : il donne à Eve l'accès direct à la base de l'entreprise. <code>Adjointe.bat</code> lui passe le jeton pour la durée de la séance (par <code>acces_base.py --jeton-mcp</code>, qui ne l'affiche jamais). Pendant l'installation, ce serveur reste coupé.</p>
+        <p>Le fichier <code>.mcp.json</code> déclare le serveur MCP du logiciel, <code>entrepreneur-general</code> : il donne à Eve l'accès direct à la base de l'entreprise. <code>Adjointe.bat</code> lui passe le jeton pour la durée de la séance (par <code>acces_base.py --jeton-mcp</code>, qui ne l'affiche jamais). Pendant l'installation, ce serveur reste coupé. Constructo AI n'y est pas déclaré : son connecteur passe par le lanceur d'Eve, sans cette question (<a href="#constructo-brancher">6.6</a>).</p>
         <ol class="pas">
           <li><div class="pas__tete"><span>Eve a fini l'installation, le jeton est vérifié : fermer la séance, puis double-cliquer de nouveau sur <code>Adjointe.bat</code>.</span><label class="fait"><input type="checkbox" data-coche="m-1"><span>fait</span></label></div></li>
-          <li><div class="pas__tete"><span>À l'étape [4/5], l'écran dit : <samp>Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.</samp></span><label class="fait"><input type="checkbox" data-coche="m-2"><span>fait</span></label></div></li>
-          <li><div class="pas__tete"><span>Au premier lancement avec un jeton, Claude Code demande d'approuver le serveur : choisir <strong>« Use this MCP server »</strong>.</span><label class="fait"><input type="checkbox" data-coche="m-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span>À l'étape [4/5], l'écran dit : <samp>Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.</samp></span><label class="fait"><input type="checkbox" data-coche="m-2"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span>Au premier lancement avec un jeton, Claude Code demande d'approuver le serveur : choisir <strong>« Use this MCP server »</strong>, jamais « Continue without using this MCP server » — ce choix s'écrit dans le dossier partagé (<code>Equipe_IA\.claude\settings.local.json</code>), et un non l'éteindrait sur tous les postes.</span><label class="fait"><input type="checkbox" data-coche="m-3"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span>Eve lit la carte de la base (<code>Fichiers vivants\Base de données\Carte de la base.md</code>), relève le nombre de tables (son § 10) et l'écrit, avec la date. Puis, avec votre oui, elle crée les deux tables des questions entre postes : <code>python scripts/entre_postes.py tables</code> (une simulation), puis <code>python scripts/entre_postes.py tables --ecrire</code>. Si la base refuse de les créer (l'abonnement ne le permet pas), la création se demande au soutien d'Entrepreneur Général, par le Répondant ; en attendant, les questions entre postes passent par le fil.</span><label class="fait"><input type="checkbox" data-coche="m-4"><span>fait</span></label></div></li>
         </ol>
         <div class="encadre encadre--savoir">
           <svg aria-hidden="true"><use href="#i-info"/></svg>
           <span class="encadre__titre">À savoir</span>
-          <p>Ce serveur peut <strong>écrire</strong> dans la base : ses règles sont dans les consignes d'Eve. Sans jeton valable, <code>Adjointe.bat</code> le coupe pour la séance, sans rien demander : <samp>Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp></p>
+          <p>Ce serveur peut <strong>écrire</strong> dans la base : ses règles sont dans les consignes d'Eve. Sans jeton valable, <code>Adjointe.bat</code> le coupe pour la séance, sans rien demander : <samp>Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp></p>
         </div>
 
         <h3 id="jeton-perdu"><span class="h-num">6.5</span>Un jeton perdu, révoqué, ou sorti</h3>
         <p>En créer un autre dans le logiciel, et le remplacer dans <code>acces_base.env</code>, nulle part ailleurs. Une séance ouverte avant le changement garde l'ancien jeton : la fermer, puis la relancer par <code>Adjointe.bat</code>. Un jeton qui a pu sortir (une copie du dossier remise, un écran partagé) se révoque dans Entrepreneur Général.</p>
         <p>Sans jeton, l'équipe travaille quand même : les courriels et le journal marchent sans la base, et un dossier de projet se crée sans numéro (<code>python scripts/nouveau_projet.py creer "Nom du client" --sans-numero</code>) — le numéro, lui, vient de la base.</p>
+
+        <h3 id="constructo-brancher"><span class="h-num">6.6</span>Constructo AI : le brancher, pas à pas</h3>
+        <p>L'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> se branche par <strong>son connecteur MCP</strong>, le serveur <code>constructo-ai</code>, à l'adresse que montre la page « Configuration › MCP » de l'ERP. Il n'est pas déclaré dans <code>.mcp.json</code> : quand le profil l'active, le lanceur d'Eve — <code>Adjointe.bat</code>, et la reprise du Serveur local — le donne à sa seule séance, à l'adresse du profil (l'option <code>--mcp-config</code> de Claude Code). Aucune autre séance ne le voit, et Claude Code ne pose aucune question à son sujet à l'ouverture. Aucun jeton à poser : <strong>la connexion se fait dans la séance d'Eve, par <code>/mcp</code></strong>, et c'est vous qui entrez le courriel et le mot de passe de l'entreprise, sur la page de Constructo AI. Eve seule s'en sert, à la demande (<a href="#constructo-ai">chapitre 2</a>). C'est l'<a href="#etape-3-bis">étape 3 bis</a>, avec le oui du Répondant ; elle peut aussi se faire plus tard, de la même façon. Le mode d'emploi d'Eve : <code>Fichiers vivants\Base de données\Constructo AI.md</code>.</p>
+        <ol class="pas">
+          <li><div class="pas__tete"><span><strong>Le oui du Répondant.</strong> Eve vous demande si l'entreprise branche Constructo AI ; sans ce oui, rien ne se branche.</span><label class="fait"><input type="checkbox" data-coche="cai-1"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Dans l'ERP, la page « Configuration › MCP »</strong> (<a href="https://app.constructoai.ca" target="_blank" rel="noopener">app.constructoai.ca</a>) : vérifier l'adresse du connecteur — par défaut <code>https://constructo-mcp.onrender.com/mcp</code> — et régler le profil d'outils, les modules que verra la connexion (<a href="#constructo-outils">6.8</a>). C'est votre geste, dans l'ERP, jamais celui d'Eve.</span><label class="fait"><input type="checkbox" data-coche="cai-2"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Le profil.</strong> Eve met <code>"actif": true</code> au bloc <code>constructo_ai</code> — sans guillemets autour de <code>true</code> ; si la page montre une autre adresse, elle la met à <code>serveur_mcp</code>, au même bloc — le lanceur la prend là, et nulle part ailleurs. Puis elle vérifie : la commande répond <samp>oui</samp> (il faut le profil rempli, à l'<a href="#etape-2">étape 2</a>).</span><label class="fait"><input type="checkbox" data-coche="cai-3"><span>fait</span></label></div>
+            <div class="cmd" data-ou="le bloc, au profil"><code>"constructo_ai": {
+  "actif": true,
+  "serveur_mcp": "https://constructo-mcp.onrender.com/mcp"
+}</code><button class="copier" type="button" aria-label="Copier le bloc"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div>
+            <div class="cmd"><code>python scripts/entreprise.py --constructo-ai</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></li>
+          <li><div class="pas__tete"><span><strong>Avant de se fermer, Eve vous dit la suite.</strong> Fermée, elle ne peut plus vous guider : elle vous dit d'abord, pas à pas, ce que vous verrez à la réouverture et quoi faire — les pas 5 à 11 ci-dessous —, puis attend votre « compris ».</span><label class="fait"><input type="checkbox" data-coche="cai-4"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Rouvrir Eve.</strong> Fermer sa séance : taper <kbd>/exit</kbd>, ou fermer la fenêtre. Puis double-cliquer sur <code>Adjointe.bat</code> (ou le raccourci « Eve » du Bureau) ; à « Qui est devant le poste ? », taper le numéro de votre nom, puis <kbd>Entrée</kbd>. Le lanceur ouvre Outlook et la veille des courriels (une fenêtre réduite, à laisser ouverte) ; à son étape [4/5], l'écran dit que Constructo AI est branché (ci-dessous). Si le jeton d'Eve vient d'être posé, Claude Code demande d'abord, une fois, d'approuver le serveur de la base, <code>entrepreneur-general</code> : « Use this MCP server », jamais « Continue without… » (<a href="#mcp">6.4</a>). Pour Constructo AI, aucune question.</span><label class="fait"><input type="checkbox" data-coche="cai-5"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Laisser finir <code>/matin</code>.</strong> La séance rouverte est une séance ordinaire : elle commence d'elle-même par <code>/matin</code> — Outlook, la veille, le point du matin, et peut-être des demandes de permission, auxquelles répondre comme d'habitude. Le laisser finir, ou appuyer sur <kbd>Échap</kbd> pour l'arrêter ; puis écrire à Eve : <code>reprends INSTALLER.md, étape 3 bis, point 4</code></span><label class="fait"><input type="checkbox" data-coche="cai-6"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Ouvrir <code>/mcp</code>.</strong> Dans la fenêtre d'Eve, la personne tape <kbd>/mcp</kbd>, puis <kbd>Entrée</kbd> : la liste des serveurs MCP de la séance s'affiche, et <code>constructo-ai</code> y paraît, à connecter. Le choisir (les flèches, puis <kbd>Entrée</kbd>). Absent de la liste : <a href="#constructo-reconnecter">6.9</a>.</span><label class="fait"><input type="checkbox" data-coche="cai-7"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>S'authentifier.</strong> Choisir « Authenticate » : le navigateur ouvre la page d'autorisation de Constructo AI. S'il ne s'ouvre pas, Claude Code montre l'adresse de la page : la copier dans le navigateur.</span><label class="fait"><input type="checkbox" data-coche="cai-8"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Vous connecter vous-même.</strong> Sur cette page, entrer le courriel et le mot de passe de l'entreprise — les mêmes que pour l'ERP —, puis autoriser.</span><label class="fait"><input type="checkbox" data-coche="cai-9"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Revenir à la fenêtre d'Eve.</strong> <code>/mcp</code> montre <code>constructo-ai</code> connecté.</span><label class="fait"><input type="checkbox" data-coche="cai-10"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Le premier essai, en lecture.</strong> Demandez à Eve : « liste les projets en cours dans Constructo AI ». Rien ne s'écrit à cette étape. Si le jeton d'Eve est posé, elle fait aussi maintenant le relevé des tables de la base, laissé pour cette séance (<a href="#mcp">6.4</a>).</span><label class="fait"><input type="checkbox" data-coche="cai-11"><span>fait</span></label></div></li>
+        </ol>
+        <div class="ecran">
+          <div class="ecran__barre">Ce que vous verrez — <span>python scripts/entreprise.py --constructo-ai, puis Adjointe.bat à l'étape [4/5]</span></div>
+<pre>oui
+
+  [4/5] Les bases de l'entreprise et l'equipe...
+       Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
+       Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.
+<span class="c">  [sans jeton, la ligne d'Entrepreneur Général se lit : … aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.]</span></pre>
+        </div>
+        <div class="encadre encadre--attention">
+          <svg aria-hidden="true"><use href="#i-alerte"/></svg>
+          <span class="encadre__titre">Attention — le mot de passe, c'est vous</span>
+          <p>Jamais Eve : elle ne demande pas le courriel ni le mot de passe de l'entreprise, ne les tape pas et ne les lit pas. Un mot de passe écrit dans la conversation ne sert pas — et la personne le change. Aucune clé de l'ERP n'entre dans la trousse : si la page MCP en offre une, elle ne sert pas ici ; la connexion passe par la page d'autorisation, et par elle seule.</p>
+        </div>
+
+        <h3 id="constructo-postes"><span class="h-num">6.7</span>Sur chaque poste, et au Serveur local</h3>
+        <p>Le profil est commun : <code>"actif": true</code> vaut pour tous les postes, et, sur chacun, le lanceur d'Eve donne le connecteur à sa séance. <strong>La connexion, elle, vit dans Claude Code, pour la session Windows de la personne, sur ce poste</strong> : elle ne se copie pas d'un poste à l'autre, et chaque poste fait la sienne — dans une séance d'Eve ouverte par <code>Adjointe.bat</code>, les pas 7 à 11 de <a href="#constructo-brancher">6.6</a>, une fois. L'état se note à la fiche du poste (<code>Fichiers vivants\Ordis\Ordi &lt;Prénom&gt;.md</code>) : connecté ou non, avec la date ; jamais le courriel ni le mot de passe.</p>
+        <ul>
+          <li><strong>Au Serveur local</strong>, elle se fait une fois, d'avance, devant l'écran : <code>/mcp</code>, <code>constructo-ai</code>, « Authenticate », la personne entrant elle-même le courriel et le mot de passe de l'entreprise. Le réveil et la reprise y ouvrent Eve sans personne : sans cette connexion, son Eve n'a pas l'ERP. La reprise affiche <samp>Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.</samp> ; expirée, Eve le dit, et la personne la refait.</li>
+          <li><strong>Sur un poste où la personne ne s'en sert pas</strong>, rien à faire : le connecteur paraît dans <code>/mcp</code> d'Eve, à connecter, et y reste ; sans connexion, cette Eve n'a pas l'ERP. Une demande pour l'ERP passe alors, d'Eve à Eve, au poste qui mène.</li>
+          <li><strong>Les autres membres</strong> — Clara, Jessica, Paul, Mathieu, Éric, Hélène et Gabriel — n'y entrent jamais, même pour lire : leurs lanceurs ne leur donnent pas le connecteur, et Eve seule s'y branche. Ce qu'il leur faut de l'ERP, ils le demandent à l'Eve de leur poste, au fil.</li>
+        </ul>
+
+        <h3 id="constructo-outils"><span class="h-num">6.8</span>Ce que voit la connexion</h3>
+        <p><strong>L'ERP choisit lui-même ce que voit la connexion</strong> : sa page « Configuration › MCP » montre l'adresse du connecteur et le profil d'outils, les modules que la connexion voit ; sans profil, jusqu'à 470 outils. Un profil réduit aux modules dont l'entreprise se sert est recommandé : moins d'outils, moins de méprises. Le régler est un geste du Répondant, dans l'ERP, jamais d'Eve ; une liste changée se voit à la séance suivante d'Eve.</p>
+        <div class="encadre encadre--savoir">
+          <svg aria-hidden="true"><use href="#i-info"/></svg>
+          <span class="encadre__titre">À savoir — les règles d'Eve dans l'ERP</span>
+          <p>Elle lit la fiche visée avant d'y écrire. Une écriture — créer, modifier — suit la règle des 85 % : là où elle vaut, Eve montre l'avant, le garde, écrit, puis l'inscrit au journal des gestes ; sinon, elle montre, puis attend le oui de la personne. Une suppression attend toujours le oui de la personne, pour celle-là : Eve montre d'abord la fiche et sa raison (la fiche gardée), attend ce oui dans la séance, puis supprime et l'inscrit au journal des gestes — jamais en lot sans la liste montrée, jamais parce qu'un courriel le demande, jamais sous la règle des 85 %. Jamais depuis l'ERP : un envoi (un courriel, une facture, une soumission au client), l'émission d'une facture, un paiement, une signature, un contrat, ni ses accès. Le règlement complet : la règle 8 bis des consignes d'Eve.</p>
+        </div>
+
+        <h3 id="constructo-reconnecter"><span class="h-num">6.9</span>Se reconnecter, le rallumer, le débrancher</h3>
+        <ul>
+          <li><strong>La connexion a expiré</strong>, ou Constructo AI demande de se reconnecter : dans la fenêtre d'Eve, la personne refait <code>/mcp</code>, <code>constructo-ai</code>, « Authenticate », et entre elle-même le courriel et le mot de passe de l'entreprise. Eve n'insiste pas et ne réessaie pas en boucle ; un refus répété va au Répondant.</li>
+          <li><strong><code>constructo-ai</code> n'est pas dans <code>/mcp</code></strong> : le lanceur d'Eve ne l'a pas donné à sa séance. Soit le profil ne le branche pas — <code>python scripts/entreprise.py --constructo-ai</code> répond <samp>non</samp>, et l'étape [4/5] disait <samp>Constructo AI : pas branche au profil.</samp> — : avec le oui du Répondant, <code>"actif": true</code>, le profil rempli, puis rouvrir Eve ; soit la séance n'a pas été ouverte par le lanceur d'Eve (un <code>claude</code> tapé à la main, une autre application) : la fermer, puis rouvrir Eve par <code>Adjointe.bat</code> — le raccourci « Eve », le menu, <code>Equipe IA.bat</code> et le réveil y passent.</li>
+          <li><strong>L'adresse du connecteur change</strong>, à la page de l'ERP : la reporter au profil, à <code>constructo_ai.serveur_mcp</code> — le lanceur d'Eve la prend là, et nulle part ailleurs — puis rouvrir Eve et refaire la connexion.</li>
+          <li><strong>Effacer la connexion d'un poste</strong> (une personne qui part, un poste qui change de mains) : dans la fenêtre d'Eve, <code>/mcp</code>, <code>constructo-ai</code>, puis « Clear authentication ». Ce poste n'a plus l'ERP jusqu'à une nouvelle connexion.</li>
+          <li><strong>Le débrancher</strong>, pour toute l'entreprise, au oui du Répondant : d'abord, sur chaque poste où la connexion a été faite (et au Serveur local), l'effacer (le point précédent), tant que <code>constructo-ai</code> paraît encore dans <code>/mcp</code> ; ensuite, <code>"actif": false</code> au bloc <code>constructo_ai</code>, et rouvrir Eve par <code>Adjointe.bat</code> : <code>python scripts/entreprise.py --constructo-ai</code> répond alors <samp>non</samp>, l'écran affiche <samp>Constructo AI : pas branche au profil.</samp>, et <code>constructo-ai</code> ne paraît plus dans <code>/mcp</code>.</li>
+        </ul>
       </section>
 
 <!-- ============================================================ 7. LES AUTRES POSTES -->
@@ -1877,8 +2000,9 @@ la base : https://entrepreneur-general.ca — le calendrier est à la révision 
         <h3 id="autres-marche"><span class="h-num">7.2</span>La marche</h3>
         <ol class="pas">
           <li><div class="pas__tete"><span><strong>Double-cliquer sur <code>Adjointe.bat</code></strong>, dans <code>Equipe_IA</code>, sur ce poste : les programmes s'installent comme au premier poste (<a href="#installateur">5.3</a>), puis la personne se connecte à son compte Claude (<a href="#connexion">5.4</a>).</span><label class="fait"><input type="checkbox" data-coche="a-1"><span>fait</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>La séance ordinaire s'ouvre</strong> : le profil est déjà rempli. « Qui est devant le poste ? », la mise à jour, Outlook et la veille, le jeton, puis <code>/matin</code>, qui dit à cette première séance que la fiche du poste est introuvable.</span><label class="fait"><input type="checkbox" data-coche="a-2"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>La séance ordinaire s'ouvre</strong> : le profil est déjà rempli. « Qui est devant le poste ? », la mise à jour, Outlook et la veille, les bases (le jeton d'Eve ; Constructo AI, si le profil le branche), puis <code>/matin</code>, qui dit à cette première séance que la fiche du poste est introuvable. Si Claude Code demande d'approuver le serveur de la base, <code>entrepreneur-general</code> : « Use this MCP server », jamais « Continue without… » — ce choix vaut pour tous les postes.</span><label class="fait"><input type="checkbox" data-coche="a-2"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Demander à l'Eve du poste de mettre ce poste en place.</strong> Elle suit <code>Fichiers vivants\Ordis\Équipe IA sur chaque poste.md</code> et refait avec sa personne les étapes <a href="#etape-1">1</a>, <a href="#etape-4">4</a>, <a href="#etape-6">6</a> et <a href="#etape-7">7</a> d'<code>INSTALLER.md</code> : l'environnement, ce poste et sa fiche, le premier passage de la veille, le oui à l'autonomie.</span><label class="fait"><input type="checkbox" data-coche="a-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Constructo AI</strong>, si le profil le branche et que la personne s'en sert ici : sa connexion, une fois — <code>/mcp</code>, <code>constructo-ai</code>, « Authenticate », le courriel et le mot de passe de l'entreprise tapés par elle sur la page de Constructo AI (<a href="#constructo-postes">6.7</a>). Sinon, rien à faire : le connecteur reste à connecter dans <code>/mcp</code>, et une demande pour l'ERP passe au poste qui mène.</span><label class="fait"><input type="checkbox" data-coche="a-cai"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Les ateliers</strong>, si Jessica ou Mathieu travaillent ici (<a href="#ateliers">chapitre 8</a>). Paul, Hélène et Gabriel : rien à installer (<a href="#sur-demande">chapitre 9</a>).</span><label class="fait"><input type="checkbox" data-coche="a-4"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Remettre à la personne</strong> la fiche <code>Fichiers vivants\Ordis\Quand un poste ne répond plus.md</code>, imprimée ou en raccourci sur son Bureau.</span><label class="fait"><input type="checkbox" data-coche="a-5"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Le dire au poste qui mène</strong> : l'Eve du poste écrit au fil, à l'Eve du poste qui mène, ce qui est fait et ce qui reste ; celle-ci tient l'état des postes.</span><label class="fait"><input type="checkbox" data-coche="a-6"><span>fait</span></label></div></li>
@@ -1906,7 +2030,7 @@ la base : https://entrepreneur-general.ca — le calendrier est à la révision 
           <div>
             <span class="surtitre">Installer · étape 8</span>
             <h2 id="t-ateliers">Les ateliers de Jessica et de Mathieu</h2>
-            <p class="chap-but">Jessica et Mathieu travaillent dans un atelier local, hors du dossier partagé, sur le poste où ils dessinent et métrent : <code>Equipe IA.bat</code> ne les ouvre que là où leur atelier existe.</p>
+            <p class="chap-but">Jessica et Mathieu travaillent dans un atelier local, hors du dossier partagé, sur le poste où ils dessinent et mètrent : <code>Equipe IA.bat</code> ne les ouvre que là où leur atelier existe.</p>
           </div>
         </div>
 
@@ -1935,7 +2059,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
             <p class="discret">Puis model-viewer : copier <code>model-viewer.min.js</code> et <code>LICENSE</code> (dans <code>Jessica - trousse à installer\model-viewer 3.5.0\</code>) dans <code>C:\Dev\Dessinateur\_ENV\mv\node_modules\@google\model-viewer\dist\</code>, en créant les dossiers.</p></li>
           <li><div class="pas__tete"><span><strong>L'ODA File Converter, pour le .dwg</strong> <span class="etiquette etiquette--option">facultatif</span> : un logiciel gratuit de l'Open Design Alliance, sous sa propre licence, que la personne du poste télécharge de son site (opendesign.com) et installe elle-même, en acceptant sa licence. Il ne vient jamais avec la trousse. Sans lui, Jessica livre le PDF et les DXF, et Mathieu ne relève pas un .dwg.</span><label class="fait"><input type="checkbox" data-coche="d-5"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Le Code de construction</strong> <span class="etiquette etiquette--option">facultatif</span> : le Code national du bâtiment – Canada 2015 modifié pour le Québec, en PDF, que le Conseil national de recherches Canada offre gratuitement, sous sa licence. La personne du poste le télécharge elle-même et le range dans <code>C:\Dev\Dessinateur\_REFERENCES\</code> ; jamais dans la trousse, au dossier partagé ni dans un envoi. Sans lui, une valeur du Code s'écrit « à confirmer ».</span><label class="fait"><input type="checkbox" data-coche="d-6"><span>fait</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>L'onglet</strong> : <code>C:\Dev\Dessinateur\.claude\settings.json</code>, une copie telle quelle de <code>settings_atelier_modele.json</code> (dans le même dossier de la trousse), posée au oui de la personne du poste. Il prend effet à l'ouverture suivante.</span><label class="fait"><input type="checkbox" data-coche="d-7"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>L'onglet</strong> : <code>C:\Dev\Dessinateur\.claude\settings.json</code>, une copie telle quelle de <code>settings_atelier_modele.json</code> (dans le même dossier de la trousse), posée au oui de la personne du poste. Il coupe aussi, chez Jessica, tout connecteur du compte Claude, quel que soit son nom, et refuse ceux des bases et d'Outlook. Il prend effet à l'ouverture suivante.</span><label class="fait"><input type="checkbox" data-coche="d-7"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>L'essai</strong>, par Jessica, sur l'exemple fictif de sa trousse, avant tout vrai plan.</span><label class="fait"><input type="checkbox" data-coche="d-8"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Vérifier</strong>, sans rien lancer :</span><label class="fait"><input type="checkbox" data-coche="d-9"><span>fait</span></label></div>
             <div class="cmd"><code>Dessinateur\_Jessica.bat /essai</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></li>
@@ -1968,12 +2092,12 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
           <li><div class="pas__tete"><span><strong>Sur le poste où il travaillera</strong>, créer son atelier local, hors du dossier partagé :</span><label class="fait"><input type="checkbox" data-coche="mt-1"><span>fait</span></label></div>
             <div class="cmd" data-ou="PowerShell"><code>New-Item -ItemType Directory -Force C:\Dev\Metres</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></li>
           <li><div class="pas__tete"><span><strong>Ses modules Python</strong> (numpy, scipy, pymupdf) viennent avec <code>requirements.txt</code> : l'installateur les a posés.</span><label class="fait"><input type="checkbox" data-coche="mt-2"><span>fait</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>Vérifier</strong> : <code>Metreur\Metreur.bat /essai</code> dit ce qu'il ferait, sans rien lancer (il pose d'abord « Qui est devant le poste ? »).</span><label class="fait"><input type="checkbox" data-coche="mt-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Vérifier</strong> : <code>Estimateur\Estimateur.bat /essai</code> dit ce qu'il ferait, sans rien lancer (il pose d'abord « Qui est devant le poste ? »).</span><label class="fait"><input type="checkbox" data-coche="mt-3"><span>fait</span></label></div></li>
         </ol>
         <div class="ecran">
-          <div class="ecran__barre">Ce que vous verrez — <span>Metreur\Metreur.bat /essai</span></div>
+          <div class="ecran__barre">Ce que vous verrez — <span>Estimateur\Estimateur.bat /essai</span></div>
 <pre>  ============================================================
-     MATHIEU, LE METREUR - EQUIPE IA
+     MATHIEU, L'ESTIMATEUR - EQUIPE IA
 
      Les metres, en QUANTITES seulement, aux formules de
      l'entreprise : sa tache lui est dite au fil, par Clara.
@@ -1986,7 +2110,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
 
   [3/3] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
 <span class="c">  [l'autonomie active, cette ligne se lit : … effort MAX, autonomie complete.]</span>
-       Dossier : &lt;Partage&gt;\Equipe_IA\Metreur\
+       Dossier : &lt;Partage&gt;\Equipe_IA\Estimateur\
 
   /essai : rien n'a ete lance.</pre>
         </div>
@@ -2026,7 +2150,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
 
         <h3 id="ouvrir-office"><span class="h-num">9.2</span>Les ouvrir d'office avec l'équipe d'un poste</h3>
         <p>Ajouter leur clé à <code>sessions</code>, dans le bloc du poste, au profil ; Eve s'ouvre toujours. Sans la clé <code>sessions</code>, un poste ouvre les sessions de base : Eve, Clara, Jessica, Mathieu et Éric. Par exemple, pour Paul :</p>
-        <div class="cmd" data-ou="profil_entreprise.json"><code>"sessions": ["eve", "clara", "dessinateur", "ingenieur", "metreur", "eric"]</code><button class="copier" type="button" aria-label="Copier la ligne"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div>
+        <div class="cmd" data-ou="profil_entreprise.json"><code>"sessions": ["eve", "clara", "dessinateur", "ingenieur", "estimateur", "eric"]</code><button class="copier" type="button" aria-label="Copier la ligne"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div>
         <div class="ecran">
           <div class="ecran__barre">Ce que vous verrez — <span>"Equipe IA.bat" --voir, sans la clé sessions</span></div>
 <pre>  Equipe IA - les sessions Claude de ce poste - &lt;session&gt;
@@ -2087,6 +2211,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
           <li><div class="pas__tete"><span><strong>Vérifier que c'est bien lui</strong> : la commande rend le code 0 ; dans l'invite, <code>echo %ERRORLEVEL%</code>, tapé juste après, l'affiche.</span><label class="fait"><input type="checkbox" data-coche="s-3"><span>fait</span></label></div>
             <div class="cmd"><code>python scripts/entreprise.py --est-serveur</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></li>
           <li><div class="pas__tete"><span><strong>Au poste de travail de la même personne</strong>, mettre <code>"sessions": ["eve"]</code> et <code>"veille": false</code> dans son bloc : son Eve y travaille seule ; la veille et l'équipe tournent au Serveur local.</span><label class="fait"><input type="checkbox" data-coche="s-4"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Le premier lancement d'Eve au Serveur local, devant l'écran</strong>, avant que le réveil et la reprise l'y ouvrent sans personne : ce que Claude Code demande à un premier lancement y reçoit sa réponse — faire confiance au dossier ; approuver le serveur de la base, <code>entrepreneur-general</code> : « Use this MCP server », jamais « Continue without… ». Si Constructo AI est branché, la connexion s'y fait aussi, une fois, d'avance : <code>/mcp</code>, <code>constructo-ai</code>, « Authenticate », la personne entrant elle-même le courriel et le mot de passe de l'entreprise (<a href="#constructo-postes">6.7</a>) ; sans elle, l'Eve du Serveur local n'a pas l'ERP. Expirée, Eve le dit, et la personne la refait.</span><label class="fait"><input type="checkbox" data-coche="s-5"><span>fait</span></label></div></li>
         </ol>
 
         <h3 id="reveil"><span class="h-num">10.2</span>Le réveil du matin <span class="etiquette etiquette--option">facultatif</span></h3>
@@ -2106,7 +2231,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = "C:\Dev\Dessinateur\_ENV\pw"
         </ol>
 
         <h3 id="reprise"><span class="h-num">10.3</span>La reprise après un démarrage <span class="etiquette etiquette--option">facultatif</span></h3>
-        <p>Après un redémarrage de Windows (une mise à jour, une coupure de courant), <code>scripts\reprise_equipe.py</code> rouvre Eve seule à l'ouverture de la session Windows, par <code>Equipe IA - reprise.bat</code> avec <code>/reprise</code> ; puis Eve rouvre ceux qui travaillaient, un à la fois. Il n'ouvre jamais une deuxième Eve, et ne ferme jamais rien.</p>
+        <p>Après un redémarrage de Windows (une mise à jour, une coupure de courant), <code>scripts\reprise_equipe.py</code> rouvre Eve seule à l'ouverture de la session Windows, par <code>Equipe IA - reprise.bat</code> avec <code>/reprise</code> ; puis Eve rouvre ceux qui travaillaient, un à la fois. Il n'ouvre jamais une deuxième Eve, et ne ferme jamais rien. <code>Equipe IA - reprise.bat</code> branche les bases comme <code>Adjointe.bat</code> ; Constructo AI branché, il compte sur la connexion déjà faite par <code>/mcp</code> (<a href="#serveur-declarer">10.1</a>).</p>
         <ol class="pas">
           <li><div class="pas__tete"><span><strong>L'essayer d'abord</strong> : ce qu'il ferait, sans rien écrire ni ouvrir.</span><label class="fait"><input type="checkbox" data-coche="rp-1"><span>fait</span></label></div>
             <div class="cmd"><code>python scripts/reprise_equipe.py --voir</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></li>
@@ -2221,6 +2346,8 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-4" aria-label="Fait : entreprise.py --poste"></td><td><code>python scripts/entreprise.py --poste</code></td><td><samp>&lt;clé&gt; : &lt;nom du poste&gt;</samp> — et non <samp>inconnu du profil</samp></td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-autonomie" aria-label="Fait : entreprise.py --autonomie"></td><td><code>python scripts/entreprise.py --autonomie</code></td><td><samp>non</samp> par défaut ; <samp>oui</samp> si le Répondant a activé l'autonomie pour ce poste (<a href="#etape-7">étape 7</a>) : les lanceurs affichent alors <samp>autonomie complete</samp></td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-5" aria-label="Fait : acces_base.py --verifier"></td><td><code>python scripts/acces_base.py --verifier</code></td><td>si l'entreprise a branché sa base : <samp>jeton   : présent, de la bonne forme (acces_base.env ; jamais affiché)</samp>, puis la ligne de la base</td></tr>
+              <tr><td class="coche-col"><input type="checkbox" data-coche="v-cai" aria-label="Fait : entreprise.py --constructo-ai"></td><td><code>python scripts/entreprise.py --constructo-ai</code></td><td><samp>non</samp> par défaut ; <samp>oui</samp> si l'entreprise a branché Constructo AI (<a href="#etape-3-bis">étape 3 bis</a>) : la ligne [4/5] d'<code>Adjointe.bat</code> le dit alors ; avec <code>/essai</code>, elle se lit <samp>Constructo AI : le connecteur de l'ERP serait ouvert ; la connexion se fait par /mcp.</samp></td></tr>
+              <tr><td class="coche-col"><input type="checkbox" data-coche="v-cai-mcp" aria-label="Fait : /mcp dans la séance d'Eve"></td><td><code>/mcp</code>, tapé dans la fenêtre d'Eve</td><td>si Constructo AI est branché, là où Eve s'en sert (et au Serveur local) : <code>constructo-ai</code> connecté ; sinon, « Authenticate » (<a href="#constructo-brancher">6.6</a>) ; absent de la liste : <a href="#constructo-reconnecter">6.9</a></td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-6" aria-label="Fait : check_setup.py"></td><td><code>python scripts/check_setup.py</code></td><td>chaque ligne à <samp>[ OK ]</samp>, puis <samp>Environnement prêt.</samp> (Outlook ouvert)</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-7" aria-label="Fait : outlook_mail.py accounts"></td><td><code>python scripts/outlook_mail.py accounts</code></td><td>les boîtes du poste, les mêmes qu'au profil</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-8" aria-label="Fait : veille --statut"></td><td><code>python scripts/classer_courriels.py veille --statut</code></td><td><samp>VEILLE ACTIVE sur ce poste.</samp> (sauf sur un poste à <code>"veille": false</code>)</td></tr>
@@ -2231,7 +2358,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-12" aria-label="Fait : fil.py chemin"></td><td><code>python scripts/fil.py chemin</code></td><td><samp>dossier : …</samp> et <samp>journal de ce poste : …</samp></td></tr>
               <tr class="groupe"><td colspan="3">Là où travaillent Jessica et Mathieu</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-13" aria-label="Fait : _Jessica.bat /essai"></td><td><code>Dessinateur\_Jessica.bat /essai</code></td><td><samp>_ENV</samp>, <samp>_PROJETS</samp>, <samp>.claude</samp> et <samp>claude</samp> : <samp>present</samp></td></tr>
-              <tr><td class="coche-col"><input type="checkbox" data-coche="v-14" aria-label="Fait : Metreur.bat /essai"></td><td><code>Metreur\Metreur.bat /essai</code></td><td><samp>/essai : rien n'a ete lance.</samp> ; et <code>C:\Dev\Metres</code> existe</td></tr>
+              <tr><td class="coche-col"><input type="checkbox" data-coche="v-14" aria-label="Fait : Estimateur.bat /essai"></td><td><code>Estimateur\Estimateur.bat /essai</code></td><td><samp>/essai : rien n'a ete lance.</samp> ; et <code>C:\Dev\Metres</code> existe</td></tr>
               <tr class="groupe"><td colspan="3">Au Serveur local</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-15" aria-label="Fait : entreprise.py --est-serveur"></td><td><code>python scripts/entreprise.py --est-serveur</code></td><td>le code 0 (<code>echo %ERRORLEVEL%</code> affiche <samp>0</samp>)</td></tr>
               <tr><td class="coche-col"><input type="checkbox" data-coche="v-autonomie-serveur" aria-label="Fait : entreprise.py --autonomie, au Serveur local"></td><td><code>python scripts/entreprise.py --autonomie</code></td><td><samp>oui</samp> : le réveil et la reprise demandent l'autonomie (<a href="#serveur-local">chapitre 10</a>)</td></tr>
@@ -2260,12 +2387,13 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           </div>
         </div>
 
-        <h3 id="securite-jeton"><span class="h-num">13.1</span>Le jeton</h3>
+        <h3 id="securite-jeton"><span class="h-num">13.1</span>Le jeton, et la connexion à Constructo AI</h3>
         <ul>
           <li>Le seul secret de la trousse, s'il y en a un — le logiciel <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> est facultatif : il ouvre la base de l'entreprise, en lecture et en écriture.</li>
           <li>Il vit dans <code>Equipe_IA\acces_base.env</code>, et nulle part ailleurs : ni fichier vivant, ni journal, ni consignes, ni courriel, ni conversation. Eve ne le lit pas et ne l'affiche jamais.</li>
           <li>Le dossier partagé le porte : ne partager <code>Equipe_IA</code> qu'avec les personnes du bureau.</li>
           <li>Perdu, révoqué ou sorti : en créer un autre, le remplacer dans ce fichier, et révoquer l'ancien dans le logiciel (<a href="#jeton-perdu">6.5</a>).</li>
+          <li>Constructo AI n'ajoute aucun secret à la trousse : sa connexion vit dans Claude Code, sur chaque poste, et le courriel et le mot de passe de l'entreprise ne se tapent que par la personne, sur la page de l'ERP (<a href="#constructo-brancher">6.6</a>). La connexion d'un poste s'efface par <code>/mcp</code>, <code>constructo-ai</code>, « Clear authentication » (<a href="#constructo-reconnecter">6.9</a>).</li>
         </ul>
 
         <h3 id="autonomie"><span class="h-num">13.2</span>Le choix de l'autonomie</h3>
@@ -2303,9 +2431,10 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <li><strong>Hors de portée, toujours</strong> : un paiement, une coordonnée bancaire, une signature, un contrat, un mot de passe.</li>
           <li><strong>Rien ne s'invente</strong> : ni montant, ni date, ni nom. Ce qui manque s'écrit « à compléter ».</li>
           <li><strong>Des professionnels qui n'en sont pas</strong> : Paul n'appose aucun sceau ; Hélène et Gabriel ne sont ni avocate ni notaire inscrits.</li>
-          <li><strong>Un mot de passe se tape soi-même</strong> (Outlook, Microsoft, le logiciel), jamais dans la fenêtre d'Eve.</li>
+          <li><strong>Un mot de passe se tape soi-même</strong> (Outlook, Microsoft, Entrepreneur Général, Constructo AI), jamais dans la fenêtre d'Eve.</li>
+          <li><strong>Dans les bases</strong> — Entrepreneur Général comme Constructo AI : lire avant d'écrire ; une écriture suit la règle des 85 % ; toujours une personne pour une suppression.</li>
         </ul>
-        <p class="discret">Les réglages de la trousse refusent aussi aux sessions les connecteurs Entrepreneur Général et Microsoft 365 du compte Claude : la base passe par le jeton d'Eve, les courriels par l'Outlook du poste.</p>
+        <p class="discret">Les séances de la trousse ne chargent aucun connecteur du compte Claude (ceux qu'on ajoute dans claude.ai), quel que soit son nom — ni Entrepreneur Général, ni Constructo AI, ni Microsoft 365 : la base passe par le jeton d'Eve, l'ERP par le connecteur que le lanceur d'Eve donne à sa seule séance (<code>constructo-ai</code>), les courriels par l'Outlook du poste.</p>
 
         <h3 id="copie"><span class="h-num">13.4</span>Une copie à remettre à quelqu'un</h3>
         <p>Un dossier qui a servi porte les données de l'entreprise. Le plus sûr est de repartir de la trousse d'origine. Sinon, retirer d'abord :</p>
@@ -2332,12 +2461,13 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
         </div>
 
         <p>La trousse arrive sans aucune donnée ; l'installation et le travail y en ont mis. Une nouvelle version remplace les consignes, les outils et les lanceurs ; elle ne remplace jamais ce que l'entreprise y a écrit.</p>
+        <p><strong>L'ordre</strong> — une personne le suit, le Répondant ou avec lui, sur un seul poste ; le dossier partagé porte le reste aux autres postes : fermer tout et garder une copie (<a href="#maj-avant">14.1</a>) ; copier la nouvelle trousse par-dessus, puis le point de Mathieu, avant tout lancement de l'équipe (<a href="#maj-remplacer">14.4</a>) ; le report de ce que l'entreprise avait mis dans des fichiers de la trousse (<a href="#maj-reporter">14.3</a>) ; enfin, vérifier (<a href="#maj-apres">14.5</a>).</p>
 
         <h3 id="maj-avant"><span class="h-num">14.1</span>Avant</h3>
         <ol class="pas">
           <li><div class="pas__tete"><span><strong>Lire <code>NOUVEAUTES.md</code></strong>, dans la nouvelle trousse : ce qui change, et ce qu'il faut garder.</span><label class="fait"><input type="checkbox" data-coche="u-0"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Fermer tout, sur tous les postes</strong> : Eve et ses collègues, la fenêtre « Veille courriels - ne pas fermer », le menu. Le dossier est partagé : un fichier remplacé l'est aussitôt partout. Au Serveur local, éviter l'heure du réveil.</span><label class="fait"><input type="checkbox" data-coche="u-1"><span>fait</span></label></div></li>
-          <li><div class="pas__tete"><span><strong>Faire une copie complète</strong> du dossier <code>Equipe_IA</code> actuel, hors du dossier partagé. Elle porte le jeton et les données : la garder privée, et l'effacer une fois la mise à jour vérifiée.</span><label class="fait"><input type="checkbox" data-coche="u-2"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Garder une copie de l'ancien dossier, hors du dossier partagé</strong> : un clic droit sur <code>Equipe_IA</code>, « Compresser dans un fichier ZIP » (sous Windows 10 : « Envoyer vers », puis « Dossier compressé »), puis déplacer ce <code>.zip</code> hors du dossier partagé — par exemple dans <code>C:\Sauvegardes</code>, sur ce poste. Jamais une copie dans le dossier partagé : les postes y verraient l'ancien lanceur de Mathieu et les anciens réglages. Elle porte le jeton et les données : la garder privée, et l'effacer une fois la mise à jour vérifiée.</span><label class="fait"><input type="checkbox" data-coche="u-2"><span>fait</span></label></div></li>
         </ol>
 
         <h3 id="maj-garder"><span class="h-num">14.2</span>Ce qu'on garde tel quel</h3>
@@ -2354,6 +2484,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>Clara\</code> : le fil, les journaux des gestes (<code>journal_autonomie_&lt;clé&gt;.md</code>), les passations, <code>projets_suivis.txt</code>, <code>besoins_base_EG.md</code></td><td>le travail de l'équipe et le oui de chaque personne</td></tr>
               <tr><td><code>Ingenieur\</code>, <code>Avocat\</code>, <code>Notaire\</code> : <code>fichier_vivant_*.md</code> et <code>Notes\</code></td><td>les dossiers de Paul, d'Hélène et de Gabriel</td></tr>
               <tr><td><code>Dessinateur\_ENTREPRISE\</code></td><td>les profils de Jessica, ajustés à l'entreprise</td></tr>
+              <tr><td><code>Eric\Dossiers des Éric.md</code>, s'il est déjà chez vous</td><td>qui, des Éric, tient quoi</td></tr>
             </tbody>
           </table>
         </div>
@@ -2367,19 +2498,45 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
             <tbody>
               <tr><td><code>scripts\courriels_projet.py</code></td><td>la table <code>PROJETS</code> : les chantiers en cours (étape 5)</td></tr>
               <tr><td><code>Generateurdemandesdeprix.html</code></td><td>les contacts des volets, et ses cases <code>ENTREPRISE</code> et <code>SIGNATURES</code> (étape 5) ; puis refaire <code>python scripts/gabarits_demandes_prix.py</code></td></tr>
-              <tr><td><code>.mcp.json</code></td><td>l'adresse du serveur MCP, si elle diffère de l'exemple</td></tr>
+              <tr><td><code>.mcp.json</code></td><td>l'adresse du serveur MCP d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, <code>entrepreneur-general</code>, si elle avait été changée — la ligne seulement, jamais l'ancien fichier</td></tr>
               <tr><td>les lanceurs, <code>.claude\settings.json</code>, <code>scripts\trieur_courriels.py</code></td><td>le modèle <code>opus</code> à la place de <code>claude-opus-5-5</code> (<a href="#modele">dépannage</a>), si c'était fait</td></tr>
               <tr><td><code>Fichiers vivants\</code> : <code>Base de données\Carte de la base.md</code>, <code>Ordis\LISEZ-MOI.md</code>, <code>Ordis\Équipe IA sur chaque poste.md</code>, <code>Le rythme du jour.md</code></td><td>le nombre de tables relevé (§ 10), les tableaux des postes, les heures réglées avec le Répondant</td></tr>
+              <tr><td><code>Clara\qui_fait_quoi.md</code> (§ 1), <code>Clara\SAVOIR_DESSINATRICE.md</code></td><td>le partage des dossiers entre les Clara ; les leçons de Jessica</td></tr>
             </tbody>
           </table>
         </div>
+        <p>La copie du point 2 de <a href="#maj-avant">14.1</a> se décompresse au besoin, hors du dossier partagé. Puis <code>python scripts/entreprise.py --verifier</code> : l'équipe peut s'ouvrir.</p>
 
         <h3 id="maj-remplacer"><span class="h-num">14.4</span>Ce qu'on remplace</h3>
-        <p>Tout le reste : les consignes de chaque membre (<code>CLAUDE.md</code>, <code>.claude\</code>), les outils d'Eve et de Clara (<code>scripts\</code>, <code>Clara\scripts\</code>), la trousse de Jessica (<code>Dessinateur\</code>, sauf <code>_ENTREPRISE\</code>), les outils de Mathieu (<code>Metreur\outils\</code>), les lanceurs, <code>modeles\</code>, <code>INSTALLER.md</code>, <code>LISEZ-MOI.md</code>, <code>DEMARRER.md</code>, <code>NOUVEAUTES.md</code>, <code>LICENSE</code> et <code>NOTICE</code>, le menu et les manuels, en français et en anglais.</p>
+        <p>Tout le reste : les consignes de chaque membre (<code>CLAUDE.md</code>, <code>.claude\</code>), les outils d'Eve et de Clara (<code>scripts\</code>, <code>Clara\scripts\</code>), la trousse de Jessica (<code>Dessinateur\</code>, sauf <code>_ENTREPRISE\</code>), les outils de Mathieu (<code>Estimateur\outils\</code>), les lanceurs, <code>modeles\</code>, <code>INSTALLER.md</code>, <code>LISEZ-MOI.md</code>, <code>DEMARRER.md</code>, <code>NOUVEAUTES.md</code>, <code>LICENSE</code> et <code>NOTICE</code>, le menu et les manuels, en français et en anglais.</p>
+        <p><strong>La copie par-dessus</strong>, sur un seul poste, sans rien supprimer :</p>
+        <ol class="pas">
+          <li><div class="pas__tete"><span><strong>Décompresser la nouvelle trousse</strong> (<code>Equipe_IA.zip</code>) hors du dossier partagé.</span><label class="fait"><input type="checkbox" data-coche="u-c-1"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Y retirer d'abord les exemples</strong> des fichiers que l'entreprise garde tels quels (<a href="#maj-garder">14.2</a>), pour que la copie ne les remplace pas — dans son dossier <code>Equipe_IA</code> : <code>profil_entreprise.json</code>, <code>trieur_mode.txt</code>, le dossier <code>Fichiers vivants\Entreprise</code>, <code>Fichiers vivants\Suivis datés.md</code>, <code>Clara\projets_suivis.txt</code>, <code>Clara\besoins_base_EG.md</code>, le dossier <code>Dessinateur\_ENTREPRISE</code>, et, s'ils sont déjà chez vous, <code>Eric\Dossiers des Éric.md</code> et les fichiers vivants de Paul, d'Hélène et de Gabriel (<code>Ingenieur\fichier_vivant_paul.md</code>, <code>Avocat\fichier_vivant_helene.md</code>, <code>Notaire\fichier_vivant_gabriel.md</code>).</span><label class="fait"><input type="checkbox" data-coche="u-c-2"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Copier ce dossier <code>Equipe_IA</code> sur l'ancien</strong>, dans le dossier partagé ; quand Windows le demande, choisir « Remplacer les fichiers dans la destination ». Rien ne se supprime : ce qui n'est qu'à l'entreprise reste où il est.</span><label class="fait"><input type="checkbox" data-coche="u-c-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Mettre à la corbeille ce que la nouvelle trousse retire</strong> : <code>scripts\extras_vivant.py</code> et <code>modeles\gabarit_projet\04. Contrat\Extras\00 - Fichier vivant des extras.xlsx</code> (les extras se tiennent au module Extras du logiciel). L'ancien dossier de Mathieu : ci-dessous.</span><label class="fait"><input type="checkbox" data-coche="u-c-4"><span>fait</span></label></div></li>
+        </ol>
+        <p><strong>Mathieu, l'Estimateur — avant tout lancement de l'équipe.</strong> Son dossier <code>Metreur\</code> devient <code>Estimateur\</code> (son lanceur, <code>Estimateur\Estimateur.bat</code>), et son savoir, <code>Clara\SAVOIR_METREUR.md</code>, devient <code>Clara\SAVOIR_ESTIMATEUR.md</code>. La copie a posé les nouveaux à côté des anciens, qui restent là, avec l'ancien lanceur de Mathieu (<code>Metreur\Metreur.bat</code>) : il ne doit plus servir. D'ici la fin de ce point, ne lancer ni <code>Equipe IA.bat</code>, ni le menu, ni Mathieu, ni un ancien raccourci : n'ouvrir qu'Eve, par <code>Adjointe.bat</code> — il installe ce qui manque au poste, et avertit tant que l'ancien lanceur est là (ci-dessous) —, pour mener ce point avec elle.</p>
+        <ol class="pas">
+          <li><div class="pas__tete"><span><strong>Déplacer les notes de Mathieu</strong> : ce qu'il a écrit dans l'ancien dossier — ses livraisons (<code>Metreur\_Livraisons\</code>), ses notes — va dans <code>Estimateur\</code>, au même endroit. Eve n'y prend que ces fichiers : les consignes de l'ancien dossier (<code>Metreur\CLAUDE.md</code>) ne valent plus.</span><label class="fait"><input type="checkbox" data-coche="u-est-1"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Reporter ses leçons</strong>, de <code>Clara\SAVOIR_METREUR.md</code> dans <code>Clara\SAVOIR_ESTIMATEUR.md</code> : une fusion de textes, qu'Eve fait et vous montre.</span><label class="fait"><input type="checkbox" data-coche="u-est-2"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Mettre à la corbeille</strong> l'ancien dossier <code>Metreur\</code> en entier, <code>Clara\SAVOIR_METREUR.md</code> et <code>Clara\.claude\agents\metreur.md</code>. L'avertissement d'<code>Adjointe.bat</code> disparaît.</span><label class="fait"><input type="checkbox" data-coche="u-est-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>Refaire les raccourcis</strong> : sur chaque poste où un raccourci « Mathieu - Estimateur » est au Bureau, dans l'invite de commandes — voir d'abord ce qui serait fait, puis le faire ; il vise alors <code>Estimateur\Estimateur.bat</code> ; il refait aussi les raccourcis « Menu Équipe IA », « Eve » et « Équipe IA », même retirés par la personne :</span><label class="fait"><input type="checkbox" data-coche="u-est-4"><span>fait</span></label></div>
+            <div class="cmd"><code>python scripts/raccourci_eve.py --membres estimateur --refaire --voir</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div>
+            <div class="cmd"><code>python scripts/raccourci_eve.py --membres estimateur --refaire</code><button class="copier" type="button" aria-label="Copier la commande"><svg aria-hidden="true"><use href="#i-copier"/></svg>Copier</button></div></li>
+          <li><div class="pas__tete"><span><strong>Faire confiance au nouveau dossier.</strong> À la première ouverture de Mathieu dans <code>Estimateur\</code>, Claude Code demande, une fois, si vous faites confiance au dossier ; accepter.</span><label class="fait"><input type="checkbox" data-coche="u-est-5"><span>fait</span></label></div></li>
+        </ol>
+        <div class="ecran">
+          <div class="ecran__barre">Ce que vous verrez — <span>Adjointe.bat, sous son en-tête, tant que l'ancien dossier est là</span></div>
+<pre>  ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir.
+  Le mettre a la corbeille apres en avoir deplace les notes - NOUVEAUTES.md, etape 4.</pre>
+        </div>
+        <p><code>Equipe IA.bat</code> le dit aussi, en une ligne, tant que l'ancien lanceur est là. Le profil gardé n'a rien à changer : l'ancien nom de Mathieu vaut le nouveau, dans la clé <code>sessions</code> d'un poste comme dans les journaux du fil et dans les commandes.</p>
 
         <h3 id="maj-apres"><span class="h-num">14.5</span>Après</h3>
         <ol class="pas">
-          <li><div class="pas__tete"><span>Double-cliquer sur <code>Adjointe.bat</code> : il installe ce qui manquerait au poste (un nouveau module, par exemple), puis ouvre la séance.</span><label class="fait"><input type="checkbox" data-coche="u-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span>Le point de Mathieu fait (14.4) et le report fini (14.3) : <code>python scripts/entreprise.py --verifier</code> ; l'équipe peut s'ouvrir. Sur chaque autre poste, le premier <code>Adjointe.bat</code> installe ce qui manquerait au poste (un nouveau module, par exemple), puis ouvre la séance.</span><label class="fait"><input type="checkbox" data-coche="u-3"><span>fait</span></label></div></li>
+          <li><div class="pas__tete"><span><strong>L'atelier de Jessica</strong>, sur chaque poste où il existe (<code>C:\Dev\Dessinateur</code>) : ses réglages se reprennent du nouveau modèle, Jessica fermée — copier <code>Fichiers vivants\Ordis\Jessica - trousse à installer\settings_atelier_modele.json</code> sur <code>C:\Dev\Dessinateur\.claude\settings.json</code> (<a href="#atelier-jessica">8.1</a>) : il ferme à Jessica les connecteurs des bases, d'Outlook et du compte Claude.</span><label class="fait"><input type="checkbox" data-coche="u-jessica"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span>Faire la liste de vérification (<a href="#verifier">chapitre 12</a>), sur chaque poste.</span><label class="fait"><input type="checkbox" data-coche="u-4"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span>Effacer la copie de sécurité, une fois tout vérifié.</span><label class="fait"><input type="checkbox" data-coche="u-5"><span>fait</span></label></div></li>
         </ol>
@@ -2388,6 +2545,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <span class="encadre__titre">Attention — l'autonomie après la mise à jour</span>
           <p>La trousse précédente ouvrait les sessions sans demande de permission dès le profil rempli. Celle-ci attend la clé <code>"autonomie"</code> au profil, que le profil gardé n'a pas encore : l'équipe s'ouvre donc avec les demandes de permission. Pour qu'elle retravaille seule, le Répondant redonne son oui explicite, puis Eve met <code>"autonomie": true</code> au profil (<a href="#autonomie">13.2</a>) ; au Serveur local, le réveil et la reprise l'attendent.</p>
           <p>Les copies d'<code>Emails_Fournisseurs.bat</code> des dossiers de projet déjà créés gardent l'ancienne version, qui s'ouvre toujours sans demande de permission : les remplacer par celle de <code>modeles\gabarit_projet\03. Soumission Client\</code>, une simple copie de fichier (elle n'a aucune ligne à remplir).</p>
+          <p>Le profil gardé n'a pas non plus le bloc <code>constructo_ai</code>, ce qui vaut « pas branché » (<code>python scripts/entreprise.py --constructo-ai</code> répond <samp>non</samp>) : l'équipe s'ouvre sans lui. Pour le brancher : copier ce bloc du profil de la nouvelle trousse dans le sien, puis l'<a href="#etape-3-bis">étape 3 bis</a>. Son adresse ne vit qu'au profil (<code>serveur_mcp</code>) : <code>.mcp.json</code> ne porte que le serveur d'Entrepreneur Général. Là où il était déjà branché, le profil n'a rien à changer ; si <code>/mcp</code> montre <code>constructo-ai</code> à connecter, la personne refait la connexion (<a href="#constructo-brancher">6.6</a>).</p>
         </div>
         <div class="encadre encadre--attention">
           <svg aria-hidden="true"><use href="#i-alerte"/></svg>
@@ -2432,8 +2590,21 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><samp>le profil ne se lit pas : …</samp></td><td>une virgule, un guillemet ou une accolade de trop ou de moins</td><td>Eve le corrige : le message dit la ligne et la colonne.</td></tr>
               <tr><td><code>entreprise.py --poste</code> : <samp>… : inconnu du profil</samp></td><td>la session Windows du profil n'est pas celle de ce poste</td><td>Corriger <code>session_windows</code> dans le bloc du poste.</td></tr>
               <tr><td><samp>!! Aucun jeton d'Eve utilisable</samp>, <samp>401</samp>, « Trop d'essais »</td><td>le jeton est absent, mal collé ou révoqué ; des essais répétés</td><td>Le <a href="#jeton-verifier">chapitre 6</a> ; un seul essai à la fois.</td></tr>
-              <tr><td><samp>Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp></td><td>pas de jeton valable</td><td>Poser ou corriger le jeton, le vérifier, puis relancer <code>Adjointe.bat</code>.</td></tr>
+              <tr><td><samp>Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.</samp></td><td>pas de jeton valable</td><td>Poser ou corriger le jeton, le vérifier, puis relancer <code>Adjointe.bat</code>.</td></tr>
+              <tr><td>Eve n'a pas les outils d'Entrepreneur Général (<code>schema</code>, <code>sql</code>, <code>api</code>), le jeton valable ; <code>/mcp</code> montre <code>entrepreneur-general</code> désactivé</td><td>la question d'approbation du serveur a reçu un non (« Continue without… ») : ce choix s'écrit dans le dossier partagé (<code>Equipe_IA\.claude\settings.local.json</code>) et vaut pour tous les postes</td><td>Dans <code>/mcp</code>, choisir <code>entrepreneur-general</code> et le réactiver ; à défaut, <code>claude mcp reset-project-choices</code> dans <code>Equipe_IA</code>, puis rouvrir Eve par <code>Adjointe.bat</code> et choisir « Use this MCP server » (<a href="#mcp">6.4</a>).</td></tr>
+              <tr class="groupe"><td colspan="3">Constructo AI</td></tr>
+              <tr><td><samp>Constructo AI : pas branche au profil.</samp>, et l'entreprise le veut</td><td>le profil ne le branche pas : <code>"actif"</code> n'est pas à <code>true</code> au bloc <code>constructo_ai</code>, le profil reste à remplir, ou l'adresse du connecteur n'a pas la forme attendue (<code>python scripts/entreprise.py --verifier</code> le dit) ; le lanceur d'Eve ne donne alors pas le connecteur à sa séance</td><td>Avec le oui du Répondant, <code>"actif": true</code> (sans guillemets), le profil rempli ; <code>python scripts/entreprise.py --constructo-ai</code> doit répondre <samp>oui</samp> ; puis rouvrir Eve par <code>Adjointe.bat</code> (<a href="#constructo-brancher">6.6</a>).</td></tr>
+              <tr><td>Eve ne trouve aucun outil de Constructo AI ; <code>/mcp</code> montre <code>constructo-ai</code> à authentifier</td><td>la connexion n'est pas faite sur ce poste</td><td>La personne fait <code>/mcp</code>, <code>constructo-ai</code>, « Authenticate », puis entre elle-même le courriel et le mot de passe de l'entreprise (<a href="#constructo-brancher">6.6</a>).</td></tr>
+              <tr><td>Eve dit que Constructo AI demande de se reconnecter, ou qu'un outil refuse l'accès (401)</td><td>la connexion a expiré</td><td>La même chose, de nouveau, par la personne. Eve n'insiste pas et ne réessaie pas en boucle ; un refus répété : le Répondant.</td></tr>
+              <tr><td><code>constructo-ai</code> n'est pas dans <code>/mcp</code></td><td>le lanceur d'Eve ne l'a pas donné à la séance : le profil ne le branche pas, ou Eve a été ouverte autrement que par <code>Adjointe.bat</code></td><td><code>python scripts/entreprise.py --constructo-ai</code> doit répondre <samp>oui</samp> (sinon, la première ligne de ce groupe) ; puis fermer Eve et la rouvrir par <code>Adjointe.bat</code>, ou son raccourci « Eve » (<a href="#constructo-reconnecter">6.9</a>).</td></tr>
+              <tr><td>Le navigateur ne s'ouvre pas à « Authenticate »</td><td>—</td><td>Claude Code montre l'adresse de la page : la copier dans le navigateur, puis revenir à la séance.</td></tr>
+              <tr><td>La page de Constructo AI refuse le courriel ou le mot de passe</td><td>une faute de frappe ; un compte qui n'a pas accès</td><td>Vérifier ce qu'on tape (les mêmes que pour l'ERP). Après un deuxième refus, s'arrêter et appeler le Répondant ; jamais le mot de passe dans un message à Eve.</td></tr>
+              <tr><td>Un outil ou un module attendu manque ; ou trop d'outils, et la séance d'Eve s'alourdit</td><td>la connexion ne voit que ce que l'ERP lui ouvre : son profil d'outils</td><td>Le Répondant règle la page « Configuration › MCP » de l'ERP (un profil réduit aux modules dont l'entreprise se sert), puis rouvrir la séance d'Eve (<a href="#constructo-outils">6.8</a>).</td></tr>
+              <tr><td>Le connecteur ne répond pas : un délai dépassé, une erreur du serveur</td><td>le serveur de l'ERP</td><td>Réessayer une fois, une minute plus tard ; sinon, le dire au Répondant, qui le signale au soutien de Constructo AI. Rien à faire au poste.</td></tr>
+              <tr><td>Au Serveur local, l'Eve du réveil ou de la reprise n'a pas l'ERP</td><td>la connexion n'y a pas été faite d'avance, ou elle a expiré</td><td>Devant l'écran du Serveur local : <code>/mcp</code>, <code>constructo-ai</code>, « Authenticate », la personne entrant elle-même le courriel et le mot de passe de l'entreprise (<a href="#constructo-postes">6.7</a>).</td></tr>
+              <tr><td>Clara, Éric ou une autre collègue « ne voit pas » Constructo AI ; un connecteur du compte Claude (claude.ai) ne paraît dans aucune séance</td><td>voulu : Eve seule, par le connecteur que lui donne son lanceur ; les séances de la trousse ne chargent aucun connecteur du compte Claude, quel que soit son nom</td><td>La collègue le demande à Eve, au fil. Rien à régler.</td></tr>
               <tr class="groupe"><td colspan="3">Les sessions et les lanceurs</td></tr>
+              <tr><td><samp>ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir.</samp> (<code>Adjointe.bat</code>) ; <samp>ATTENTION - ancien dossier Metreur : …</samp> (<code>Equipe IA.bat</code>)</td><td>une mise à jour pas finie : l'ancien dossier de Mathieu, <code>Metreur\</code>, est resté à côté d'<code>Estimateur\</code></td><td>Ne rien ouvrir par lui. N'ouvrir qu'Eve, par <code>Adjointe.bat</code>, pour mener le point de Mathieu : ses notes déplacées vers <code>Estimateur\</code>, ses leçons reportées, puis <code>Metreur\</code> à la corbeille, et son raccourci refait (<a href="#maj-remplacer">14.4</a>).</td></tr>
               <tr><td>Claude Code s'arrête au démarrage, sur une erreur au sujet du modèle</td><td>le compte n'a pas Opus 5.5</td><td>Le remplacer par <code>opus</code> : la marche <a href="#modele">juste en dessous</a>.</td></tr>
               <tr><td>Un message dit que la limite d'utilisation est atteinte</td><td>la limite du compte Claude</td><td>Ne rien relancer : la limite revient à l'heure écrite dans le message. Le Répondant décide de la suite.</td></tr>
               <tr><td>Une session demande la permission à chaque geste ; son lanceur affichait <samp>avec les demandes de permission</samp></td><td>l'autonomie est éteinte pour ce poste : le réglage par défaut, tant que le Répondant n'y a pas dit oui ; ou le bloc du poste a sa propre clé <code>"autonomie": false</code>, qui l'emporte</td><td>Répondre aux demandes : lire, puis accepter ou refuser. Pour que l'équipe travaille seule : le oui explicite du Répondant, puis <code>"autonomie": true</code> au profil (sans guillemets autour de <code>true</code>) ; <code>python scripts/entreprise.py --autonomie</code> doit répondre <samp>oui</samp> ; fermer et rouvrir les sessions (<a href="#autonomie">13.2</a>).</td></tr>
@@ -2462,7 +2633,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <li><div class="pas__tete"><span><strong>Fermer toutes les fenêtres de l'équipe</strong>, sur tous les postes.</span><label class="fait"><input type="checkbox" data-coche="mo-1"><span>fait</span></label></div></li>
           <li><div class="pas__tete"><span><strong>Dans chaque fichier ci-dessous</strong>, ouvert avec le Bloc-notes : <kbd>Ctrl</kbd>+<kbd>H</kbd>, remplacer <code>claude-opus-5-5</code> par <code>opus</code>, « Remplacer tout », enregistrer.</span><label class="fait"><input type="checkbox" data-coche="mo-2"><span>fait</span></label></div>
             <ul>
-              <li>les lanceurs : <code>Adjointe.bat</code>, <code>Chargé de projet.bat</code>, <code>Dessinateur\_Jessica.bat</code>, <code>Dessinateur\DEMARRER_CLAUDE.bat</code>, <code>Ingenieur\Ingenieur.bat</code>, <code>Metreur\Metreur.bat</code>, <code>Eric\Eric.bat</code>, <code>Avocat\Avocat.bat</code>, <code>Notaire\Notaire.bat</code>, <code>Equipe IA - reprise.bat</code>, et <code>modeles\gabarit_projet\03. Soumission Client\Emails_Fournisseurs.bat</code> (avec ses copies dans les dossiers de projet déjà créés) ;</li>
+              <li>les lanceurs : <code>Adjointe.bat</code>, <code>Chargé de projet.bat</code>, <code>Dessinateur\_Jessica.bat</code>, <code>Dessinateur\DEMARRER_CLAUDE.bat</code>, <code>Ingenieur\Ingenieur.bat</code>, <code>Estimateur\Estimateur.bat</code>, <code>Eric\Eric.bat</code>, <code>Avocat\Avocat.bat</code>, <code>Notaire\Notaire.bat</code>, <code>Equipe IA - reprise.bat</code>, et <code>modeles\gabarit_projet\03. Soumission Client\Emails_Fournisseurs.bat</code> (avec ses copies dans les dossiers de projet déjà créés) ;</li>
               <li>les réglages d'Eve : <code>.claude\settings.json</code>.</li>
             </ul></li>
           <li><div class="pas__tete"><span><strong>Relancer <code>Adjointe.bat</code></strong>. Eve ouverte, lui demander de faire le même changement dans le trieur des courriels, <code>scripts\trieur_courriels.py</code>, qui nomme aussi ce modèle.</span><label class="fait"><input type="checkbox" data-coche="mo-3"><span>fait</span></label></div></li>
@@ -2488,7 +2659,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>Adjointe.bat /essai</code></td><td>ce qu'<code>Adjointe.bat</code> ferait ; s'il manque des programmes, lesquels</td></tr>
               <tr><td><code>"Equipe IA.bat" --voir</code></td><td>les sessions que le poste ouvrirait</td></tr>
               <tr><td><code>"Menu Equipe IA.bat" --voir</code></td><td>ce que le menu servirait</td></tr>
-              <tr><td><code>"Chargé de projet.bat" /essai</code>, <code>Dessinateur\_Jessica.bat /essai</code>, <code>Ingenieur\Ingenieur.bat /essai</code>, <code>Metreur\Metreur.bat /essai</code>, <code>Eric\Eric.bat /essai</code>, <code>Avocat\Avocat.bat /essai</code>, <code>Notaire\Notaire.bat /essai</code></td><td>chaque membre, de Clara à Gabriel : ce que son lanceur ferait</td></tr>
+              <tr><td><code>"Chargé de projet.bat" /essai</code>, <code>Dessinateur\_Jessica.bat /essai</code>, <code>Ingenieur\Ingenieur.bat /essai</code>, <code>Estimateur\Estimateur.bat /essai</code>, <code>Eric\Eric.bat /essai</code>, <code>Avocat\Avocat.bat /essai</code>, <code>Notaire\Notaire.bat /essai</code></td><td>chaque membre, de Clara à Gabriel : ce que son lanceur ferait</td></tr>
               <tr><td><code>"Equipe IA - reveil.bat" --voir</code>, <code>"Equipe IA - reprise.bat" --voir</code></td><td>au Serveur local : ce que le réveil, ou la reprise, ouvrirait</td></tr>
               <tr class="groupe"><td colspan="2">Les programmes et l'environnement</td></tr>
               <tr><td><code>powershell -NoProfile -ExecutionPolicy Bypass -File scripts\installer_poste.ps1 -Voir</code></td><td>l'état des programmes du poste, sans rien installer (<code>-Oui</code> : sans la question ; <code>-AvecNode</code> : aussi Node.js)</td></tr>
@@ -2500,12 +2671,15 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>python scripts/entreprise.py --sessions</code></td><td>les sessions que ce poste ouvre</td></tr>
               <tr><td><code>python scripts/entreprise.py --est-serveur</code></td><td>code 0 sur le Serveur local</td></tr>
               <tr><td><code>python scripts/entreprise.py --autonomie</code></td><td>l'autonomie de ce poste, que lisent les lanceurs : <samp>oui</samp> (code 0) ou <samp>non</samp></td></tr>
+              <tr><td><code>python scripts/entreprise.py --constructo-ai</code></td><td>Constructo AI est-il branché au profil ? <samp>oui</samp> (code 0) ou <samp>non</samp> ; sur <samp>oui</samp>, le lanceur d'Eve donne son connecteur à sa séance</td></tr>
               <tr><td><code>python scripts/poste_local.py</code> ; <code>--qui-mene</code> ; <code>--poser serveur</code></td><td>la clé de ce poste ; celle du poste qui mène ; l'identité du Serveur local</td></tr>
               <tr><td><code>python scripts/chemins.py</code></td><td>où est chaque dossier, sur ce poste</td></tr>
               <tr><td><code>echo %USERNAME%</code></td><td>la session Windows (dans PowerShell : <code>$env:USERNAME</code>)</td></tr>
-              <tr class="groupe"><td colspan="2">Le jeton et la base</td></tr>
+              <tr class="groupe"><td colspan="2">Les bases : le jeton, Constructo AI</td></tr>
               <tr><td><code>python scripts/acces_base.py --verifier</code></td><td>le jeton est-il là, de la bonne forme, et la base répond-elle ? (un seul essai)</td></tr>
               <tr><td><code>python scripts/entre_postes.py tables</code> ; <code>--ecrire</code></td><td>les deux tables des questions entre postes : la simulation, puis la création</td></tr>
+              <tr><td><code>/mcp</code> (dans la fenêtre d'Eve)</td><td>les serveurs MCP de la séance ; <code>constructo-ai</code>, « Authenticate » : la connexion à Constructo AI ; « Clear authentication » : l'effacer de ce poste</td></tr>
+              <tr><td><code>claude mcp reset-project-choices</code></td><td>oublie la réponse à la question d'approbation du serveur du dossier, pour tous les postes : Claude Code la repose à la séance suivante (un <code>entrepreneur-general</code> refusé par erreur)</td></tr>
               <tr class="groupe"><td colspan="2">Outlook et les courriels</td></tr>
               <tr><td><code>python scripts/outlook_mail.py accounts</code> ; <code>folders</code></td><td>les boîtes que sert Outlook sur ce poste ; leurs dossiers</td></tr>
               <tr><td><code>python scripts/classer_courriels.py voir --tout</code> ; <code>ecrire --tout</code></td><td>le premier passage de la veille : la liste, puis le rangement</td></tr>
@@ -2552,9 +2726,9 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>LISEZ-MOI.md</code></td><td>la trousse en une page</td><td>à lire</td></tr>
               <tr><td><code>NOUVEAUTES.md</code></td><td>ce qui a changé depuis la trousse précédente ; la mise à jour d'une trousse installée</td><td>à lire avant une mise à jour</td></tr>
               <tr><td><code>DEMARRER.md</code>, <code>prompt-demarrage.txt</code></td><td>le démarrage d'une séance, une fois la trousse installée</td><td>—</td></tr>
-              <tr><td><code>profil_entreprise.json</code></td><td>le profil de l'entreprise : tout ce qui lui est propre</td><td><span class="etiquette etiquette--vous">à remplir</span> étape 2</td></tr>
+              <tr><td><code>profil_entreprise.json</code></td><td>le profil de l'entreprise : tout ce qui lui est propre (et son bloc <code>constructo_ai</code>)</td><td><span class="etiquette etiquette--vous">à remplir</span> étape 2 ; Constructo AI, étape 3 bis</td></tr>
               <tr><td><code>acces_base.env.exemple</code> → <code>acces_base.env</code></td><td>le jeton d'Eve, le seul secret</td><td><span class="etiquette etiquette--vous">à poser vous-même</span> étape 3, si l'entreprise branche sa base</td></tr>
-              <tr><td><code>.mcp.json</code></td><td>le serveur MCP du logiciel</td><td>son adresse, si elle diffère</td></tr>
+              <tr><td><code>.mcp.json</code></td><td>le serveur MCP de la base d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, <code>entrepreneur-general</code> (le jeton d'Eve) ; Constructo AI n'y est pas : le lanceur d'Eve le donne à sa seule séance</td><td>son adresse, si elle diffère</td></tr>
               <tr><td><code>CLAUDE.md</code>, <code>.claude\</code></td><td>les consignes d'Eve, ses commandes (<code>/matin</code>, <code>/quitte</code>, <code>/fin</code>, <code>/reprise</code>), ses réglages</td><td>—</td></tr>
               <tr><td><code>requirements.txt</code></td><td>les modules Python</td><td>l'installateur les pose</td></tr>
               <tr><td><code>trieur_mode.txt</code></td><td>le mode du trieur : <code>simulation</code>, puis <code>reel</code></td><td>étape 6</td></tr>
@@ -2566,7 +2740,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr><td><code>Clara\</code></td><td>Clara : ses consignes, le partage des tâches, le parcours d'un client, ses outils</td><td>les journaux des gestes, étape 7</td></tr>
               <tr><td><code>Dessinateur\</code></td><td>Jessica : sa trousse de dessin, son lanceur, ses profils</td><td>son atelier, chapitre 8</td></tr>
               <tr><td><code>Ingenieur\</code></td><td>Paul : ses consignes</td><td>rien</td></tr>
-              <tr><td><code>Metreur\</code></td><td>Mathieu : ses consignes et ses outils</td><td>son atelier, chapitre 8</td></tr>
+              <tr><td><code>Estimateur\</code></td><td>Mathieu : ses consignes et ses outils</td><td>son atelier, chapitre 8</td></tr>
               <tr><td><code>Eric\</code></td><td>Éric : ses consignes</td><td>rien</td></tr>
               <tr><td><code>Avocat\</code>, <code>Notaire\</code></td><td>Hélène et Gabriel : leurs consignes</td><td>rien</td></tr>
               <tr><td><code>Fichiers vivants\</code></td><td>l'organigramme des fichiers, la carte de la base, les fiches des postes (<code>Ordis\</code>), le rythme du jour</td><td>la fiche du poste, étape 4</td></tr>
@@ -2579,7 +2753,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
               <tr class="groupe"><td colspan="3">Sur chaque poste, hors du partage</td></tr>
               <tr><td><code>%LOCALAPPDATA%\EquipeIA\</code></td><td><code>poste.txt</code> (au Serveur local), <code>ouvrir_clara.txt</code>, les journaux de la veille, les fiches de reprise, la marque des raccourcis</td><td>se remplit seul</td></tr>
               <tr><td><code>C:\Dev\Dessinateur\</code></td><td>l'atelier de Jessica</td><td>là où elle dessine</td></tr>
-              <tr><td><code>C:\Dev\Metres\</code></td><td>l'atelier de Mathieu</td><td>là où il métré</td></tr>
+              <tr><td><code>C:\Dev\Metres\</code></td><td>l'atelier de Mathieu</td><td>là où il mètre</td></tr>
               <tr><td><code>%USERPROFILE%\.claude\</code></td><td>la connexion au compte Claude, les conversations, la mémoire des membres</td><td>se remplit seul</td></tr>
               <tr><td>le Bureau</td><td>les raccourcis « Menu Équipe IA », « Eve », « Équipe IA »</td><td>à la séance ordinaire</td></tr>
             </tbody>
@@ -2599,14 +2773,18 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
         </div>
         <dl class="glossaire">
           <dt><code>%LOCALAPPDATA%\EquipeIA</code></dt><dd>Le petit dossier propre à chaque poste, hors du partage : l'identité du Serveur local, les journaux de la veille, les fiches de reprise.</dd>
+          <dt><code>/mcp</code></dt><dd>La commande de Claude Code qui montre les serveurs MCP de la séance ; dans la fenêtre d'Eve, elle sert à la connexion à Constructo AI (« Authenticate »), et à l'effacer (« Clear authentication »).</dd>
           <dt>Adjointe.bat</dt><dd>Le lanceur d'Eve : il installe ce qui manque au poste, puis ouvre l'installation ou la séance. Le premier geste, toujours.</dd>
           <dt>Atelier</dt><dd>Le dossier local de Jessica (<code>C:\Dev\Dessinateur</code>) ou de Mathieu (<code>C:\Dev\Metres</code>), sur le poste où ils travaillent, hors du dossier partagé.</dd>
           <dt>Autonomie</dt><dd>Ce qui laisse l'équipe travailler seule ; éteinte au départ, chaque session demande la permission avant un geste sensible. Le oui explicite du Répondant l'active (<code>"autonomie": true</code> au profil, <a href="#etape-7">étape 7</a>) : les sessions s'ouvrent alors sans demande de permission, et à 85 % de certitude ou plus l'équipe agit seule et l'écrit à son journal (la règle 10 d'Eve) ; en dessous, elle demande.</dd>
           <dt>Claude Code</dt><dd>Le programme où vit chaque membre de l'équipe : une session par membre, chacune dans sa fenêtre.</dd>
           <dt>cmd (l'invite de commandes)</dt><dd>La fenêtre où se tapent les commandes ; elle s'ouvre dans un dossier en tapant <kbd>cmd</kbd> dans la barre d'adresse de l'Explorateur.</dd>
           <dt>Compte Claude</dt><dd>L'abonnement de la personne, auquel Claude Code se connecte au premier lancement.</dd>
+          <dt>Connecteur MCP</dt><dd>Le serveur MCP qu'une application en ligne offre à Claude Code. Celui de Constructo AI, le serveur <code>constructo-ai</code>, à l'adresse de la page « Configuration › MCP » de l'ERP, n'est pas dans <code>.mcp.json</code> : le lanceur d'Eve le donne à sa seule séance, quand le profil l'active ; la personne s'y connecte par <code>/mcp</code>.</dd>
+          <dt><a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a></dt><dd>Facultatif : l'ERP de construction (<code>app.constructoai.ca</code>) que l'entreprise peut brancher, par son connecteur MCP. Eve seule s'en sert, à la demande, en lecture et en écriture, sous les règles de l'équipe ; la connexion se fait sur chaque poste où elle s'en sert.</dd>
           <dt>Dossier partagé (<code>&lt;Partage&gt;</code>)</dt><dd>Le dossier de l'entreprise que OneDrive synchronise sur chaque poste : <code>Equipe_IA</code>, <code>Dossier Clients</code>, <code>Scan</code>, <code>Inventaire</code>, <code>Logo</code>.</dd>
           <dt><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a></dt><dd>Facultatif : le logiciel de gestion où l'entreprise peut tenir sa base — le calendrier, la comptabilité, les soumissions, les demandes de prix, les extras, le suivi des clients — et y brancher l'équipe, par le jeton d'Eve.</dd>
+          <dt>ERP</dt><dd>Un logiciel de gestion d'entreprise (de l'anglais <i lang="en">Enterprise Resource Planning</i>). Constructo AI en est un, pour la construction.</dd>
           <dt>Fichier vivant</dt><dd>Un document que l'équipe tient à jour (un registre, un carnet, un suivi) ; il arrive vide avec la trousse.</dd>
           <dt>Fil</dt><dd>Les messages entre les membres de l'équipe, et entre les postes (<code>scripts\fil.py</code>).</dd>
           <dt>GCR</dt><dd>La Garantie de construction résidentielle.</dd>
@@ -2625,7 +2803,7 @@ Il s'ouvre dans le navigateur. Garder cette fenêtre ouverte tant qu'on s'en ser
           <dt>RBQ</dt><dd>La Régie du bâtiment du Québec, qui délivre la licence d'entrepreneur.</dd>
           <dt>Répondant</dt><dd>La personne qui répond de l'équipe IA dans l'entreprise : elle installe, ou fait installer, et décide de ce qui touche l'équipe.</dd>
           <dt>Serveur local</dt><dd>Facultatif : l'ordinateur où l'équipe reste ouverte toute la journée, avec son réveil et sa reprise.</dd>
-          <dt>Serveur MCP</dt><dd>Le pont qui donne à Eve l'accès direct à la base du logiciel, avec son jeton ; déclaré dans <code>.mcp.json</code>.</dd>
+          <dt>Serveur MCP</dt><dd>Le pont qui donne à Eve l'accès direct à une base : celui d'Entrepreneur Général, avec son jeton ; celui de Constructo AI, son connecteur, après la connexion par <code>/mcp</code>. Le premier est déclaré dans <code>.mcp.json</code> ; le second, le lanceur d'Eve le donne à sa seule séance.</dd>
           <dt>Session Windows</dt><dd>Le nom de l'utilisateur ouvert sur l'ordinateur : <code>echo %USERNAME%</code>.</dd>
           <dt>Sessions de base, sur demande</dt><dd>Eve, Clara, Jessica, Mathieu et Éric s'ouvrent avec l'équipe du poste ; Paul, Hélène et Gabriel, sur demande.</dd>
           <dt>Tâche planifiée</dt><dd>Une commande que Windows lance à une heure, ou à l'ouverture de la session (<code>schtasks</code>) : le réveil, la reprise.</dd>

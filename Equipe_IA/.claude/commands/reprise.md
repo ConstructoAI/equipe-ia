@@ -6,7 +6,7 @@ description: Reprendre le travail après un démarrage du Serveur local — Eve 
 > nom, ses personnes et ses postes se lisent dans `profil_entreprise.json`, et nulle part ailleurs.
 
 > ⚠️ **Cette commande est celle d'Eve (l'Adjointe), au Serveur local seulement**, dont le dossier de travail est
-> `Equipe_IA` lui-même. Ailleurs, ou dans un sous-dossier (Clara, Dessinateur, Ingenieur, Metreur, Eric…) : ne rien faire, et le dire.
+> `Equipe_IA` lui-même. Ailleurs, ou dans un sous-dossier (Clara, Dessinateur, Ingenieur, Estimateur, Eric…) : ne rien faire, et le dire.
 
 À chaque démarrage du Serveur local, la séance d'Eve se rouvre seule, et c'est elle qui rouvre celles qui
 travaillaient. `scripts/reprise_equipe.py` a lu le journal de Windows (quand la session s'est fermée et rouverte, et

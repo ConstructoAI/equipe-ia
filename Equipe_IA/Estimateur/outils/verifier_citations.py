@@ -7,7 +7,8 @@ outil la fait respecter.
 
 Ce qu'il fait, en lecture seule :
   1. chaque « citation » de quatre mots ou plus est cherchée mot pour mot dans les fichiers communs (le fil de tous les
-     postes, qui_fait_quoi.md, parcours_client.md, le savoir du Métreur, ses consignes) et dans ceux donnés en plus ;
+     postes, qui_fait_quoi.md, parcours_client.md, le savoir de l'Estimateur, ses consignes) et dans ceux donnés en
+     plus ;
      « […] » et « … » coupent une citation en morceaux, chacun cherché ; introuvable = à relire. Les lignes du fil de
      celui qui écrit ne comptent pas : une phrase retrouvée chez lui ne prouve rien ;
   2. chaque relais cité (le préfixe d'un poste, deux lettres fixées au profil de l'entreprise, puis son numéro : « AB123 »)
@@ -16,11 +17,11 @@ Ce qu'il fait, en lecture seule :
      relire.
 Il ne dit pas si une citation est bien comprise : il dit seulement qu'elle existe, et où.
 
-Usage : python -I -B -X utf8 outils/verifier_citations.py <fichier du texte> [autre source …] [--moi metreur]
-  --moi : le nom au fil de celui qui écrit (metreur, clara, eric, adjointe…) ; ses propres lignes ne prouvent pas ce
+Usage : python -I -B -X utf8 outils/verifier_citations.py <fichier du texte> [autre source …] [--moi estimateur]
+  --moi : le nom au fil de celui qui écrit (estimateur, clara, eric, adjointe…) ; ses propres lignes ne prouvent pas ce
           qu'il cite
 Code de sortie : 0, tout est retrouvé ; 3, au moins une chose introuvable. fil_passer.py l'appelle avant chaque envoi.
-Les fichiers se trouvent depuis l'emplacement de ce fichier (Equipe_IA\Metreur\outils → Equipe_IA), jamais d'après le
+Les fichiers se trouvent depuis l'emplacement de ce fichier (Equipe_IA\Estimateur\outils → Equipe_IA), jamais d'après le
 dossier courant.
 """
 import re
@@ -30,8 +31,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 RACINE = Path(__file__).resolve().parent.parent.parent          # Equipe_IA
 CLARA = RACINE / "Clara"
-SOURCES = [CLARA / "qui_fait_quoi.md", CLARA / "parcours_client.md", CLARA / "SAVOIR_METREUR.md",
-           RACINE / "Metreur" / "CLAUDE.md"]
+SOURCES = [CLARA / "qui_fait_quoi.md", CLARA / "parcours_client.md", CLARA / "SAVOIR_ESTIMATEUR.md",
+           RACINE / "Estimateur" / "CLAUDE.md"]
 
 
 def prefixes():
@@ -53,11 +54,25 @@ def norme(t):
     return t.replace("( ", "(").replace(" )", ")")
 
 
-def sans_mes_lignes(nom, t, moi):
-    """Le fil sans les relais de celui qui écrit (« metreur → … ») : ils ne peuvent pas prouver ce qu'il cite."""
+def mes_noms(moi):
+    """Le nom au fil de celui qui écrit, et ses anciens noms (entreprise.ANCIENS_NOMS) : ses lignes d'avant aussi sont
+    les siennes. Si entreprise.py ne s'importe pas, son nom seul."""
+    try:
+        if str(RACINE / "scripts") not in sys.path:
+            sys.path.insert(0, str(RACINE / "scripts"))
+        import entreprise  # noqa: E402 (le profil seulement : aucun jeton)
+        moi = entreprise.nom_actuel(moi)
+        return {moi} | {a for a, n in entreprise.ANCIENS_NOMS.items() if n == moi}
+    except Exception:
+        return {moi}
+
+
+def sans_mes_lignes(nom, t, noms):
+    """Le fil sans les relais de celui qui écrit (« estimateur → … » ; noms : mes_noms) : ils ne peuvent pas prouver ce
+    qu'il cite."""
     if not nom.endswith(".log"):
         return t
-    return "\n".join(ln for ln in t.splitlines() if "| %s → " % moi not in ln)
+    return "\n".join(ln for ln in t.splitlines() if not any("| %s → " % n in ln for n in noms))
 
 
 def morceaux(citation):
@@ -70,12 +85,13 @@ def morceaux(citation):
     return out
 
 
-def verifier(texte, autres=(), moi="metreur"):
+def verifier(texte, autres=(), moi="estimateur"):
     textes = {}
     for f in SOURCES + [Path(a) for a in autres] + sorted(CLARA.glob("fil_du_parcours_*.log")):
         if f.exists():
             textes[f.name] = f.read_text(encoding="utf-8", errors="replace")
-    normes = {n: norme(sans_mes_lignes(n, t, moi)) for n, t in textes.items()}
+    noms = mes_noms(moi)
+    normes = {n: norme(sans_mes_lignes(n, t, noms)) for n, t in textes.items()}
     absents = []
     for c in re.findall(r"«\s*(.+?)\s*»", texte, flags=re.S):
         for m in morceaux(c):
@@ -106,7 +122,7 @@ def verifier(texte, autres=(), moi="metreur"):
 
 
 if __name__ == "__main__":
-    args, moi = sys.argv[1:], "metreur"
+    args, moi = sys.argv[1:], "estimateur"
     if "--moi" in args:
         i = args.index("--moi")
         moi = args[i + 1]

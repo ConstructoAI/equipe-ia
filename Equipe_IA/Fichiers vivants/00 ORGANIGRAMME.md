@@ -31,7 +31,8 @@ Equipe_IA\Fichiers vivants\              les fichiers vivants de l'entreprise (n
 ├─ Base de données\
 │  ├─ Carte de la base.md                LA CARTE de la base : modules, tables, routes, gestes, pièges — à lire au démarrage
 │  ├─ Recettes au jeton.md               le code qui parle au logiciel au jeton d'Eve, une recette par geste
-│  └─ Le calendrier.md                   le calendrier en ligne : la page, les données, le geste
+│  ├─ Le calendrier.md                   le calendrier en ligne : la page, les données, le geste
+│  └─ Constructo AI.md                   l'ERP Constructo AI, s'il est branché : le connecteur d'Eve, le dépannage
 ├─ Soumissions\
 │  ├─ Soumissions dans la base.md        le mode d'emploi des soumissions client ; la liste des soumissions
 │  └─ Demandes de prix et fournisseurs.md   le carnet, les soumissions, le CRM, les demandes de prix
@@ -53,14 +54,14 @@ Equipe_IA\Clara\                         les fichiers de l'équipe IA
 ├─ besoins_base_EG.md                    les besoins, refus et erreurs du logiciel, pour son soutien
 ├─ projets_suivis.txt                    les projets que surveille la Clara du poste qui mène
 ├─ SAVOIR_DESSINATRICE.md                le savoir de Jessica
-├─ SAVOIR_METREUR.md                     le savoir de Mathieu
+├─ SAVOIR_ESTIMATEUR.md                  le savoir de Mathieu
 ├─ journal_autonomie_<clé du poste>.md   les gestes faits seules, un journal par poste
 ├─ fil_du_parcours_<clé du poste>.log    les relais entre les sessions, un journal par poste
 └─ fil_du_parcours.md                    le tableau du fil : l'en-cours, et ce qui attend le Répondant
 
 Equipe_IA\Dessinateur\                   la trousse de Jessica ; son atelier, C:\Dev\Dessinateur, est propre à chaque poste
 Equipe_IA\Ingenieur\                     les consignes, le fichier vivant et les notes de Paul
-Equipe_IA\Metreur\                       les consignes, les agents et les outils de Mathieu ; son atelier, C:\Dev\Metres, est
+Equipe_IA\Estimateur\                    les consignes, les agents et les outils de Mathieu ; son atelier, C:\Dev\Metres, est
                                          propre à chaque poste
 Equipe_IA\Eric\                          les consignes d'Éric ; Comptabilité.md : la comptabilité, le Scan, l'Inventaire
 Equipe_IA\Avocat\, Notaire\              ceux d'Hélène et de Gabriel (sur demande)
@@ -114,7 +115,7 @@ passent leurs corrections au fil, Eve à Eve (règle 2).
 | `Courriels\Courriels <Prénom>.md` | `journal.py courriels --ecrire`, **sur le poste dont c'est la boîte par défaut, et sur lui seul** ; ne rien écrire dans ses tableaux | à `/matin`, à `/quitte`, et toutes les heures de 7 h à 18 h par la veille du poste (`releve_horaire`). Il reprend à la dernière journée consignée, 14 jours au plus : un poste resté éteint rattrape ses journées |
 | `Comptabilité\LISEZ-MOI.md`, `Comptabilité\Comptabilité dans la base.md` | l'Éric du poste qui mène, à la main, sans montant | à chaque changement du module |
 | `Base de données\Carte de la base.md` | l'Eve du poste qui mène, seule, à la main ; une requête la vérifie (§ 10 de la carte) ; ailleurs, un changement de la base lui va au fil | à lire au démarrage ; à corriger dès qu'une table, une route ou une règle change |
-| `Base de données\Recettes au jeton.md`, `Base de données\Le calendrier.md` | l'Eve du poste qui mène, à la main | à chaque recette ou geste ajouté ou corrigé |
+| `Base de données\Recettes au jeton.md`, `Base de données\Le calendrier.md`, `Base de données\Constructo AI.md` | l'Eve du poste qui mène, à la main | à chaque recette ou geste ajouté ou corrigé |
 | `Soumissions\Soumissions dans la base.md` | le mode d'emploi : l'Eve du poste qui mène, à la main ; la liste des soumissions, sans montant, entre ses balises : `soumission_base.py vivant --ecrire`, et le script de lui-même après chacune de ses écritures | à chaque soumission créée ou mise à jour |
 | `Soumissions\Demandes de prix et fournisseurs.md` | l'Eve du poste qui mène, à la main | à chaque changement du carnet, des demandes ou du CRM |
 | `CRM\CRM dans la base.md` | l'Eve du poste qui mène, à la main, sans montant ni donnée de client | à chaque changement du CRM |
@@ -130,7 +131,7 @@ passent leurs corrections au fil, Eve à Eve (règle 2).
 | `consignes.md` | la Clara du poste qui mène le tient ; une consigne neuve y entre le jour même, en ajout, par l'Eve du poste qui mène ; une consigne remplacée se barre, rien ne s'efface | à chaque consigne d'une personne ; relu avant tout ce qui va à un fournisseur, avant une soumission et un métré |
 | `besoins_base_EG.md` | la Clara du poste qui mène ; les autres sessions, Eve comprise, lui passent les leurs (d'un autre poste, au fil, Eve à Eve) ; Eve les passe au Répondant, qui les signale au soutien d'Entrepreneur Général ; aucune donnée de client | à chaque besoin, refus ou erreur du logiciel |
 | `projets_suivis.txt` | la Clara du poste qui mène ; ailleurs, les projets suivis passent en arguments de son outil de surveillance | quand elle prend ou passe un dossier |
-| `SAVOIR_DESSINATRICE.md` · `SAVOIR_METREUR.md` | la Jessica · le Mathieu du poste qui mène ; les autres leur envoient leurs leçons au fil, par les Eve | à chaque leçon |
+| `SAVOIR_DESSINATRICE.md` · `SAVOIR_ESTIMATEUR.md` | la Jessica · le Mathieu du poste qui mène ; les autres leur envoient leurs leçons au fil, par les Eve | à chaque leçon |
 | `journal_autonomie_<clé du poste>.md` | chaque session du poste, en ajout seulement, par `journal_ajout.py` ; l'Eve du poste le crée | à chaque geste fait seule, à chaque courriel envoyé et à chaque geste hors de portée préparé : quand, qui, projet, geste, source vérifiée, pourcentage |
 | `fil_du_parcours_<clé du poste>.log` | `fil.py`, en ajout seul, chaque poste le sien ; jamais à la main | à chaque relais |
 | `fil_du_parcours.md` | `fil.py`, au poste qui mène ; jamais à la main | à chaque relais |
@@ -180,7 +181,7 @@ de jeton) n'a pas cette section ; l'équipe tient alors les courriels, le journa
 | Comptabilité (`/comptabilite/`) | les factures reçues ; à part, les factures clients (les revenus) ; la Facturation ; les Extras ; le tableau de bord | Éric, le seul écrivain des factures (il classe et inscrit les factures reçues : `compta_base.py` ; `revenus_base.py`) et des Extras ; « vérifié », la Comptabilité, à la main ; l'émission d'une facture client, une personne |
 | Q&R et CRM (`/qr/`) | les questionnaires des clients, le CRM (Ventes et Projets), les tâches de « Ma journée », le Tableau de bord, ses urgences et leurs commentaires, son Bilan de la journée, le panneau « Eve » | Eve : les cartes du CRM, et seule les tâches des personnes ; une écrivaine par carte du Tableau de bord (`qui_fait_quoi.md`) ; le Bilan de chaque poste, son Eve, en fin de journée (`/fin`, `/quitte`) ; le panneau, l'Eve du poste de la personne (`conversation.py`) |
 | Documents (`/documents/` ; les pages `/plans/` et `/photos/`) | ce que voit l'équipe de chantier : le plan à jour pour la construction, les détails techniques, les fiches de pose, le permis ; les liens de dépôt des professionnels | Eve (`documents_base.py`, `depots_base.py`), sur le plan de référence que Clara désigne ; la dernière révision seule ; jamais un prix ni un plan « pour approbation » |
-| Métré (`/metre/`) | les métrés | Mathieu ; l'import, l'Eve de son poste, au jeton, par son outil (`Metreur\outils\envoyer_metre_eg.py`) |
+| Métré (`/metre/`) | les métrés | Mathieu ; l'import, l'Eve de son poste, au jeton, par son outil (`Estimateur\outils\envoyer_metre_eg.py`) |
 | Pièces (liées aux fiches) | la copie des pièces des demandes de prix et des factures | les `--ecrire` de `demandes_base.py` et de `compta_base.py` ; `pieces` |
 | Questions entre postes (tables `adj_messages`, `adj_pieces`) | les questions d'un poste à un autre, et leurs réponses | `entre_postes.py` seulement (règle 9 du `CLAUDE.md`) |
 

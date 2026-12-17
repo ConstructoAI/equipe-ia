@@ -8,7 +8,8 @@
 > message à Eve.
 
 **Le signe** : Eve ne répond plus au panneau (ou dans sa fenêtre, sans le logiciel) depuis 15 minutes, les courriels
-ne se rangent plus, un message s'affiche à l'écran du poste, ou EG ne s'ouvre plus (le point 7).
+ne se rangent plus, un message s'affiche à l'écran du poste, EG ne s'ouvre plus (le point 7), ou Eve dit que
+Constructo AI demande de se reconnecter (le point 9).
 
 **L'ordre, toujours le même** : 1) regarder l'écran du poste ; 2) faire le cas qui correspond, plus bas ; 3) l'écrire à
 Eve au panneau, ou dans sa fenêtre (« Windows a redémarré », « j'ai changé de compte »…) ; 4) si rien ne repart en 15
@@ -75,7 +76,18 @@ Une fenêtre noire de l'équipe s'arrête sur une question de Claude Code (« Do
 numérotés) et attend.
 - C'est normal tant que l'autonomie n'est pas activée : lire la question ; si le geste est attendu, répondre oui
   (« Yes ») ; sinon, non (« No »), et le dire à Eve.
+- Si la question nomme le serveur « entrepreneur-general » (au démarrage d'Eve) : choisir « Use this MCP server ».
 - Si cela revient à chaque geste et dérange : l'autonomie se décide avec le Répondant ; ne rien changer soi-même.
+
+## 9. Constructo AI demande de se reconnecter
+
+Eve écrit que Constructo AI (l'ERP) demande de se reconnecter, ou qu'elle n'y a plus accès.
+- Dans la fenêtre d'Eve, taper `/mcp`, choisir `constructo-ai`, puis « Authenticate ».
+- Le navigateur ouvre la page de Constructo AI : y entrer soi-même le courriel et le mot de passe de l'entreprise (les
+  mêmes que pour l'ERP), jamais dans un message à Eve. De retour dans la fenêtre d'Eve, lui écrire « reconnecté ».
+- Si `constructo-ai` n'est pas dans la liste de `/mcp` : fermer cette fenêtre d'Eve, puis la rouvrir par le raccourci
+  « Eve » du Bureau (pas autrement) ; s'il manque encore, appeler le Répondant.
+- Si la page refuse encore après un deuxième essai : ne plus réessayer ; appeler le Répondant.
 
 **Qui appeler** : le Répondant, à son numéro habituel (au profil de l'entreprise), pour tout ce qui ne repart pas en
 15 minutes.

@@ -129,7 +129,7 @@ FIXES = {
 DRAIN = dict(nom_couleur="gris moyen", trait=(128, 128, 128), aplat=None, aire="contour", ligne="tirets_epais",
              note="gris moyen, à tirets épais")
 
-# Le gypse, la légende PAR SORTE (SAVOIR_METREUR, § 3, « Les couleurs ») : chaque
+# Le gypse, la légende PAR SORTE (SAVOIR_ESTIMATEUR, § 3, « Les couleurs ») : chaque
 # sorte a ses nuances, pour que deux calques de gypse d'une même feuille ne se confondent pas.
 SORTES = {
     "murs": dict(nom="murs extérieurs, une face", desc="bleu, trait simple", ligne="trait",

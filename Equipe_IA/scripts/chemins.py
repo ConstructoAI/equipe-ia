@@ -5,7 +5,7 @@ Tout part de l'emplacement de ce fichier : aucun lecteur ni chemin de poste n'es
 les postes.
 
     <Partage>\\                    le dossier partagé de l'entreprise (OneDrive ou SharePoint)
-        Equipe_IA\\                la trousse : Eve à la racine ; dessous, Clara, Metreur, Dessinateur, Eric,
+        Equipe_IA\\                la trousse : Eve à la racine ; dessous, Clara, Estimateur, Dessinateur, Eric,
                                    Ingenieur, Avocat, Notaire, Fichiers vivants, GCR - Fiches techniques, modeles,
                                    scripts
         Dossier Clients\\          un dossier par chantier
@@ -35,7 +35,7 @@ def _dossiers_des_membres():
         import entreprise
         return tuple(m["dossier"] for m in entreprise.MEMBRES.values() if m.get("dossier"))
     except Exception:  # un entreprise.py illisible ne fait jamais tomber chemins.py
-        return ("Clara", "Metreur", "Dessinateur", "Eric", "Ingenieur", "Avocat", "Notaire")
+        return ("Clara", "Estimateur", "Dessinateur", "Eric", "Ingenieur", "Avocat", "Notaire")
 
 
 # Les dossiers de l'équipe, sous Equipe_IA.

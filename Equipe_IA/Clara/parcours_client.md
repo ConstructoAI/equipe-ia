@@ -22,7 +22,7 @@ possible : un parcours fluide du début à la fin, simple, où chacune sait exac
 | Clara, la chargée de projet | `Equipe_IA\Chargé de projet.bat` | `clara` | le projet : le plan, le fichier vivant, la soumission client, les demandes de prix, l'échéancier, le côté technique des extras, les jalons de facturation ; elle coordonne Jessica, Paul et Mathieu |
 | Jessica, la Dessinatrice | `Equipe_IA\Dessinateur\_Jessica.bat` | `dessinateur` | les plans de l'entreprise, préliminaires, « AUCUN SCEAU » : pour un client sans plan (avant le métré), ou sur une demande du Répondant, du Dirigeant ou du Responsable de chantier ; jamais un prix, jamais le plan d'un professionnel modifié |
 | Paul, l'Ingénieur (sur demande) | `Equipe_IA\Ingenieur\Ingenieur.bat` | `ingenieur` | la structure : avant un plan (la faisabilité) et avant un métré (les membrures) ; aucun sceau |
-| Mathieu, l'Estimateur | `Equipe_IA\Metreur\Metreur.bat` | `metreur` | le métré (les quantités) et les heures suggérées, du plan de référence à la livraison ; jamais un prix |
+| Mathieu, l'Estimateur | `Equipe_IA\Estimateur\Estimateur.bat` | `estimateur` | le métré (les quantités) et les heures suggérées, du plan de référence à la livraison ; jamais un prix |
 | Éric, le comptable des projets | `Equipe_IA\Eric\Eric.bat` | `eric` | les comptes des projets : les factures reçues (le seul écrivain), les factures clients, les extras contre le contrat, les écarts soumission / facture ; la Comptabilité décide |
 | Hélène, l'Avocate (sur demande) | `Equipe_IA\Avocat\Avocat.bat` | `avocat` | l'information juridique : le contrat, une réclamation, l'hypothèque légale, un litige ; jamais un avis d'avocat |
 | Gabriel, le Notaire (sur demande) | `Equipe_IA\Notaire\Notaire.bat` | `notaire` | l'information notariale : le terrain, l'acte, la servitude, la quittance ; jamais un acte |
@@ -73,7 +73,7 @@ Le script est à Eve : `Equipe_IA\scripts\fil.py`.
 | `fil_du_parcours.md` (au même endroit) | Le tableau, refait par le script du poste qui mène : ce qui attend le Répondant, ce qui est en cours, ce qui s'est fait sur sept jours |
 | `fil.py` | `passer --de … --a … --projet NNN --etape N --texte "…"` (`--info` pour une annonce, un vote, une réponse, une passation) · `prendre N --par …` · `bloquer N --par … --texte "attend …"` · `fait N --par … --texte "…"` · `annuler N --par …` · `voir --pour …` · `suivre --pour …` |
 
-- Les noms sont fixes : `adjointe`, `clara`, `dessinateur`, `ingenieur`, `metreur`, `eric`, `avocat`, `notaire`,
+- Les noms sont fixes : `adjointe`, `clara`, `dessinateur`, `ingenieur`, `estimateur`, `eric`, `avocat`, `notaire`,
   `repondant`, `toutes`. Rien ne s'écrit au fil à la main.
 - Chaque relais d'une étape à l'autre passe par le fil ; un point d'arrêt (sous 85 %, ou hors de portée) va à
   `repondant`. Une étape hors des onze (la garantie, une question juridique hors du parcours) : `--etape —`.
@@ -168,7 +168,7 @@ Le détail : `qui_fait_quoi.md`, § 4, la seule source. L'essentiel, pour le par
 - **Clara fait** : le fichier vivant (les trois lectures) ; le plan de référence désigné (le plan d'architecture « pour
   construction », sa dernière révision, la mention « pour approbation » vérifiée ; jamais l'implantation).
 - **Éric** : le module Extras du projet, monté dès la création (étape 9).
-- **Le relais** : de Clara à Mathieu, au fil (`passer --a metreur --etape 3` ; au Mathieu d'un autre poste, par les deux
+- **Le relais** : de Clara à Mathieu, au fil (`passer --a estimateur --etape 3` ; au Mathieu d'un autre poste, par les deux
   Eve), une fois le plan de référence désigné, les demandes aux corps de métier préparées (l'étape 4 : elles partent sur
   le plan) et la consultation à trois faite (Clara, Paul, Mathieu ; Paul, s'il est ouvert) : le projet, le plan de
   référence (chemin court et sha256), le mandat, le document du Métré (son numéro, ou « à créer »). Mathieu ne part
@@ -193,7 +193,7 @@ Le détail : `qui_fait_quoi.md`, § 4, la seule source. L'essentiel, pour le par
   jamais sur le plan seul.
 - **Déclencheur** : le relais de Clara, puis le oui du Répondant à ce métré (chaque métré, neuf ou révisé, un par un,
   quand tout est final ; ses priorités, la limite d'usage du compte permise). Mathieu annonce le métré (une seule session
-  par projet) ; si sa séance est fermée, Clara le mène par son profil `metreur`. Un plan « pour approbation » ne se métre
+  par projet) ; si sa séance est fermée, Clara le mène par son profil `estimateur`. Un plan « pour approbation » ne se mètre
   jamais. Plusieurs zones demandent la question de portée (règle 1 du profil) : posée au client, c'est un courriel, en
   brouillon, que la personne de la boîte envoie.
 - **Le bon plan** : le plan de référence que Clara désigne, le même au Métré d'Entrepreneur Général ; Mathieu le nomme en
@@ -211,9 +211,9 @@ Le détail : `qui_fait_quoi.md`, § 4, la seule source. L'essentiel, pour le par
 - **Le métré** : les relevés, le métré, le gel et l'échange ; avant chaque gel, du dessin vers le métré, chaque cloison,
   chaque ouverture et chaque texte du plan retrouvés ; la contre-vérification, puis l'audit des zéros ; la comparaison
   avec un métré déjà dans la base, s'il en existe un ; les corrections. Le savoir (le toit, les pignons, le gypse…) :
-  `SAVOIR_METREUR.md`.
+  `SAVOIR_ESTIMATEUR.md`.
 - **La livraison** : chaque fichier vérifié par Mathieu avant de la porter (le PDF, chaque page au rendu), déposée à
-  `Equipe_IA\Metreur\_Livraisons\NNN\vN - AAAA-MM-JJ\` (aucun prix, les empreintes au relais), et le relais à Clara :
+  `Equipe_IA\Estimateur\_Livraisons\NNN\vN - AAAA-MM-JJ\` (aucun prix, les empreintes au relais), et le relais à Clara :
   les chemins, les points à valider, les écarts du plan, les postes à la main qui demandent un devis (les fermes, les
   poutres d'ingénierie « par fabricant », les pieux ; une colonne ou une poutre que le fournisseur calcule ou ajoute est à
   sa fourniture), les quantités par métier, les heures suggérées. Aucune ligne sans quantité : une ligne que Mathieu ne
@@ -221,7 +221,7 @@ Le détail : `qui_fait_quoi.md`, § 4, la seule source. L'essentiel, pour le par
 - **Avec chaque métré, sa certitude et ses contraintes** : un pourcentage en tout, et par partie (les quantités mesurées,
   le bordereau, les heures suggérées), et les contraintes rencontrées (le plan, ses écarts, l'outil) ; au fil
   « → toutes », et au Répondant par Eve ; au `LISEZMOI` du métré. **Son rendu sur le plan, en PDF**, au même dossier, et
-  **chaque compte, en points sur le plan** (le détail : `SAVOIR_METREUR.md`).
+  **chaque compte, en points sur le plan** (le détail : `SAVOIR_ESTIMATEUR.md`).
 - **Puis le Répondant la vérifie** : Clara la relit ; Eve l'annonce au Répondant, chaque fichier ouvert ; rien n'en sort
   avant son « Vérifié » (ni la soumission, ni une demande de prix qui en dépend). Dès qu'il est fini, Mathieu dépose le
   métré au `03. Soumission Client\Metre\` (avant la signature, l'ancienne version aux « Anciennes versions - ne pas
@@ -233,7 +233,7 @@ Le détail : `qui_fait_quoi.md`, § 4, la seule source. L'essentiel, pour le par
   demande, le Répondant répond à Mathieu dans la séance, et un seul relevé de ses réponses arrive à Eve.
 - **L'import** : l'essai (`?essai=1`), qui n'écrit rien, puis le vrai import en une transaction dès que l'essai est
   conforme, par l'Eve du poste de Mathieu, sur son relais, avec l'outil d'envoi
-  (`Equipe_IA\Metreur\outils\envoyer_metre_eg.py` : l'essai toujours d'abord ; l'écriture avec `--importer`, après un
+  (`Equipe_IA\Estimateur\outils\envoyer_metre_eg.py` : l'essai toujours d'abord ; l'écriture avec `--importer`, après un
   essai conforme et `--certitude` 85 ou plus ; le remplacement avec `--remplacer` et `--avant`), marqué « à vérifier »
   jusqu'au « Vérifié » du Répondant (trois semaines sans lui : `qui_fait_quoi.md`, § 3, « Le métré »). Les refus : 409
   (un document pas vide, un autre PDF), 422 (un bordereau différent de l'attendu, avec le rapport), 503 (le Métré

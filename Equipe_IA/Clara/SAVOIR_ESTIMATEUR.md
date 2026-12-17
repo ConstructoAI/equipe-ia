@@ -1,15 +1,15 @@
 > Trousse Équipe IA — gracieuseté de Sylvain Leduc, Constructo AI.
 
-# Savoir vivant du Métreur — ce que chaque métré apprend au suivant
+# Savoir vivant de l'Estimateur — ce que chaque métré apprend au suivant
 
 > **Un seul écrivain** : le Mathieu du poste qui mène (le Serveur local ; sans lui, celui du poste du Répondant) ; s'il y
-> a deux séances du Métreur sur ce poste, la première, puis la seconde si elle se ferme. Les autres Mathieu, et Clara
+> a deux séances de l'Estimateur sur ce poste, la première, puis la seconde si elle se ferme. Les autres Mathieu, et Clara
 > pour un métré mené en secours, lui envoient leurs leçons au fil (le projet, la preuve), par les Eve : il les vérifie,
-> puis les verse. Les agents `metreur` le lisent EN ENTIER à chaque mission et n'y écrivent pas : ils rapportent « Ce que
+> puis les verse. Les agents `estimateur` le lisent EN ENTIER à chaque mission et n'y écrivent pas : ils rapportent « Ce que
 > ce métré m'a appris ».
 >
 > **Ce qu'il porte** : la méthode et les pièges du métré dans Entrepreneur Général. Il renvoie, sans les recopier, au § 3
-> et au § 4 de `qui_fait_quoi.md` (le partage et les règles communes), à `Metreur\CLAUDE.md` (les consignes de Mathieu)
+> et au § 4 de `qui_fait_quoi.md` (le partage et les règles communes), à `Estimateur\CLAUDE.md` (les consignes de Mathieu)
 > et au profil d'entrepreneur général (les formules abrégées, la Règle 5, la lecture des plans). Paul et Jessica y
 > renvoient aussi (la lecture des textes « AutoCAD SHX », § 4 ; ce qu'il faut au métré d'un plan de Jessica, § 4).
 >
@@ -37,7 +37,7 @@
 2. La contre-vérification et la comparaison donnent les écarts et leurs causes : contre un métré du même plan dans la
    base, une commande réelle (les quantités d'une facture, sans prix, qu'Éric passe), ou les corrections faites dans la
    page du Métré par le Répondant ou le Dirigeant (`corrections_eg.py`).
-3. Le Métreur verse ce qui est VÉRIFIÉ, en règle d'une ou deux phrases, à sa place : une règle (§ 2), une méthode (§ 3),
+3. L'Estimateur verse ce qui est VÉRIFIÉ, en règle d'une ou deux phrases, à sa place : une règle (§ 2), une méthode (§ 3),
    un piège (§ 5), un outil (§ 6). Le détail du métré va au § 7.
 4. Un savoir faux se corrige ou se retire, il ne s'empile pas ; une leçon d'agent se vérifie avant d'être versée.
 5. Les § 7 et § 8 montrent les progrès. La certitude doit monter d'un métré à l'autre ; une contrainte qui revient
@@ -78,7 +78,7 @@
   téléversés ensemble font plusieurs documents : le métré se fait sur celui du plan de référence, jamais sur
   l'implantation, et le LISEZMOI nomme lequel.
 - **Sans la page** : `POST /metre/api/metre/projects`, puis `…/projects/<id>/documents/upload` (multipart, la partie
-  « file ») : des écritures, par Eve, sur le relais du Métreur, à la règle des 85 %. Le téléversement : 50 Mo par défaut.
+  « file ») : des écritures, par Eve, sur le relais de l'Estimateur, à la règle des 85 %. Le téléversement : 50 Mo par défaut.
 - **Vide** : ni groupe, ni calque, ni mesure (les calibrations permises), avec son PDF, au sha256 du plan de référence ;
   `verifier_document_eg.py` le vérifie au départ, et `telecharger_document_eg.py` en copie le PDF à l'octet au dossier de
   travail. **Une nouvelle révision du plan demande un document neuf** : le remplacement garde le même plan.
@@ -98,14 +98,14 @@
   déduction devient un numéro, en texte ; une couleur à 8 chiffres perd sa transparence. La signature (16 chiffres
   hexadécimaux) change à chaque gel.
 - **Rien ne s'écrit appel par appel** : les mesures, les calques et les groupes passent par l'import ou le remplacement ;
-  un projet à part ou un PDF téléversé, par Eve, à la même règle. Le Métreur n'écrit rien en ligne : l'Eve du poste fait
-  l'essai et l'import sur son relais (`passer --de metreur --a adjointe --projet NNN --etape 3 --texte "…"`), par
+  un projet à part ou un PDF téléversé, par Eve, à la même règle. L'Estimateur n'écrit rien en ligne : l'Eve du poste fait
+  l'essai et l'import sur son relais (`passer --de estimateur --a adjointe --projet NNN --etape 3 --texte "…"`), par
   `envoyer_metre_eg.py` (§ 6).
 - **L'essai, toujours d'abord, et à chaque gel** : il n'écrit rien, se refait à volonté sur le même document vide, et
   trouve ce que le contrôle local ne voit pas ; son rapport s'archive à côté de l'échange.
 - **Le premier import ne se fait qu'une fois** (409 dès que le document a des mesures) : tout se corrige avant, même le
   mineur ; les versions suivantes passent par le remplacement. Il suit la règle des 85 % : un essai conforme, la
-  contre-vérification faite et reprise, le jugement du Métreur et d'Eve ; sous 85 %, au Répondant par Eve.
+  contre-vérification faite et reprise, le jugement de l'Estimateur et d'Eve ; sous 85 %, au Répondant par Eve.
 - **La marque « à vérifier »** : le métré s'importe avant la vérification du Répondant, marqué « à vérifier » (au Métré et
   au relais). Elle se lève par « Vérifié », dans la page, par une personne seulement (le Répondant ; absent, la personne
   du rôle), jamais au jeton. Avant, rien n'en sort : ni le versement dans la soumission, ni une demande de prix qui en
@@ -153,7 +153,7 @@ d'Entrepreneur Général.
   liste de Mathieu, sans prix (les gardés à 0 avec leur raison, les corrections à la commande), relue contre le
   nettoyage de Clara, ligne par ligne.
 - ◐ Les colonnes des Projets du CRM : chaque section (3.xx, et les 10.xx de la M.O. des finitions intérieures) y trouve sa
-  colonne par son préfixe ; le Métreur tient cette table ici, à chaque nouveau gabarit, chaque groupe une fois.
+  colonne par son préfixe ; l'Estimateur tient cette table ici, à chaque nouveau gabarit, chaque groupe une fois.
 
 ## 2. Les règles de tous les métrés
 
@@ -170,7 +170,7 @@ d'Entrepreneur Général.
 - **Les calques « par hauteur »** portent la hauteur DU PROJET, la recette et le numéro inchangés. **Les copies locales**
   d'un calque (une pente, une hauteur, un 2e élément) ont leur raison écrite et n'arrivent en ligne que par l'import.
 - **Le NNN** est celui de la soumission, donné par la base ; le dossier de travail et le projet du Métré le reprennent.
-- **TOUJOURS le point** (`Metreur\CLAUDE.md`) : à chaque gel, on relit les saisies de compte (`nb_…`) ; celles qui ont une
+- **TOUJOURS le point** (`Estimateur\CLAUDE.md`) : à chaque gel, on relit les saisies de compte (`nb_…`) ; celles qui ont une
   place au plan passent en points, et leur saisie se retire, puisqu'une saisie, même à 0, l'emporte sur les points
   (§ 5). Seules les quantités sans place au plan restent saisies (les forfaits).
 - **À l'aveugle** jusqu'à notre DERNIER gel et son import : une reprise peut encore changer le métré.
@@ -289,7 +289,7 @@ d'Entrepreneur Général.
   suivent, une ligne de recette contraire retirée à la main et dite.
 
 ### Le remplacement, le partiel, la livraison
-- **Le remplacement à chaque version** (la marche : `Metreur\CLAUDE.md`) : rien de touché dans la page, on remplace ; une
+- **Le remplacement à chaque version** (la marche : `Estimateur\CLAUDE.md`) : rien de touché dans la page, on remplace ; une
   mesure seulement rééchelonnée, on la force sur décision d'équipe ; une vraie correction, on ne remplace pas, on en tire
   la leçon, et le Répondant tranche (sur son oui écrit, `--corrigees`, § 1). ◐ Une « reproduite » (un ajout de la page
   que la nouvelle version reprend à l'identique : le calque, l'étiquette, le type, la page, les points) se force sur
@@ -301,8 +301,8 @@ d'Entrepreneur Général.
   s'additionner (la pierre d'un drain et celle des dalles) ou se remplacer (un drain partiel qui reprend celui du
   principal), et une somme ne les distingue pas. Son LISEZMOI dit donc s'il AJOUTE ou s'il REMPLACE un calque du
   principal, et lequel ◐.
-- **La livraison** : `Metreur\CLAUDE.md`, « Un métré », point 6, et § 3, « La livraison ».
-- **Une nouvelle révision d'un plan : la part du Métreur à la revue d'impact, le jour même** (`qui_fait_quoi.md`, § 3,
+- **La livraison** : `Estimateur\CLAUDE.md`, « Un métré », point 6, et § 3, « La livraison ».
+- **Une nouvelle révision d'un plan : la part de l'Estimateur à la revue d'impact, le jour même** (`qui_fait_quoi.md`, § 3,
   « Les plans ») : la nouvelle révision (son nom, son sha256) contre le plan du dernier métré, feuille par feuille ; pour
   chaque feuille qui change, les calques et les lignes du bordereau qu'elle alimente, chacun « bouge » (de quoi, la cote
   citée) ou « ne bouge pas » ; ce qui bouge sur une commande faite ou une demande de prix partie, en premier ; « rien »
@@ -310,7 +310,7 @@ d'Entrepreneur Général.
   et, pour un .dwg, `diff_dxf.py` et `traces_contre_dessin.py` (§ 6). Après l'outil, la liste des changements de la
   révision se relit sur chaque feuille : une zone changée peut lui échapper.
 
-### Les heures suggérées (en plus de `Metreur\CLAUDE.md`)
+### Les heures suggérées (en plus de `Estimateur\CLAUDE.md`)
 - Les lignes en heures des recettes (« Temps de pose ») sortent du bordereau vers elles. Un ratio du profil se donne en
   fourchette quand il en est une ; un ratio à l'unité ambiguë va « à valider ».
 - Le contrôle d'ensemble du profil (la charpente au pied carré habitable) se compare au détail : s'ils ne se recoupent
@@ -361,7 +361,7 @@ reference\           la copie du plan de référence et son sha256, sans aucun s
 gabarit\             le gabarit et le catalogue lus en ligne
 releve_ext\ releve_int\   les relevés et leurs outils\ (releve\ pour un seul métier)
 feuilles\            les feuilles d'un plan .dwg, en points du PDF (preparer_dwg.py)
-metre\               le métré, moteur_metre.py, outils\, gel_vN\, rendus\, ETAT.txt, NOTES_METREUR.md
+metre\               le métré, moteur_metre.py, outils\, gel_vN\, rendus\, ETAT.txt, NOTES_ESTIMATEUR.md
 verification\vN\     la copie d'un gel pour la contre-vérification, sans le carnet
 comparaison\         la comparaison avec la base, après l'import
 import\              les rapports de l'import (les prix du catalogue : jamais livrés)
@@ -382,8 +382,8 @@ guide\ livraison\    le guide de validation ; les livrables, contrôlés avant l
    se coupe en parties de moins de 100 appels d'outils (le gel ; les corrections et le rendu ; la livraison), chacune
    avec sa mission écrite et la passation de la précédente.
 3. **Le relevé** : l'extérieur publie d'abord le repère et les vues ; l'intérieur commence par les compositions. Un agent
-   à la fois : l'un après l'autre, ou l'un par l'agent pendant que le Métreur mène l'autre lui-même.
-4. **Le métré, le gel et l'échange** (le profil `metreur`) : chaque tracé étiqueté, un seul tracé linéaire par calque qui
+   à la fois : l'un après l'autre, ou l'un par l'agent pendant que l'Estimateur mène l'autre lui-même.
+4. **Le métré, le gel et l'échange** (le profil `estimateur`) : chaque tracé étiqueté, un seul tracé linéaire par calque qui
    compte des coins (§ 5) ; chaque outil source relancé avant le gel (le JSON d'un outil modifié reste périmé tant qu'on
    ne le relance pas) ; un calcul à blanc (`--sortie`) avant le `--gel`, qui sinon prendrait le numéro suivant. Le gel
    copie les sources, recalcule sur la copie, garde chaque échange publié (`gel_vN\`) et ne le publie qu'après un
@@ -404,7 +404,7 @@ guide\ livraison\    le guide de validation ; les livrables, contrôlés avant l
      textes ; les murs et les trémies confrontés aux plafonds qu'ils touchent (§ 5).
 6. **L'essai**, à chaque gel.
 7. **La contre-vérification**, TOUJOURS en profondeur, sur la COPIE du gel (`verification\vN\`, sans le carnet), lancée
-   quand l'agent du métré a fini (ou pendant que le Métreur corrige `metre\` lui-même) ; elle part du plan et compte ses
+   quand l'agent du métré a fini (ou pendant que l'Estimateur corrige `metre\` lui-même) ; elle part du plan et compte ses
    propres ouvertures avant d'ouvrir les tracés ; ses Faux font la partie suivante des corrections. Si elle manque de
    temps, une partie B reprend ce qu'elle n'a pas re-mesuré. **Une pièce refaite a sa propre contre-vérification**, même
    quand elle reprend une méthode déjà vérifiée.
@@ -415,10 +415,10 @@ guide\ livraison\    le guide de validation ; les livrables, contrôlés avant l
    points « à valider » sans nombre se relisent aussi contre la mesure qu'ils décrivent : les contre-vérifications
    refont les nombres, pas les points qui n'en ont pas.
 9. **La reprise** : elle vérifie chaque correction, et que rien d'autre n'a bougé (les gels comparés champ par champ).
-   Une dernière partie courte et nommée se vérifie par le Métreur lui-même, la comparaison des gels lue ligne par ligne.
+   Une dernière partie courte et nommée se vérifie par l'Estimateur lui-même, la comparaison des gels lue ligne par ligne.
    Puis le gel final, l'essai conforme, l'import, la livraison, et la comparaison avec la base.
 
-**À chaque gel**, le Métreur vérifie lui-même l'empreinte et le `document.sha256` de l'échange, la plus longue note, et
+**À chaque gel**, l'Estimateur vérifie lui-même l'empreinte et le `document.sha256` de l'échange, la plus longue note, et
 que chaque ligne ou mesure changée vient d'une correction nommée.
 
 **Les corrections** :
@@ -438,7 +438,7 @@ que chaque ligne ou mesure changée vient d'une correction nommée.
 **Les agents** :
 - Un agent à la fois ; un agent qui finit reçoit la suite. Vers 100 appels ou 300 000 jetons de contexte, l'agent écrit
   sa passation (« POUR REPRENDRE »), et un agent neuf continue sur son carnet.
-- Un agent `metreur` n'a pas l'outil des messages : son signal va dans `ETAT.txt`. Un signal attendu au milieu d'une
+- Un agent `estimateur` n'a pas l'outil des messages : son signal va dans `ETAT.txt`. Un signal attendu au milieu d'une
   mission, Mathieu le guette lui-même (le Monitor, sur `until grep -q "FIGÉ" ETAT.txt`), ou il coupe la mission en deux.
 
 ### Les toits, en élévation
@@ -503,10 +503,10 @@ bas que le plancher de la maison. Une même baie sous deux noms se compte une fo
 ### La livraison
 - Préparée au dossier de travail ; le contrôle des prix (§ 5) ; puis une copie à l'octet, le sha256 vérifié (l'échange
   garde celui du gel) ; un texte se nettoie dans sa copie seulement (« [retiré] »), et le contrôle se relance sur chaque
-  copie. Un script de livraison assemble, dépose aux deux endroits (le dépôt `Metreur\_Livraisons\NNN\vN - AAAA-MM-JJ\`
+  copie. Un script de livraison assemble, dépose aux deux endroits (le dépôt `Estimateur\_Livraisons\NNN\vN - AAAA-MM-JJ\`
   et le `03. Soumission Client\Metre\`), range la version d'avant sans rien effacer et vérifie chaque copie à l'octet ;
   une pièce refaite après lui n'y entre pas d'elle-même : sa liste de sources se relit.
-- Elle porte : l'échange et son sha256 ; le classeur (les onglets du profil `metreur`, plus « Corrections à la
+- Elle porte : l'échange et son sha256 ; le classeur (les onglets du profil `estimateur`, plus « Corrections à la
   commande ») ; le rendu ; `heures_suggerees_NNN` ; le `LISEZMOI.md` (le plan de référence en tête, son nom et son
   sha256) ; les quantités par métier des demandes de prix en cours ; `VALIDATION_vN.md`. Chaque quantité dit la révision
   du plan sur laquelle elle a été faite ; chaque en-tête nomme chaque empreinte qu'il porte.
@@ -562,7 +562,7 @@ bas que le plancher de la maison. Une même baie sous deux noms se compte une fo
 ### La petite version, un métier ajouté
 - **Une petite version** (des corrections nommées, sur un métré déjà vérifié) : une seule contre-vérification, ciblée,
   une mission d'une ligne par changement, sur une copie du gel, les pièces du fournisseur et les courriels compris ; son
-  rapport s'écrit au fur et à mesure. Pendant ce temps, le Métreur relit les pièces que ses premiers verdicts touchent.
+  rapport s'écrit au fur et à mesure. Pendant ce temps, l'Estimateur relit les pièces que ses premiers verdicts touchent.
   Ses écarts, revus sur pièce, se corrigent en un seul gel, et un fichier court dit la suite donnée à chacun. Elle coûte
   peu quand les scripts de la grande restent. Un métré neuf garde sa contre-vérification entière, et la reprise.
 - **Un seul métier ajouté à une version vérifiée** (le gypse au pied carré, par exemple) : un dossier neuf, la version
@@ -573,9 +573,9 @@ bas que le plancher de la maison. Une même baie sous deux noms se compte une fo
 
 ### Les cas particuliers
 - **Un relevé pressé d'un seul métier, ou une révision qui arrive avant une question pressée** : deux relevés (ou deux
-  comparaisons) indépendants, l'un après l'autre, par l'agent `metreur` et l'agent `contre-verification`, à l'aveugle l'un
+  comparaisons) indépendants, l'un après l'autre, par l'agent `estimateur` et l'agent `contre-verification`, à l'aveugle l'un
   de l'autre, avec les mêmes règles écrites et la même formule. Ils concordent à quelques pour cent près, chaque écart
-  avec sa cause ; le Métreur refait le calcul depuis leurs surfaces et vérifie au vecteur.
+  avec sa cause ; l'Estimateur refait le calcul depuis leurs surfaces et vérifie au vecteur.
 - **Le seuil d'une feuille se calcule avant de conclure** (8 feuilles de 4 x 8 à 10 % de perte : 8 × 32 ÷ 1,10 =
   232,7 pi² nets) : si deux lectures du plan l'encadrent, la réponse donne les deux valeurs, avec le choix provisoire.
 - **Un métré avec les produits d'une facture réelle** : la facture se lit par ses colonnes (Produit, Description, Qté,
@@ -627,7 +627,7 @@ texte est dans /Contents, et `get_text` ne les voit pas (un plan de 8 pages : 21
   « à valider ».
 
 ### Les vues, les échelles, la calibration
-- Une vue par vue dessinée, vérifiée sur deux longues cotes écrites (le profil `metreur`) ; l'échelle se lit vue par vue.
+- Une vue par vue dessinée, vérifiée sur deux longues cotes écrites (le profil `estimateur`) ; l'échelle se lit vue par vue.
   Le Métré n'a qu'une calibration par page : sur une page à deux échelles, ce qui est à l'autre échelle se trace converti
   dans le repère calibré, puis se vérifie contre ses cotes écrites.
 - Le titre d'une vue peut mentir sur son échelle : les cotes écrites priment. La borne d'une page vient du plan, jamais
@@ -917,7 +917,7 @@ texte est dans /Contents, et `get_text` ne les voit pas (un plan de 8 pages : 21
   encore chacun de ses relais ouverts. Juste avant d'envoyer une voix ou une réponse, on relit le fil depuis sa dernière
   lecture, dans un appel à part.
 
-## 6. Les outils éprouvés — `Metreur\outils\`
+## 6. Les outils éprouvés — `Estimateur\outils\`
 Leurs en-têtes font foi ; `--help` (ou sans argument) les dit. Les lectures en ligne se lancent depuis le dossier de
 Mathieu, avec des barres obliques : des GET, au jeton d'Eve qu'`acces_base.py` lit lui-même (il ne s'affiche jamais), sans
 suivre aucune redirection, à l'adresse du logiciel au profil de l'entreprise ; un 429 les arrête (code 2) : attendre
@@ -999,8 +999,8 @@ suivre aucune redirection, à l'adresse du logiciel au profil de l'entreprise ; 
 - `lire_tache_eg.py <nº> [<nº> …] [--depuis AAAA-MM-JJ]` : la question et les réponses de tâches de « Ma journée », pour
   vérifier à la source une décision qu'une collègue relaie, avant de changer ses consignes. N'écrit rien.
 
-**L'envoi**, lancé par l'Eve du poste sur le relais du Métreur, depuis `Equipe_IA` :
-`python -I -X utf8 Metreur/outils/envoyer_metre_eg.py --echange <échange> --sha256 <64 hex> --document <id> --pdf <64 hex>
+**L'envoi**, lancé par l'Eve du poste sur le relais de l'Estimateur, depuis `Equipe_IA` :
+`python -I -X utf8 Estimateur/outils/envoyer_metre_eg.py --echange <échange> --sha256 <64 hex> --document <id> --pdf <64 hex>
 [--certitude N --importer] [--remplacer <16 hex> --avant <échange importé d'avant>] [--forcer <id,…>] [--corrigees <id,…>
 --decision "<texte>"] [--rapport <dossier>]` ; sans `--importer`, l'essai seul.
 - Il garantit que ce qui part est l'échange du relais, sur le bon plan ; vérifie toutes les bornes d'un coup ; fait
@@ -1029,7 +1029,7 @@ prix) ; `drapeaux_rapport.py <rapport.json>` (un rapport d'envoi, par ses drapea
 **Le fil, le journal, les citations** : `fil_passer.py <de> <a> <projet> <etape> <fichier> [--info] [--vu]` et
 `fil_fait.py <numéro> <par> <fichier>` (`python -I -B -X utf8 outils/…`) : le texte d'un fichier, 1 200 caractères au
 plus ; `--info`, une annonce qui ne demande rien. `fil_passer.py` lance d'abord `verifier_citations.py <texte> [autre
-source …] [--moi metreur]` : chaque citation de quatre mots ou plus, chaque relais (le préfixe d'un poste et son numéro)
+source …] [--moi estimateur]` : chaque citation de quatre mots ou plus, chaque relais (le préfixe d'un poste et son numéro)
 et chaque décision numérotée (« nº … »), retrouvés à leur source (le fil de tous les postes, `qui_fait_quoi.md`, le
 parcours, ce savoir, les consignes de Mathieu) ; les lignes de celui qui écrit ne prouvent rien ; une chose introuvable
 arrête l'envoi, et `--vu` le relance une fois la source relue. Le journal des gestes : `..\scripts\journal_ajout.py`.

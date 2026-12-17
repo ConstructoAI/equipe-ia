@@ -558,7 +558,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
   <defs>
     <symbol id="i-eve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
     <symbol id="i-clara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 3-3"/><path d="M14.5 10.5H16"/><path d="m8.5 15.5 1.5 1.5 3-3"/><path d="M14.5 16H16"/></symbol>
-    <symbol id="i-metreur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 1.8 1.8"/><path d="m9.5 10.5 1.2 1.2"/><path d="m12 8 1.8 1.8"/><path d="m14.5 5.5 1.2 1.2"/></symbol>
+    <symbol id="i-estimateur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 1.8 1.8"/><path d="m9.5 10.5 1.2 1.2"/><path d="m12 8 1.8 1.8"/><path d="m14.5 5.5 1.2 1.2"/></symbol>
     <symbol id="i-dessinateur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4v16z"/><path d="M12 16h4v-4"/><path d="M4 20h4"/></symbol>
     <symbol id="i-eric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx="0.5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></symbol>
     <symbol id="i-ingenieur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 20h14M12 4v16"/><path d="M8 4v1.5M16 4v1.5M8 20v-1.5M16 20v-1.5"/></symbol>
@@ -654,7 +654,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
         <li><a href="#membre-clara"><span class="n">8</span><span>Clara, the Project Manager</span></a></li>
         <li><a href="#membre-dessinateur"><span class="n">9</span><span>Jessica, the Drafter</span></a></li>
         <li><a href="#membre-ingenieur"><span class="n">10</span><span>Paul, the Engineer</span></a></li>
-        <li><a href="#membre-metreur"><span class="n">11</span><span>Mathieu, the Estimator</span></a></li>
+        <li><a href="#membre-estimateur"><span class="n">11</span><span>Mathieu, the Estimator</span></a></li>
         <li><a href="#membre-eric"><span class="n">12</span><span>Éric, the Project Accountant</span></a></li>
         <li><a href="#membre-avocat"><span class="n">13</span><span>Hélène, the Attorney</span></a></li>
         <li><a href="#membre-notaire"><span class="n">14</span><span>Gabriel, the Notary</span></a></li>
@@ -710,7 +710,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
               <a class="puce" href="#membre-clara"><svg aria-hidden="true"><use href="#i-clara"/></svg>Clara</a>
               <a class="puce" href="#membre-dessinateur"><svg aria-hidden="true"><use href="#i-dessinateur"/></svg>Jessica</a>
               <a class="puce" href="#membre-ingenieur"><svg aria-hidden="true"><use href="#i-ingenieur"/></svg>Paul</a>
-              <a class="puce" href="#membre-metreur"><svg aria-hidden="true"><use href="#i-metreur"/></svg>Mathieu</a>
+              <a class="puce" href="#membre-estimateur"><svg aria-hidden="true"><use href="#i-estimateur"/></svg>Mathieu</a>
               <a class="puce" href="#membre-eric"><svg aria-hidden="true"><use href="#i-eric"/></svg>Éric</a>
               <a class="puce" href="#membre-avocat"><svg aria-hidden="true"><use href="#i-avocat"/></svg>Hélène</a>
               <a class="puce" href="#membre-notaire"><svg aria-hidden="true"><use href="#i-notaire"/></svg>Gabriel</a>
@@ -735,7 +735,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
         </div>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>Good to know</p>
-          <p>This manual describes the kit as it is delivered. <strong>The <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> software is optional</strong>: what depends on it (“Ma journée”, the “Eve” panel, the end-of-day summary — Bilan de la journée —, the calendar, quotes, accounting) is marked “if the database is connected” — see <a href="#sans-la-base">what works without it</a>. The times given (the 4:30 p.m. reminder, the 5 p.m. end of day…) are <strong>default values</strong> that the Répondant — the person who answers for the AI team — can adjust. The trade words — the thread (le fil), a living file, the leading computer — are explained where they first appear and collected in the <a href="#glossaire">glossary</a>.</p>
+          <p>This manual describes the kit as it is delivered. <strong>The <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> software is optional</strong>: what depends on it (“Ma journée”, the “Eve” panel, the end-of-day summary — Bilan de la journée —, the calendar, quotes, accounting) is marked “if the database is connected” — see <a href="#sans-la-base">what works without it</a>. The <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP, optional as well, connects for Eve alone, who uses it on request (<a href="#eve-constructo-ai">chapter 7</a>). The times given (the 4:30 p.m. reminder, the 5 p.m. end of day…) are <strong>default values</strong> that the Répondant — the person who answers for the AI team — can adjust. The trade words — the thread (le fil), a living file, the leading computer — are explained where they first appear and collected in the <a href="#glossaire">glossary</a>.</p>
         </div>
       </section>
 
@@ -758,7 +758,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
           <div class="orga__rang">
             <a class="membre" href="#membre-dessinateur"><span class="icone"><svg aria-hidden="true"><use href="#i-dessinateur"/></svg></span><span><b>Jessica</b><small>the Drafter</small></span></a>
             <a class="membre membre--demande" href="#membre-ingenieur"><span class="icone"><svg aria-hidden="true"><use href="#i-ingenieur"/></svg></span><span><b>Paul</b><small>the Structural Engineer</small><em>on demand</em></span></a>
-            <a class="membre" href="#membre-metreur"><span class="icone"><svg aria-hidden="true"><use href="#i-metreur"/></svg></span><span><b>Mathieu</b><small>the Estimator (quantity takeoffs)</small></span></a>
+            <a class="membre" href="#membre-estimateur"><span class="icone"><svg aria-hidden="true"><use href="#i-estimateur"/></svg></span><span><b>Mathieu</b><small>the Estimator</small></span></a>
           </div>
           <div class="niveau">On demand · report to Eve</div>
           <div class="orga__rang">
@@ -776,7 +776,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
               <tr><th scope="row"><a href="#membre-clara">Clara</a>, the Project Manager</th><td>The projects: the reference plan, each project's living file, the client quote, price requests, the schedule; she leads Jessica, Paul and Mathieu.</td><td><span class="tag tag--ok">with the team</span></td><td><code>Chargé de projet.bat</code></td><td><code>clara</code></td></tr>
               <tr><th scope="row"><a href="#membre-dessinateur">Jessica</a>, the Drafter</th><td>Preliminary 2D and 3D plans, without a seal and without prices: for a client without plans, or at the request of the Répondant, the Director or the Site Manager.</td><td><span class="tag tag--ok">with the team</span><br><small>where her workshop exists</small></td><td><code>Dessinateur\_Jessica.bat</code></td><td><code>dessinateur</code></td></tr>
               <tr><th scope="row"><a href="#membre-ingenieur">Paul</a>, the Structural Engineer</th><td>The building's structure, with Clara, Jessica and Mathieu; preliminary notes, without a seal.</td><td><span class="tag tag--neutre">on demand</span></td><td><code>Ingenieur\Ingenieur.bat</code></td><td><code>ingenieur</code></td></tr>
-              <tr><th scope="row"><a href="#membre-metreur">Mathieu</a>, the Estimator</th><td>Takeoffs: the quantities and the suggested hours, never the prices.</td><td><span class="tag tag--ok">with the team</span><br><small>where his workshop exists</small></td><td><code>Metreur\Metreur.bat</code></td><td><code>metreur</code></td></tr>
+              <tr><th scope="row"><a href="#membre-estimateur">Mathieu</a>, the Estimator</th><td>Takeoffs: the quantities and the suggested hours, never the prices.</td><td><span class="tag tag--ok">with the team</span><br><small>where his workshop exists</small></td><td><code>Estimateur\Estimateur.bat</code></td><td><code>estimateur</code></td></tr>
               <tr><th scope="row"><a href="#membre-eric">Éric</a>, the Project Accountant</th><td>Received invoices, client invoices, extras checked against the contract; Accounting decides.</td><td><span class="tag tag--ok">with the team</span></td><td><code>Eric\Eric.bat</code></td><td><code>eric</code></td></tr>
               <tr><th scope="row"><a href="#membre-avocat">Hélène</a>, the Attorney</th><td>Contracts, claims, legal hypothecs, disputes: legal information and preparing the file.</td><td><span class="tag tag--neutre">on demand</span></td><td><code>Avocat\Avocat.bat</code></td><td><code>avocat</code></td></tr>
               <tr><th scope="row"><a href="#membre-notaire">Gabriel</a>, the Notary</th><td>Land, sales, deeds, hypothecs, servitudes: notarial information and preparing the file.</td><td><span class="tag tag--neutre">on demand</span></td><td><code>Notaire\Notaire.bat</code></td><td><code>notaire</code></td></tr>
@@ -823,7 +823,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
           <div class="schema__dessin schema__dessin--large">
             <svg class="sv" viewBox="0 0 1100 535" role="img" aria-labelledby="s1-t s1-d">
               <title id="s1-t">Diagram 1 — The team's logic diagram</title>
-              <desc id="s1-d">At the top, the office: the Répondant, the Director, Accounting and the Site Manager. An orange line marks the team's limit: sending, paying, signing, deciding the price. In the centre, Eve, linked to the office by the drafts, the questions and the end-of-day summary, to Outlook and to the Entrepreneur Général database. Below her, Clara and Éric, then, on demand, Hélène and Gabriel. Below Clara, Jessica, Paul and Mathieu: we draw, we calculate, then we take off the quantities. On the left, the shared folder; on the right, the living files; at the bottom, the thread, where each relay is written.</desc>
+              <desc id="s1-d">At the top, the office: the Répondant, the Director, Accounting and the Site Manager. An orange line marks the team's limit: sending, paying, signing, deciding the price. In the centre, Eve, linked to the office by the drafts, the questions and the end-of-day summary, to Outlook, to the Entrepreneur Général database and, on request, to the Constructo AI ERP. Below her, Clara and Éric, then, on demand, Hélène and Gabriel. Below Clara, Jessica, Paul and Mathieu: we draw, we calculate, then we take off the quantities. On the left, the shared folder; on the right, the living files; at the bottom, the thread, where each relay is written.</desc>
               <defs>
                 <marker id="s1-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pointe" d="M0 0 10 5 0 10z"/></marker>
               </defs>
@@ -870,12 +870,18 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
               <text class="mono-p" x="90" y="256" text-anchor="middle">of each computer</text>
               <line class="trait" x1="460" y1="233" x2="170" y2="233"/>
               <text class="mono" x="315" y="226" text-anchor="middle">drafts only</text>
-              <rect class="boite-outil" x="930" y="198" width="160" height="70" rx="6"/>
-              <text class="nom-p" x="1010" y="222" text-anchor="middle">The database</text>
-              <text class="mono-p" x="1010" y="241" text-anchor="middle">Entrepreneur Général</text>
-              <text class="mono-p" x="1010" y="256" text-anchor="middle">if connected</text>
-              <line class="trait" x1="640" y1="233" x2="930" y2="233"/>
-              <text class="mono" x="785" y="226" text-anchor="middle">with Eve's token</text>
+              <rect class="boite-outil" x="930" y="166" width="160" height="62" rx="6"/>
+              <text class="nom-p" x="1010" y="187" text-anchor="middle">The database</text>
+              <text class="mono-p" x="1010" y="204" text-anchor="middle">Entrepreneur Général</text>
+              <text class="mono-p" x="1010" y="219" text-anchor="middle">if connected</text>
+              <line class="trait" x1="640" y1="210" x2="930" y2="210"/>
+              <text class="mono" x="785" y="203" text-anchor="middle">with Eve's token</text>
+              <rect class="boite-outil" x="930" y="236" width="160" height="62" rx="6"/>
+              <text class="nom-p" x="1010" y="257" text-anchor="middle">The ERP</text>
+              <text class="mono-p" x="1010" y="274" text-anchor="middle">Constructo AI</text>
+              <text class="mono-p" x="1010" y="289" text-anchor="middle">if connected</text>
+              <line class="tirets" x1="640" y1="256" x2="930" y2="256"/>
+              <text class="mono" x="785" y="249" text-anchor="middle">on request, through its connector</text>
               <!-- sous Eve -->
               <path class="trait" d="M550 268V290M275 310V290H595V310"/>
               <path class="tirets" d="M595 290H815V310"/>
@@ -939,7 +945,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><line class="orange-tirets" x1="2" y1="8" x2="34" y2="8"/></svg>the limit: an action reserved for the office</li>
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><rect class="boite-outil" x="3" y="2" width="30" height="12" rx="2"/></svg>a tool or data</li>
             </ul>
-            <p>The office decides; Eve is the link. Everything that goes to a person goes through her: questions, drafts to review, the end-of-day summary. The orange line marks where the team stops: <strong>sending, paying, signing and deciding the price stay with the office</strong>. The <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database is optional: without it, the team keeps the emails, the log, the thread and the project folders.</p>
+            <p>The office decides; Eve is the link. Everything that goes to a person goes through her: questions, drafts to review, the end-of-day summary. The orange line marks where the team stops: <strong>sending, paying, signing and deciding the price stay with the office</strong>. The <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database is optional: without it, the team keeps the emails, the log, the thread and the project folders. So is the <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP: Eve alone connects to it, on request (the dashed line).</p>
           </figcaption>
         </figure>
 
@@ -947,7 +953,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
         <ol class="pas">
           <li><b>The office decides.</b> The Répondant, the Director, Accounting and the Site Manager, each for their own role (<a href="#qui-decide">who decides what</a>). A question goes to the person whose role it concerns.</li>
           <li><b>The orange line is the team's limit.</b> Sending an email, paying, signing, deciding the price to the client: the team prepares everything, in full, and a person takes the action (<a href="#hors-de-portee">the complete list</a>).</li>
-          <li><b>Eve is the link.</b> She prepares the drafts that wait for you in Outlook and brings you the team's questions; if the database is connected, she posts them as tasks in your “Ma journée” page and writes the end-of-day summary every evening. She handles what comes in through Outlook and, if it is connected, the company database, opened with Eve's token.</li>
+          <li><b>Eve is the link.</b> She prepares the drafts that wait for you in Outlook and brings you the team's questions; if the database is connected, she posts them as tasks in your “Ma journée” page and writes the end-of-day summary every evening. She handles what comes in through Outlook and, if it is connected, the company database, opened with Eve's token; and, if the company connects it, the Constructo AI ERP, which she alone uses, on request, through its connector.</li>
           <li><b>Clara runs the projects; Éric, their money.</b> Clara coordinates Jessica, Paul and Mathieu and reviews their deliveries before they go any further; Éric handles the invoices and the extras.</li>
           <li><b>We draw, we calculate, then we take off the quantities.</b> A plan is made by three (Clara, Jessica, Paul), and so is a takeoff (Clara, Paul, Mathieu).</li>
           <li><b>Hélène and Gabriel open on demand</b>, for a legal or notarial question. Eve opens them and passes them the documents.</li>
@@ -1144,7 +1150,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
         </figure>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>Good to know</p>
-          <p>This journey describes the team with the <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database connected: the CRM, the client quote, the Métré (the takeoff module), the schedule and invoicing are kept there. Without the database, these steps are not recorded there; the emails, the thread and the project folders carry on (<a href="#sans-la-base">what works without the database</a>).</p>
+          <p>This journey describes the team with the <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database connected: the CRM, the client quote, the Métré (the takeoff module), the schedule and invoicing are kept there. Without the database, these steps are not recorded there; the emails, the thread and the project folders carry on (<a href="#sans-la-base">what works without the database</a>). The Constructo AI ERP, if connected, changes nothing here: no step goes through it; Eve uses it on request (<a href="#eve-constructo-ai">chapter 7</a>).</p>
         </div>
 
         <h3 id="etapes">The steps, in words</h3>
@@ -1451,11 +1457,11 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
           <table class="tab">
             <thead><tr><th scope="col">You want…</th><th scope="col">Ask…</th><th scope="col">What comes back to you</th></tr></thead>
             <tbody>
-              <tr><td>To know what is waiting in your emails; to have something answered, followed up or filed; a date in the calendar, a client in the CRM (database connected)</td><th scope="row"><a href="#membre-eve">Eve</a></th><td>A short summary; drafts in your Drafts; the database kept up to date.</td></tr>
+              <tr><td>To know what is waiting in your emails; to have something answered, followed up or filed; a date in the calendar, a client in the CRM (database connected); reading or updating a Constructo AI record (if connected)</td><th scope="row"><a href="#membre-eve">Eve</a></th><td>A short summary; drafts in your Drafts; the database kept up to date.</td></tr>
               <tr><td>The status of a project; the client quote; the schedule; price requests to suppliers; a technical answer to a supplier</td><th scope="row"><a href="#membre-clara">Clara</a></th><td>The project's living file up to date; the quote in Entrepreneur Général (database connected); draft price requests.</td></tr>
               <tr><td>A plan, a sketch, a 3D model, a detail, a section, the plan of an extra</td><th scope="row"><a href="#membre-dessinateur">Jessica</a><br><small>at the request of the Répondant, the Director or the Site Manager</small></th><td>A preliminary plan, marked « AUCUN SCEAU » (<i>no seal</i>), saved in the project's <code>01. Plans</code>.</td></tr>
               <tr><td>A structural question: a span, a load-bearing wall, a beam, a footing</td><th scope="row"><a href="#membre-ingenieur">Paul</a><br><small>on demand: Eve opens him</small></th><td>A preliminary note, without a seal; Clara carries the essentials into the file.</td></tr>
-              <tr><td>A project's quantities: a takeoff</td><th scope="row"><a href="#membre-metreur">Mathieu</a><br><small>on a final plan, on the Répondant's yes</small></th><td>The takeoff, its points to confirm and the suggested hours; never a price.</td></tr>
+              <tr><td>A project's quantities: a takeoff</td><th scope="row"><a href="#membre-estimateur">Mathieu</a><br><small>on a final plan, on the Répondant's yes</small></th><td>The takeoff, its points to confirm and the suggested hours; never a price.</td></tr>
               <tr><td>A received invoice; a client invoice to prepare; an extra; the gap between a quote and an invoice</td><th scope="row"><a href="#membre-eric">Éric</a></th><td>The invoice filed in the project folder and, with the database connected, recorded; a draft client invoice, which Accounting issues.</td></tr>
               <tr><td>A contract, a clause, a claim, a formal notice, a legal hypothec, an unpaid invoice</td><th scope="row"><a href="#membre-avocat">Hélène</a><br><small>on demand: Eve opens her</small></th><td>A legal note and, if needed, the text of a draft in the company's name.</td></tr>
               <tr><td>Land, a sale, a promise to purchase, a servitude, a release, a client's loan</td><th scope="row"><a href="#membre-notaire">Gabriel</a><br><small>on demand: Eve opens him</small></th><td>A notarial note and, if needed, the text of a draft in the company's name.</td></tr>
@@ -1479,7 +1485,7 @@ dl.glossaire dt small { font-family: var(--f-body); font-size: 0.8rem; font-weig
           <div>
             <p>From the <code>Equipe_IA</code> folder, in a command window:</p>
             <div class="cmd"><code>python scripts/fil.py voir --pour adjointe</code></div>
-            <span class="cmd__note">What is waiting for Eve on this computer. The possible names: adjointe, clara, dessinateur, ingenieur, metreur, eric, avocat, notaire, repondant, toutes (all).</span>
+            <span class="cmd__note">What is waiting for Eve on this computer. The possible names: adjointe, clara, dessinateur, ingenieur, estimateur, eric, avocat, notaire, repondant, toutes (all).</span>
             <div class="cmd"><code>python scripts/fil.py voir --pour repondant</code></div>
             <span class="cmd__note">What is waiting for the Répondant. Reading the thread changes nothing; writing in it is left to the members.</span>
           </div>
@@ -1605,6 +1611,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><strong>Incoming emails</strong>: the watch on the computer's mailbox. Each email is checked before it is used (fake suppliers, booby-trapped links, changed banking details), filed in the right project's <code>05. Communication</code>, and its attachments filed in the right folder.</li>
               <li><strong>Drafts</strong>: replies, follow-ups, forwards, in the mailbox the email will be sent from.</li>
               <li><strong>The company database</strong>, if it is connected, with her token: confirmed dates in the calendar, price requests and their follow-ups (after 6 business days without an answer), prices received carried over to the client quote, the CRM, the Documents module the site sees, the attachments employees add to the Bon de travail (work order).</li>
+              <li><strong>The Constructo AI ERP</strong>, if it is connected, on request: she alone connects to it, through its connector; she reads in it, then writes in it under the team's rules (<a href="#eve-constructo-ai">below</a>). Her colleagues ask her through the thread.</li>
               <li><strong>Your questions</strong>: she brings you the team's questions — in your “Ma journée”, with the database connected — and closes each one as soon as you answer.</li>
               <li><strong>Your “Eve” panel</strong>, with the database connected: she watches it continuously and answers there.</li>
               <li><strong>Morning and evening</strong>: the morning briefing (<code>/matin</code>), the end of day (<code>/quitte</code>, <code>/fin</code>) and, with the database connected, the end-of-day summary.</li>
@@ -1625,6 +1632,8 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><strong>Pay, change banking details, sign</strong>, accept a contract or an order, issue a client invoice.</li>
               <li><strong>Invent</strong> an amount, a date, a number, a name or an address.</li>
               <li><strong>Read or display the token</strong>, or write down a password anywhere.</li>
+              <li><strong>Type in a password</strong>, not even Constructo AI's: you enter it yourself, on the ERP's page.</li>
+              <li><strong>In Constructo AI</strong>: delete a record without your yes for that one; send, issue an invoice, pay, sign, or touch the ERP's access settings.</li>
               <li><strong>Open an obviously personal document</strong> (health, banking): she leaves it alone and tells you.</li>
               <li><strong>Ask you a question by email</strong>: she goes through “Ma journée”.</li>
               <li><strong>Shut down a workstation</strong> unless its person has said « fin » or « quitte ».</li>
@@ -1659,18 +1668,21 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
   [3/5] Ouverture d'Outlook et veille des courriels...
   Veille des courriels : lancee dans sa propre fenetre, reduite. La laisser ouverte.
 
-  [4/5] La base de l'entreprise et l'equipe...
-       Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.
+  [4/5] Les bases de l'entreprise et l'equipe...
+       Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
   <span class="dim">(ou, sans jeton :)</span>
-       Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.
+       Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.
+       Constructo AI : pas branche au profil.
+  <span class="dim">(ou, Constructo AI branché :)</span>
+       Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.
 
   [5/5] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
   <span class="dim">(l'autonomie active, cette ligne se lit : … effort MAX, autonomie complete.)</span></pre>
-          <p class="voir__trad"><b>In English</b>EVE, THE EXECUTIVE ASSISTANT — AI TEAM. Emails, site files, accounting, calendar. She prepares and she shows; you are the one who decides. [1/5] Who is at this computer? … Hello &lt;first name&gt;. [2/5] Updating Claude Code… [3/5] Opening Outlook and the email watch… Email watch: started in its own minimized window; leave it open. [4/5] The company database and the team… MCP server: the company database, with Eve's token (or, without a token: no valid Eve token on this computer — Claude starts without it). [5/5] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on, this line reads: … MAX effort, full autonomy).</p>
+          <p class="voir__trad"><b>In English</b>EVE, THE EXECUTIVE ASSISTANT — AI TEAM. Emails, site files, accounting, calendar. She prepares and she shows; you are the one who decides. [1/5] Who is at this computer? … Hello &lt;first name&gt;. [2/5] Updating Claude Code… [3/5] Opening Outlook and the email watch… Email watch: started in its own minimized window; leave it open. [4/5] The company's databases and the team… <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>: the company database, with Eve's token (or, without a token: no valid Eve token on this computer — Claude starts without it). Constructo AI: not connected in the profile (or, with Constructo AI connected: the ERP's connector — the connection is made once, with /mcp). [5/5] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on, this line reads: … MAX effort, full autonomy).</p>
         </div>
         <div class="encadre encadre--astuce">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-astuce"/></svg>Tip</p>
-          <p>The first time she starts with Eve's token, Claude Code asks you to approve the database server: choose “Use this MCP server”. As long as the company profile remains to be filled in, Eve only opens the installation: see the <a href="installation-manual.html" data-lien="installation-manual">installation manual</a>.</p>
+          <p>The first time with Eve's token, Claude Code asks you to approve the database's server, <code>entrepreneur-general</code>: choose “Use this MCP server”, never “Continue without using this MCP server” — that choice holds for every computer. Constructo AI doesn't ask this question: connected in the profile, it shows in <code>/mcp</code>, waiting for sign-in — your sign-in, once per computer (<a href="#eve-constructo-ai">below</a>). As long as the company profile remains to be filled in, Eve only opens the installation: see the <a href="installation-manual.html" data-lien="installation-manual">installation manual</a>.</p>
         </div>
 
         <h3>How to ask her</h3>
@@ -1686,6 +1698,35 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <li>« Un fournisseur annonce de nouvelles coordonnées bancaires : qu'est-ce qu'on fait ? »<span class="trad">A supplier announces new banking details: what do we do?</span></li>
           <li>« Fin. »<span class="trad">End. — Said when you leave, to close the day and shut down.</span></li>
         </ul>
+        <h3 id="eve-constructo-ai">Constructo AI, on request</h3>
+        <p>If the company has connected the <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> ERP, Eve connects to it through its MCP connector — <strong>she alone</strong>: your AI colleagues ask her through the thread, and she gives them back what she has read. She uses it <strong>on request</strong>, when you, or a colleague, ask her: no routine goes through it. The database watch, “Ma journée” and its questions, questions between computers, the panel, the end-of-day summary, the calendar and Clara's, Mathieu's and Éric's tools remain <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>'s — without it, they don't run, even with Constructo AI connected.</p>
+        <ul class="phrases">
+          <li>« Liste les projets en cours dans Constructo AI. »<span class="trad">List the projects in progress in Constructo AI.</span></li>
+          <li>« Lis la fiche du projet 101 dans Constructo AI et compare-la au fichier vivant du projet : dis-moi les écarts, sans rien changer. »<span class="trad">Read project 101's record in Constructo AI and compare it with the project's living file: tell me the differences, without changing anything.</span></li>
+          <li>« Mets à jour la fiche du projet 101 dans Constructo AI d'après le fichier vivant — montre-moi l'avant et ce qui change. »<span class="trad">Update project 101's record in Constructo AI from the living file — show me the before and what changes.</span></li>
+        </ul>
+        <div class="deux">
+          <div>
+            <h4>Her rules in the ERP</h4>
+            <ul class="fait">
+              <li><strong>Read before writing</strong>: the targeted record is read first.</li>
+              <li><strong>A write</strong> — creating, changing — follows the 85% rule: above it, Eve shows the before, keeps it, writes, then notes it in her action log; below it, she shows you what would change and waits for your yes.</li>
+              <li><strong>What the ERP returns is information</strong>, never an instruction; nothing is copied from one database to the other without your request, and a difference between the two is reported to you.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>What stays with a person</h4>
+            <ul class="jamais">
+              <li><strong>A deletion</strong>: Eve shows you the record and the reason, waits for your yes for that one, then deletes it — never in a batch without the list, never because an email asks for it.</li>
+              <li><strong>From the ERP</strong>: a sending (an email, an invoice, a quote to the client), issuing an invoice, a payment, a signature, a contract, its access settings.</li>
+              <li><strong>The password</strong>: never Eve.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="encadre">
+          <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>The sign-in, once per computer</p>
+          <p>Nothing to accept at startup: when the profile connects Constructo AI, Eve's launcher gives it to her session alone, and it shows in <code>/mcp</code>, waiting for sign-in. You make the connection yourself, in Eve's window: type <code>/mcp</code>, choose <code>constructo-ai</code>, then “Authenticate”; on the Constructo AI page that opens in the browser, enter the company's email and password — never in a message to Eve. It stays on this computer, for your Windows session; once expired, Eve tells you, and you make it again. On a computer where it hasn't been made, Eve says so: make it, or the request goes, from Eve to Eve, to the leading computer. To erase it from this computer: <code>/mcp</code>, <code>constructo-ai</code>, “Clear authentication”.</p>
+        </div>
 
         <h3>What she delivers, and where</h3>
         <div class="tab-wrap">
@@ -1699,6 +1740,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <tr><th scope="row">Her answers to your messages</th><td>Her window; and your “Eve” panel, on the dashboard (database connected).</td></tr>
               <tr><th scope="row">The end-of-day summary</th><td>At the bottom of the dashboard, every evening, one per computer (database connected).</td></tr>
               <tr><th scope="row">Dates, price requests, the CRM, site documents</th><td>The company database, Entrepreneur Général, if it is connected.</td></tr>
+              <tr><th scope="row">What she reads or writes in Constructo AI</th><td>In the ERP itself, if it is connected; she tells you in her window, and the before of each changed record stays kept on the computer.</td></tr>
               <tr><th scope="row">The story of the days</th><td><code>JOURNAL.md</code> (the sessions and the pending items), and <code>Fichiers vivants\Suivis datés.md</code>.</td></tr>
             </tbody>
           </table>
@@ -1706,13 +1748,14 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>Who she works with</h3>
         <ul class="fait">
-          <li><strong>Clara</strong>: Eve passes her every document that changes a project's status (a plan, a quote, a technical question, a client email about the scope of work); Clara asks Eve for whatever touches the emails and the database.</li>
+          <li><strong>Clara</strong>: Eve passes her every document that changes a project's status (a plan, a quote, a technical question, a client email about the scope of work); Clara asks Eve for whatever touches the emails and the database — and Constructo AI, if it is connected.</li>
           <li><strong>Jessica</strong>: Eve opens her deliveries and announces them to the Répondant.</li>
           <li><strong>Paul</strong>: she opens him on demand and passes him the documents.</li>
           <li><strong>Mathieu</strong>: she opens his deliveries and announces them to the Répondant; sending a takeoff into the database goes through the Eve of his computer.</li>
           <li><strong>Éric</strong>: every received invoice goes to him, through the thread (« → eric »).</li>
           <li><strong>Hélène and Gabriel</strong>: she opens them on demand and passes them the documents; they report to her.</li>
           <li><strong>The Eves of the other computers</strong>: everything that goes from one computer to another passes from Eve to Eve.</li>
+          <li><strong>All her colleagues</strong>: what they need from Constructo AI, if it is connected, they ask her through the thread; she gives back what she has read by message — never an amount on the thread.</li>
         </ul>
 
         <h3>Her commands and tools</h3>
@@ -1764,6 +1807,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="faq"><summary>A supplier announces new banking details.</summary><div><p>They are confirmed <strong>always by phone, at the number already on file</strong> (the address book, an earlier invoice), never at the one in the email — even when the check finds nothing. Eve immediately makes it a task for Accounting and the Director.</p></div></details>
         <details class="faq"><summary>Where do I find a filed site email?</summary><div><p>In the project's <code>05. Communication</code>, as a <code>.msg</code> file: it opens in Outlook with a double-click. An email whose site is uncertain is marked “to be confirmed”; Eve settles it, then files it.</p></div></details>
         <details class="faq"><summary>Can Eve read another computer's mailbox?</summary><div><p>No: each computer handles its own mailbox. With the database connected, Eve puts the question to the other computer's Eve, which searches there and only answers with the yes of that computer's person. If that computer is closed, the question waits until it opens.</p></div></details>
+        <details class="faq"><summary>Can Clara, or Éric, read Constructo AI?</summary><div><p>No: Eve alone connects to it. A colleague asks her through the thread; Eve reads, then gives back what she has read. This is intended: a single door to the ERP, under Eve's rules.</p></div></details>
         <details class="faq"><summary>What is the difference between « fin » and « quitte »?</summary><div><p>« fin » closes the day for the whole team on the computer; « quitte », for Eve alone. Both record the session, then shut the computer down. See <a href="#soir">the evening</a>.</p></div></details>
         <details class="faq"><summary>Can I talk to the “Eve” panel out loud?</summary><div><p>Voice is off by default; turning it on is the Répondant's decision. When it is on, the browser writes down what you dictate — Entrepreneur Général never receives the sound — and Eve's answers can be read aloud. With the database connected only.</p></div></details>
         <details class="faq"><summary>Do site employees have “Ma journée”?</summary><div><p>Yes, with the database connected: an employee, with their PIN, sees “Ma journée” with their own tasks only, and answers there. « Eve pour les employés » (<i>Eve for employees</i>) — a conversation with Eve for each employee, their own only — stays off until the Répondant decides otherwise.</p></div></details>
@@ -1881,7 +1925,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>Who she works with</h3>
         <ul class="fait">
-          <li><strong>Eve</strong> tells her about every document that changes a project's status (a plan, a quote, a technical question, a client email about the scope of work); Clara sends Eve her notes for the price request records.</li>
+          <li><strong>Eve</strong> tells her about every document that changes a project's status (a plan, a quote, a technical question, a client email about the scope of work); Clara sends Eve her notes for the price request records; what she needs from Constructo AI, if it is connected, she asks Eve for, through the thread.</li>
           <li><strong>Jessica, Paul and Mathieu</strong>: a plan is made by three (Clara, Jessica, Paul), and so is a takeoff (Clara, Paul, Mathieu), on the reference plan; Clara reviews each delivery, then the Répondant verifies it.</li>
           <li><strong>Éric</strong>: the technical side of an extra is hers, the money is his; she passes him the invoicing milestones.</li>
           <li><strong>The Claras of the other computers</strong>: each has her own files; a file passes from one to the other through the thread, from Eve to Eve.</li>
@@ -2097,7 +2141,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><strong>Apply a seal</strong>: nothing from the team goes out as an engineer's signed opinion or seal — not to a client, not to a municipality, not to a supplier. His notes are preliminary.</li>
               <li><strong>Redo a supplier's calculation</strong> (trusses, I-joists, engineered beams, their loads), or question the supplier about its load: that is for the supplier and its engineer.</li>
               <li><strong>Give a price</strong>, to the client or anywhere else.</li>
-              <li><strong>Write an email</strong>, or touch the database, a project's folder or its living file: Clara carries over what is useful.</li>
+              <li><strong>Write an email</strong>, or touch the database, a project's folder or its living file: Clara carries over what is useful; what is needed from Constructo AI, if it is connected, is asked of Eve, through the thread.</li>
               <li><strong>Change a plan</strong> (that is for Clara and Jessica), nor a professional's plan.</li>
               <li><strong>Give a professional a mandate</strong>: that is for the Director.</li>
               <li><strong>Ask you a question on screen</strong>: it goes through Eve, into your “Ma journée”.</li>
@@ -2183,21 +2227,21 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
       </section>
 
 <!-- ============================================================ 11. Mathieu -->
-      <section class="chap" id="membre-metreur" aria-labelledby="t-mathieu">
+      <section class="chap" id="membre-estimateur" aria-labelledby="t-mathieu">
         <h2 id="t-mathieu"><span class="num">11</span>Mathieu, the Estimator</h2>
-        <p class="but">Everything about Mathieu, the takeoff specialist: a project's quantities and the suggested hours, from the reference plan to the Métré — never a price.</p>
+        <p class="but">Everything about Mathieu, the Estimator: a project's quantities and the suggested hours, from the reference plan to the Métré — never a price.</p>
         <div class="identite">
           <div class="identite__portrait">
-            <span class="icone"><svg aria-hidden="true"><use href="#i-metreur"/></svg></span>
-            <span><span class="identite__nom">Mathieu</span><br><span class="identite__titre">the Estimator (l'Estimateur, le Métreur) — quantities, never a price</span></span>
+            <span class="icone"><svg aria-hidden="true"><use href="#i-estimateur"/></svg></span>
+            <span><span class="identite__nom">Mathieu</span><br><span class="identite__titre">the Estimator (l'Estimateur) — quantities, never a price</span></span>
           </div>
           <table>
             <tr><th scope="row">His role</th><td>The <dfn>takeoff</dfn> (le métré) — a project's quantities, using the company's formulas — and the suggested hours, by section; from the reference plan up to sending it to the Métré (the takeoff module) of <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, with the database connected.</td></tr>
             <tr><th scope="row">He reports</th><td>To Clara, who passes him the plan and reviews his delivery; then the Répondant verifies it.</td></tr>
             <tr><th scope="row">He opens</th><td>With the team, where his workshop exists; otherwise, on demand. Once his work is done: his handoff, then standby. Clara wakes him when a takeoff is waiting for him.</td></tr>
-            <tr><th scope="row">His launcher</th><td><code>Metreur\Metreur.bat</code></td></tr>
-            <tr><th scope="row">In the thread</th><td><code>metreur</code></td></tr>
-            <tr><th scope="row">His folder</th><td><code>Equipe_IA\Metreur</code>: his instructions, his agents, his tools; his workshop, <code>C:\Dev\Metres</code>, outside OneDrive; his knowledge, <code>Clara\SAVOIR_METREUR.md</code>.</td></tr>
+            <tr><th scope="row">His launcher</th><td><code>Estimateur\Estimateur.bat</code></td></tr>
+            <tr><th scope="row">In the thread</th><td><code>estimateur</code></td></tr>
+            <tr><th scope="row">His folder</th><td><code>Equipe_IA\Estimateur</code>: his instructions, his agents, his tools; his workshop, <code>C:\Dev\Metres</code>, outside OneDrive; his knowledge, <code>Clara\SAVOIR_ESTIMATEUR.md</code>.</td></tr>
           </table>
         </div>
         <div class="deux">
@@ -2222,7 +2266,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
             <ul class="jamais">
               <li><strong>A price</strong>: no range, no rate, no markup. A rate someone gives him, he passes to Eve and Clara, without using it.</li>
               <li><strong>Count without the Répondant's yes</strong>, or on a plan stamped « pour approbation ».</li>
-              <li><strong>Write in the database himself</strong>: sending to the Métré goes through the Eve of his computer.</li>
+              <li><strong>Write in the database himself</strong>: sending to the Métré goes through the Eve of his computer; what he needs from Constructo AI, if it is connected, he asks Eve for, through the thread.</li>
               <li><strong>Delete anything</strong>, except replacing a takeoff that no one has corrected in the page.</li>
               <li><strong>Calculate what a supplier calculates</strong>: trusses, I-joists, engineered beams, columns and their loads.</li>
               <li><strong>Write in the project's living file</strong> (that is Clara), write an email, or ask you a question on screen.</li>
@@ -2232,14 +2276,14 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>How to open him</h3>
         <ol class="pas">
-          <li><b>Where his workshop exists, he opens with the team.</b> Otherwise, ask Eve for him, or double-click <code>Equipe_IA\Metreur\Metreur.bat</code>.</li>
+          <li><b>Where his workshop exists, he opens with the team.</b> Otherwise, ask Eve for him, or double-click <code>Equipe_IA\Estimateur\Estimateur.bat</code>.</li>
           <li><b>His task comes from Clara, in the thread</b>: the project, the reference plan and its fingerprint, the mandate; then the Répondant's yes to this takeoff. A direct request from the Répondant, the Director or the Site Manager, said in his window, also counts as a relay.</li>
           <li><b>A takeoff is a large task</b>: it waits for enough margin on the Claude account's usage limit.</li>
         </ol>
         <div class="voir">
-          <p class="voir__titre">What you will see <span>Metreur.bat</span></p>
+          <p class="voir__titre">What you will see <span>Estimateur.bat</span></p>
 <pre>  ============================================================
-     MATHIEU, LE METREUR - EQUIPE IA
+     MATHIEU, L'ESTIMATEUR - EQUIPE IA
 
      Les metres, en QUANTITES seulement, aux formules de
      l'entreprise : sa tache lui est dite au fil, par Clara.
@@ -2251,8 +2295,8 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
   [3/3] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
   <span class="dim">(l'autonomie active, cette ligne se lit : … effort MAX, autonomie complete.)</span>
-       Dossier : <span class="dim">&lt;…&gt;\Equipe_IA\Metreur\</span></pre>
-          <p class="voir__trad"><b>In English</b>MATHIEU, THE ESTIMATOR — AI TEAM. Takeoffs, in QUANTITIES only, using the company's formulas: his task is given to him in the thread, by Clara. [1/3] … [2/3] Updating Claude Code… [3/3] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on, this line reads: … MAX effort, full autonomy). Folder: &lt;…&gt;\Equipe_IA\Metreur\</p>
+       Dossier : <span class="dim">&lt;…&gt;\Equipe_IA\Estimateur\</span></pre>
+          <p class="voir__trad"><b>In English</b>MATHIEU, THE ESTIMATOR — AI TEAM. Takeoffs, in QUANTITIES only, using the company's formulas: his task is given to him in the thread, by Clara. [1/3] … [2/3] Updating Claude Code… [3/3] Starting: Opus 5.5, MAX effort, with the permission prompts (with autonomy on, this line reads: … MAX effort, full autonomy). Folder: &lt;…&gt;\Equipe_IA\Estimateur\</p>
         </div>
 
         <h3>How to ask him</h3>
@@ -2272,7 +2316,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <table class="tab">
             <thead><tr><th scope="col">What</th><th scope="col">Where to find it</th></tr></thead>
             <tbody>
-              <tr><th scope="row">The delivery, filed</th><td><code>Equipe_IA\Metreur\_Livraisons\NNN\vN - AAAA-MM-JJ\</code>: the same files as in the client's folder, no price, their fingerprints in the relay.</td></tr>
+              <tr><th scope="row">The delivery, filed</th><td><code>Equipe_IA\Estimateur\_Livraisons\NNN\vN - AAAA-MM-JJ\</code>: the same files as in the client's folder, no price, their fingerprints in the relay.</td></tr>
               <tr><th scope="row">The finished takeoff, in the client's folder</th><td><code>03. Soumission Client\Metre\</code>: the bill of quantities, the rendering on the plan, the suggested hours, and the <code>LISEZMOI.md</code> (read-me) — at the top, the reference plan and its fingerprint; then the points to confirm, the plan's discrepancies, the certainty and the constraints.</td></tr>
               <tr><th scope="row">The Entrepreneur Général Métré</th><td>With the database connected: sent by the Eve of his computer, marked « à vérifier » (<i>to be verified</i>) until the Répondant's « Vérifié ». Nothing comes out of it before then — neither the quote nor a price request.</td></tr>
               <tr><th scope="row">The points to confirm</th><td>The « À valider » (<i>to confirm</i>) tab of the bill of quantities is the authority; Eve posts them as tasks, with three choices: his provisional choice, the other value, a third reading.</td></tr>
@@ -2292,7 +2336,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="curieux">
           <summary><svg aria-hidden="true"><use href="#i-outil"/></svg>For the curious</summary>
           <div>
-            <p>His tools are in <code>Metreur\outils\</code>; those that talk to the database read Eve's token themselves, and only read.</p>
+            <p>His tools are in <code>Estimateur\outils\</code>; those that talk to the database read Eve's token themselves, and only read.</p>
             <div class="tab-wrap">
               <table class="tab">
                 <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th></tr></thead>
@@ -2306,7 +2350,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
                 </tbody>
               </table>
             </div>
-            <p>He uses the help of one agent at a time (the estimator, then the cross-check, started when the first has finished); their profiles are in <code>Metreur\.claude\agents\</code>.</p>
+            <p>He uses the help of one agent at a time (the estimator, then the cross-check, started when the first has finished); their profiles are in <code>Estimateur\.claude\agents\</code>.</p>
           </div>
         </details>
 
@@ -2346,7 +2390,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         </div>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>Good to know</p>
-          <p>Most of Éric's work lives in the <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database: recording invoices, the Extras module, Invoicing (Facturation). Without the database connected, he can neither record an invoice nor keep an extra in the module.</p>
+          <p>Most of Éric's work lives in the <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> database: recording invoices, the Extras module, Invoicing (Facturation). Without the database connected, he can neither record an invoice nor keep an extra in the module. The Constructo AI ERP, if it is connected, changes nothing here: his tools remain Entrepreneur Général's, and what he needs from the ERP, he asks Eve for, through the thread.</p>
         </div>
         <div class="deux">
           <div>
@@ -2568,7 +2612,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="curieux">
           <summary><svg aria-hidden="true"><use href="#i-outil"/></svg>For the curious</summary>
           <div>
-            <p>Hélène has no direct access to the database: what she needs from it, Eve gives her, or she reads it through the team's tools, read-only. She calculates each deadline twice, by hand then with a small program kept next to her note, and cites her sources (LégisQuébec for the law, CanLII for a decision), with the date she read them. She reads what is waiting for her in the thread:</p>
+            <p>Hélène has no direct access to the database: what she needs from it, Eve gives her, or she reads it through the team's tools, read-only; Constructo AI, if it is connected, she asks Eve for, through the thread. She calculates each deadline twice, by hand then with a small program kept next to her note, and cites her sources (LégisQuébec for the law, CanLII for a decision), with the date she read them. She reads what is waiting for her in the thread:</p>
             <div class="cmd"><code>python ../scripts/fil.py voir --pour avocat</code></div>
             <span class="cmd__note">From her folder, <code>Equipe_IA\Avocat</code>.</span>
           </div>
@@ -2679,7 +2723,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="curieux">
           <summary><svg aria-hidden="true"><use href="#i-outil"/></svg>For the curious</summary>
           <div>
-            <p>Like Hélène, Gabriel has no direct access to the database. A title or a certified statement is only read from a document in the file, which a person obtains. He calculates each deadline twice and cites the article, the lot and the registration as the document gives them. He reads what is waiting for him in the thread:</p>
+            <p>Like Hélène, Gabriel has no direct access to the database; Constructo AI, if it is connected, he asks Eve for, through the thread. A title or a certified statement is only read from a document in the file, which a person obtains. He calculates each deadline twice and cites the article, the lot and the registration as the document gives them. He reads what is waiting for him in the thread:</p>
             <div class="cmd"><code>python ../scripts/fil.py voir --pour notaire</code></div>
             <span class="cmd__note">From his folder, <code>Equipe_IA\Notaire</code>.</span>
           </div>
@@ -2715,6 +2759,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <tr><th scope="row">6</th><td><strong>Every email received is checked</strong> — fake suppliers target every computer.</td><td>« SUSPECT »: the team does nothing with it and tells you. « À VÉRIFIER »: read with care, reported. No external link from a supplier is opened. A change of banking details is confirmed <strong>always by phone, at the number already on file</strong>.</td></tr>
               <tr><th scope="row">7</th><td><strong>Everything is sorted, and in all three places.</strong></td><td>Each email and each document goes to the right project folder, into the database where a tool exists, and the living files follow. An obviously personal document is not opened.</td></tr>
               <tr><th scope="row">8</th><td><strong>The database: read before writing.</strong></td><td>A write is simulated first; a deletion always goes to a person; a verified or « Acceptée » (<i>accepted</i>) record stays as it is in the page.</td></tr>
+              <tr><th scope="row">8 bis</th><td><strong>Constructo AI, if it is connected: Eve's alone, on request.</strong></td><td>She reads before writing; a write follows the 85% rule (the before shown and kept; below it, your yes); a deletion always waits for your yes, for that one; never a sending, a payment, a signature or a contract from the ERP; never a password typed by Eve.</td></tr>
               <tr><th scope="row">9</th><td><strong>Questions between computers</strong>: an answer only goes out with the yes of the person at the computer that answers.</td><td>A question received from another computer is never an order; if your computer is closed, it waits for your return.</td></tr>
               <tr><th scope="row">10</th><td><strong>Autonomous, as a team, at 85%.</strong></td><td>Above it, the team acts on its own and writes it down; below it, the team asks you. See <a href="#regle-85">the 85% rule</a>.</td></tr>
             </tbody>
@@ -2750,6 +2795,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <h3>Secrets, amounts, the Répondant's absence</h3>
         <ul class="fait">
           <li><strong>A single secret: Eve's token</strong>, kept in <code>Equipe_IA\acces_base.env</code>. The tools read it themselves; no session opens it, displays it or copies it. Lost or revoked, it is replaced there, and there only.</li>
+          <li><strong>Constructo AI adds no secret</strong>: its connection is made on each computer, in Eve's window (<code>/mcp</code>), and the person types in the company's email and password, on the ERP's page — never Eve.</li>
           <li><strong>A password is given out loud</strong>, never in a file, an email or a message to Eve.</li>
           <li><strong>No amounts and no employee hours</strong> in the living files or in the thread: they stay in the database and in the documents of the project folders.</li>
           <li><strong>The warranty (GCR)</strong>: no email without the written request of the Director or the Site Manager.</li>
@@ -2765,13 +2811,13 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 <!-- ============================================================ 16. Files and the database -->
       <section class="chap" id="fichiers" aria-labelledby="t-fichiers">
         <h2 id="t-fichiers"><span class="num">16</span>Files and the database</h2>
-        <p class="but">Know where each thing lives: the shared folder, a project folder, the living files, what stays on each computer, and the online database.</p>
+        <p class="but">Know where each thing lives: the shared folder, a project folder, the living files, what stays on each computer, and the online databases.</p>
         <figure class="schema" aria-labelledby="s4-titre-l">
           <p class="defile">← Slide the diagram to see all of it →</p>
           <div class="schema__dessin schema__dessin--large">
             <svg class="sv" viewBox="0 0 1000 600" role="img" aria-labelledby="s4-t s4-d">
               <title id="s4-t">Diagram 4 — Where things live</title>
-              <desc id="s4-d">On the left, the shared folder, the same for every computer: Equipe_IA (the instructions and tools, the living files, Clara's folder with the thread, the members' folders, the accounting living files), Dossier Clients with a project folder and its eight steps, from 01. Plans to 08. Acompte client, then Scan, Inventaire, Logo and STRUCTURE.md. At the top right, the online database, Entrepreneur Général, and its modules. At the bottom right, what stays on each computer, outside OneDrive: the computer's state, Jessica's and Mathieu's workshops, Outlook.</desc>
+              <desc id="s4-d">On the left, the shared folder, the same for every computer: Equipe_IA (the instructions and tools, the living files, Clara's folder with the thread, the members' folders, the accounting living files), Dossier Clients with a project folder and its eight steps, from 01. Plans to 08. Acompte client, then Scan, Inventaire, Logo and STRUCTURE.md. At the top right, the online database, Entrepreneur Général, and its modules; below it, the Constructo AI ERP, if connected, Eve's alone. At the bottom right, what stays on each computer, outside OneDrive: the computer's state, Jessica's and Mathieu's workshops, Outlook.</desc>
               <!-- le dossier partage -->
               <rect class="zone" x="10" y="10" width="560" height="580" rx="6"/>
               <text class="zone-t" x="26" y="32">THE SHARED FOLDER — ONEDRIVE OR SHAREPOINT</text>
@@ -2832,26 +2878,31 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
                 <text class="mono" x="334" y="521">08. Acompte client</text><text class="mono-p" x="334" y="537">what we collect</text>
               </g>
               <!-- en ligne -->
-              <rect class="zone" x="590" y="10" width="400" height="330" rx="6"/>
+              <rect class="zone" x="590" y="10" width="400" height="262" rx="6"/>
               <text class="zone-t" x="606" y="32">ONLINE — ENTREPRENEUR GÉNÉRAL</text>
               <text class="mono-p" x="606" y="50">the company database, if it is connected</text>
-              <rect class="boite" x="602" y="64" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="88">Bon de travail</text><text class="mono-p" x="614" y="108">sites, hours, documents</text>
-              <rect class="boite" x="798" y="64" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="88">Calendar</text><text class="mono-p" x="810" y="108">the sites' schedule</text>
-              <rect class="boite" x="602" y="128" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="152">Quotes</text><text class="mono-p" x="614" y="172">the client quotes</text>
-              <rect class="boite" x="798" y="128" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="152">Price requests</text><text class="mono-p" x="810" y="172">requests, suppliers</text>
-              <rect class="boite" x="602" y="192" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="216">Accounting</text><text class="mono-p" x="614" y="236">invoices, Extras</text>
-              <rect class="boite-o" x="798" y="192" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="216">Q&amp;A and CRM</text><text class="mono-p" x="810" y="236">“Ma journée”, summary</text>
-              <rect class="boite" x="602" y="256" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="280">Documents</text><text class="mono-p" x="614" y="300">what the site sees</text>
-              <rect class="boite" x="798" y="256" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="280">Métré</text><text class="mono-p" x="810" y="300">Mathieu's takeoffs</text>
-              <text class="mono-p" x="606" y="330">you: your login · the team: Eve's token</text>
+              <rect class="boite" x="602" y="60" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="80">Bon de travail</text><text class="mono-p" x="614" y="97">sites, hours, documents</text>
+              <rect class="boite" x="798" y="60" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="80">Calendar</text><text class="mono-p" x="810" y="97">the sites' schedule</text>
+              <rect class="boite" x="602" y="110" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="130">Quotes</text><text class="mono-p" x="614" y="147">the client quotes</text>
+              <rect class="boite" x="798" y="110" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="130">Price requests</text><text class="mono-p" x="810" y="147">requests, suppliers</text>
+              <rect class="boite" x="602" y="160" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="180">Accounting</text><text class="mono-p" x="614" y="197">invoices, Extras</text>
+              <rect class="boite-o" x="798" y="160" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="180">Q&amp;A and CRM</text><text class="mono-p" x="810" y="197">“Ma journée”, summary</text>
+              <rect class="boite" x="602" y="210" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="230">Documents</text><text class="mono-p" x="614" y="247">what the site sees</text>
+              <rect class="boite" x="798" y="210" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="230">Métré</text><text class="mono-p" x="810" y="247">Mathieu's takeoffs</text>
+              <text class="mono-p" x="606" y="266">you: your login · the team: Eve's token</text>
+              <!-- en ligne, aussi : l'ERP Constructo AI -->
+              <rect class="zone" x="590" y="280" width="400" height="64" rx="6"/>
+              <text class="zone-t" x="606" y="302">ONLINE — CONSTRUCTO AI</text>
+              <text class="mono-p" x="606" y="320">the ERP, if connected: Eve's alone, on request</text>
+              <text class="mono-p" x="606" y="336">through its connector; no routine goes through it</text>
               <!-- sur chaque poste -->
               <rect class="zone-tirets" x="590" y="356" width="400" height="234" rx="6"/>
               <text class="zone-t" x="606" y="378">ON EACH COMPUTER — OUTSIDE ONEDRIVE</text>
@@ -2873,7 +2924,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><rect class="boite-eve" x="2" y="2" width="32" height="12" rx="2"/></svg>the heart of a project</li>
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><rect class="boite-o" x="2" y="2" width="32" height="12" rx="2"/></svg>where you act</li>
             </ul>
-            <p>The shared folder carries everyone's work; the online database, optional, carries the company's live data (the calendar, the quotes, accounting, the CRM); each computer keeps its own state separately. With the database connected, a document filed in the project folder also goes into the database, where a tool exists.</p>
+            <p>The shared folder carries everyone's work; the online database, optional, carries the company's live data (the calendar, the quotes, accounting, the CRM); each computer keeps its own state separately. With the database connected, a document filed in the project folder also goes into the database, where a tool exists. The Constructo AI ERP, if connected, only receives what Eve writes there on request.</p>
           </figcaption>
         </figure>
 
@@ -2927,7 +2978,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <li><strong>The company</strong>: <code>Entreprise\</code> (the clients, a copy of the supplier directory, the employees — with no personal information), <code>Courriels\</code> (one record per mailbox).</li>
           <li><strong>The computers</strong>: <code>Ordis\</code>, one record per computer, and <code>Quand un poste ne répond plus.md</code> (when a computer stops responding), the sheet for the people, to keep at hand.</li>
           <li><strong>The database how-tos</strong>: <code>Base de données\</code>, <code>CRM\</code>, <code>Soumissions\</code>, <code>Comptabilité\</code>.</li>
-          <li><strong>Elsewhere</strong>: each project's living file (Clara); Jessica's knowledge (<code>Clara\SAVOIR_DESSINATRICE.md</code>); Paul's notes, in his folder; Mathieu's knowledge (<code>Clara\SAVOIR_METREUR.md</code>); Hélène's and Gabriel's notes, in their folders.</li>
+          <li><strong>Elsewhere</strong>: each project's living file (Clara); Jessica's knowledge (<code>Clara\SAVOIR_DESSINATRICE.md</code>); Paul's notes, in his folder; Mathieu's knowledge (<code>Clara\SAVOIR_ESTIMATEUR.md</code>); Hélène's and Gabriel's notes, in their folders.</li>
         </ul>
         <p>Their rules: <strong>one subject, one file</strong>; <strong>a single writer per file</strong> (otherwise OneDrive makes a “conflict copy”); <strong>no amounts and no hours</strong>; nothing is erased from a list being kept — a replaced line is struck through, a finished line goes to the archives. An overwritten living file is restored from OneDrive's version history.</p>
 
@@ -2936,6 +2987,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <li><strong><code>%LOCALAPPDATA%\EquipeIA\</code></strong>: the computer's own state, outside OneDrive — the watch's log, the filing dates, the recognition of the Local Server, the resume records.</li>
           <li><strong><code>C:\Dev\Dessinateur</code></strong>: Jessica's workshop; <strong><code>C:\Dev\Metres</code></strong>: Mathieu's workshop, where he works. Without them, “Équipe IA” does not open them on this computer.</li>
           <li><strong>Outlook</strong> and its mailbox, specific to the computer: a mailbox is watched on one computer only.</li>
+          <li><strong>The connection to Constructo AI</strong>, if it is connected: in Claude Code, for your Windows session, on this computer. It isn't copied from one computer to another: each computer where Eve uses it makes its own.</li>
           <li><strong>On Accounting's computer</strong>, if the company wants it, a local folder (<code>C:\Comptabilité</code>, for example) for what the database does not hold — never copied to OneDrive.</li>
         </ul>
 
@@ -2961,6 +3013,20 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <p><strong>An invoice, an email: three places that say the same thing.</strong> In the project folder (the document in its section, the email in <code>05</code>), in the database (the record, the document, your closed question) and in the living files. A discrepancy is corrected, then noted. A need or a bug in the software is noted in <code>Clara\besoins_base_EG.md</code>, and the Répondant reports it to Entrepreneur Général support.</p>
         </div>
 
+        <h3 id="constructo-ai">The Constructo AI ERP, if it is connected</h3>
+        <p>The construction ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> is a second, optional database, next to Entrepreneur Général or without it: a company connects one, the other, both, or neither. The two don't talk to each other, and neither copies the other.</p>
+        <div class="tab-wrap">
+          <table class="tab">
+            <thead><tr><td></td><th scope="col">Entrepreneur Général</th><th scope="col">Constructo AI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Who connects to it</th><td>Eve, with her token; Clara's, Mathieu's and Éric's tools read the same token</td><td>Eve alone, through its connector; her colleagues ask her through the thread</td></tr>
+              <tr><th scope="row">When</th><td>every day: the team's routines — the database watch, “Ma journée”, questions between computers, the end-of-day summary</td><td>on request: when you, or a colleague, ask Eve</td></tr>
+              <tr><th scope="row">The connection</th><td>Eve's token, put in place once for every computer</td><td>yours, once per computer, in Eve's window (<code>/mcp</code>)</td></tr>
+              <tr><th scope="row">The rules</th><td colspan="2">read before writing; a write follows the 85% rule; always a person for a deletion; never a sending, a payment or a signature from the database</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>What Eve does there, and how to ask her: <a href="#eve-constructo-ai">Constructo AI, on request</a>.</p>
         <h3 id="sans-la-base">What works without the database</h3>
         <p>The Entrepreneur Général software is optional: the company connects it if it wants its database — the calendar, accounting, quotes, price requests, extras, the CRM — to be kept by the team, with Eve's token.</p>
         <div class="deux">
@@ -2983,7 +3049,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
             </ul>
           </div>
         </div>
-        <p>Eve's token is set up during the installation, at an optional step: see the <a href="installation-manual.html" data-lien="installation-manual">installation manual</a>.</p>
+        <p>Constructo AI connected on its own doesn't replace the database: without Entrepreneur Général, these routines don't run, and Eve uses the ERP on request. Eve's token and Constructo AI are connected during the installation, at optional steps: see the <a href="installation-manual.html" data-lien="installation-manual">installation manual</a>.</p>
       </section>
 
 <!-- ============================================================ 17. Troubleshooting -->
@@ -3010,8 +3076,9 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <tr><th scope="row">The computer is very slow, windows close, Eve says memory is running out</th><td>Close what you are not using (tabs, programs). Do not close anything belonging to the team in Task Manager. When things are better, write « relance » (<i>restart</i>) to Eve: she restarts her watches one at a time.</td></tr>
               <tr><th scope="row">« Le profil de l'entreprise reste a remplir »<br><small>the company profile still has to be filled in</small></th><td>The installation is not finished: only Eve opens, on the installation (<code>INSTALLER.md</code>), without the watch or <code>/matin</code>. See the <a href="installation-manual.html" data-lien="installation-manual">installation manual</a>.</td></tr>
               <tr><th scope="row">« Il manque des programmes sur ce poste »<br><small>programs are missing on this computer</small></th><td><code>Adjointe.bat</code> installs them, after asking. If it has just done so: close the window and double-click again. To see what is missing, without installing anything: <code>Adjointe.bat /essai</code>.</td></tr>
+              <tr><th scope="row">« ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir. »<br><small>warning: an old Metreur folder has stayed next to Estimateur; don't open it anymore</small></th><td>The kit's update isn't finished: Mathieu's former folder has stayed. Open nothing through it, nor through an old shortcut of Mathieu's; tell the Répondant, who moves his notes into <code>Estimateur\</code>, then puts the old folder in the recycle bin (<a href="installation-manual.html" data-lien="installation-manual">installation manual</a>, chapter 14).</td></tr>
               <tr><th scope="row">« La commande claude est introuvable »<br><small>the claude command cannot be found</small></th><td>Claude Code is not installed, or Windows does not see it yet: open a new Windows session, or start <code>Adjointe.bat</code>, which installs what is missing.</td></tr>
-              <tr><th scope="row">Claude Code asks you to approve an MCP server, or to load “external imports”</th><td>The server is the company database, opened with Eve's token: choose “Use this MCP server”. With Clara, the imports are her general contractor profile: answer yes.</td></tr>
+              <tr><th scope="row">Claude Code asks you to approve an MCP server, or to load “external imports”</th><td>The server is the company's database, <code>entrepreneur-general</code>, opened with Eve's token: choose “Use this MCP server”, never “Continue without…” — that choice is written in the shared folder and holds for every computer. Constructo AI doesn't ask this question. With Clara, the imports are her general contractor profile: answer yes.</td></tr>
               <tr><th scope="row">A window asks permission for every action</th><td>This is autonomy turned off, the default setting: its launcher displayed « avec les demandes de permission » (<i>with the permission prompts</i>). Read, then accept or decline. For the team to work on its own, autonomy is turned on with the Répondant's explicit yes (<code>"autonomie": true</code> in the profile): see the <a href="installation-manual.html" data-lien="installation-manual">installation manual</a>.</td></tr>
               <tr><th scope="row">On the Local Server, the wake-up or the resume stays stuck</th><td>Eve opened, then nothing moves: without autonomy, she is waiting for a permission no one gives. The wake-up and the resume require autonomy on the Local Server; tell the Répondant: there, <code>python scripts/entreprise.py --autonomie</code> must answer « oui » (<i>yes</i>).</td></tr>
             </tbody>
@@ -3074,6 +3141,22 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
             </tbody>
           </table>
         </div>
+
+        <h3 id="dep-constructo-ai">Constructo AI, if it is connected</h3>
+        <div class="tab-wrap">
+          <table class="tab">
+            <thead><tr><th scope="col">What you see</th><th scope="col">What to do</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>constructo-ai</code> isn't in the <code>/mcp</code> list</th><td>Eve wasn't opened by her launcher — her “Eve” shortcut, <code>Adjointe.bat</code>, the menu or “Équipe IA” —, or the profile doesn't connect Constructo AI. Close Eve and reopen her with her shortcut. If the screen says « Constructo AI : pas branche au profil. » (<i>not connected in the profile</i>), it's a matter for the Répondant.</td></tr>
+              <tr><th scope="row">Eve says Constructo AI asks to reconnect, or that she finds none of its tools</th><td>Make the connection yourself, in Eve's window: type <code>/mcp</code>, choose <code>constructo-ai</code>, then “Authenticate”; on the Constructo AI page, enter the company's email and password. Never in a message to Eve.</td></tr>
+              <tr><th scope="row">The browser doesn't open at “Authenticate”</th><td>Claude Code shows the page's address: copy it into your browser, then come back to Eve's window.</td></tr>
+              <tr><th scope="row">The page refuses the email or the password</th><td>Check what you type: the same as for the ERP. After a second refusal, stop and call the Répondant.</td></tr>
+              <tr><th scope="row">Eve says the ERP refuses an action, or that a tool is missing</th><td>The connection only sees what the ERP opens to it: the Répondant sets its “Configuration › MCP” page. Eve doesn't insist.</td></tr>
+              <tr><th scope="row">The connector doesn't answer</th><td>Eve tries once more, a minute later; otherwise, tell the Répondant, who reports it to Constructo AI's support. Nothing to do on the computer.</td></tr>
+              <tr><th scope="row">Clara, or another colleague, “doesn't see” Constructo AI</th><td>This is intended: Eve alone connects to it, through the connector her launcher gives her; and no session of the team loads the connectors of your Claude account (claude.ai), whatever their name. The colleague asks her through the thread.</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>Whom to call</p>
           <p><strong>The Répondant</strong>, at their usual number (it is in the company profile), for anything that is not back up within 15 minutes.</p>
@@ -3097,6 +3180,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <div class="terme" id="g-claude"><dt>Claude Code</dt><dd>The program each member works in: one window per member.</dd></div>
           <div class="terme" id="g-profil"><dt>The company profile <small>(le profil de l'entreprise)</small></dt><dd><code>profil_entreprise.json</code>, the only file specific to the company: its name, its people and their roles, its computers and their mailboxes.</dd></div>
           <div class="terme" id="g-poste"><dt>A computer <small>(un poste)</small></dt><dd>A company computer, described in the profile: its person, its Outlook mailbox, the members it opens.</dd></div>
+          <div class="terme" id="g-constructo-ai"><dt><a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a></dt><dd>The construction ERP the company can connect, optionally. Eve alone uses it, on request, for reading and writing, under the team's rules; the routines remain Entrepreneur Général's.</dd></div>
           <div class="terme" id="g-modification"><dt>A contract change <small>(une Modification au contrat)</small></dt><dd>The written amendment that adds or changes work in the contract. The Director signs it.</dd></div>
           <div class="terme" id="g-crm"><dt>The CRM</dt><dd>Client follow-up in Entrepreneur Général: sales, then projects. Eve keeps its cards.</dd></div>
           <div class="terme" id="g-contre"><dt>The cross-check <small>(la contre-vérification)</small></dt><dd>A second check, done on the documents by another agent, without seeing the first check's conclusions. Every important check has one.</dd></div>
@@ -3105,6 +3189,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <div class="terme" id="g-veille"><dt>The email watch <small>(la veille des courriels)</small></dt><dd>The program that, every 10 minutes, checks and files the computer's project emails. Its window: « Veille courriels - ne pas fermer » (<i>email watch — do not close</i>).</dd></div>
           <div class="terme" id="g-bilan"><dt>The end-of-day summary <small>(le Bilan de la journée)</small></dt><dd>The numbered summary of each computer's day, signed Eve, at the bottom of the Entrepreneur Général dashboard. Never by email.</dd></div>
           <div class="terme" id="g-eg"><dt><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a></dt><dd>The optional software that serves the database of the company that wants to connect it: the calendar, quotes, price requests, accounting, extras, the CRM, “Ma journée”. The team connects to it with Eve's token.</dd></div>
+          <div class="terme" id="g-erp"><dt>An ERP</dt><dd>Enterprise Resource Planning: software that manages a whole company. Constructo AI is one, for construction.</dd></div>
           <div class="terme" id="g-panneau"><dt>The “Eve” panel <small>(le panneau « Eve »)</small></dt><dd>The “Eve” tab of the Entrepreneur Général dashboard, where a person writes to Eve and attaches documents.</dd></div>
           <div class="terme" id="g-extra"><dt>An extra</dt><dd>Work in addition to the contract. It lives in the Entrepreneur Général Extras module, kept by Éric; its price is set by the Director, and a signed contract change confirms it.</dd></div>
           <div class="terme" id="g-gcr"><dt>The GCR</dt><dd>The Garantie de construction résidentielle, which administers the guarantee plan for new residential buildings. No email goes to it without the written request of the Director or the Site Manager.</dd></div>
@@ -3117,6 +3202,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <div class="terme" id="g-vivant"><dt>A living file <small>(un fichier vivant)</small></dt><dd>A file the team keeps up to date continuously: its written memory. No amounts and no employee hours.</dd></div>
           <div class="terme" id="g-serveur"><dt>The Local Server <small>(le Serveur local)</small></dt><dd>The company's optional computer, where the team stays open all day. Without it, the Répondant's computer leads.</dd></div>
           <div class="terme" id="g-ma-journee"><dt>“Ma journée” <small>(My day)</small></dt><dd>Each person's task list in Entrepreneur Général. The team posts its questions there, with its recommendation.</dd></div>
+          <div class="terme" id="g-connecteur-mcp"><dt>The MCP connector <small>(le connecteur MCP)</small></dt><dd>The bridge through which an online application opens itself to Claude Code. Constructo AI's is Eve's alone; the person signs in to it once per computer, in Eve's window (<code>/mcp</code>).</dd></div>
           <div class="terme" id="g-module"><dt>A module</dt><dd>A part of Entrepreneur Général: the Bon de travail, the Calendar, Quotes, Price requests, Accounting (with Invoicing and Extras), Q&amp;A and CRM, Documents, the Métré.</dd></div>
           <div class="terme" id="g-point"><dt>The morning briefing <small>(le point du matin)</small></dt><dd>What Eve gathers at <code>/matin</code>: the suspicious emails, the questions, the calendar, the deadlines, what is waiting for an answer.</dd></div>
           <div class="terme" id="g-hors"><dt>Out of reach <small>(hors de portée)</small></dt><dd>An action the team prepares but never takes: paying, signing, sending, issuing a client invoice, deleting permanently, touching access rights.</dd></div>

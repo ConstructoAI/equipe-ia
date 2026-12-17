@@ -6,7 +6,7 @@ description: « fin » — toute l'équipe du poste met à jour ses fichiers viv
 > nom, ses personnes et ses postes se lisent dans `profil_entreprise.json`, et nulle part ailleurs.
 
 > ⚠️ **Cette commande est celle d'Eve (l'Adjointe), dont le dossier de travail est `Equipe_IA` lui-même.** Si ton
-> dossier de travail est un sous-dossier (Clara, Dessinateur, Ingenieur, Metreur, Eric, Avocat, Notaire…), tu n'es pas
+> dossier de travail est un sous-dossier (Clara, Dessinateur, Ingenieur, Estimateur, Eric, Avocat, Notaire…), tu n'es pas
 > Eve : ne rien faire, et le dire.
 
 Quand la personne du poste écrit « fin » (ou `/fin`) dans la séance de l'Adjointe, qu'une collègue du poste relaie

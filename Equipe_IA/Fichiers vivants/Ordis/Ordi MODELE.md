@@ -111,8 +111,12 @@ OneDrive). Relevé : `Get-Process OneDrive -ErrorAction SilentlyContinue`, la cl
 ## Les clés et les fichiers d'état locaux
 
 _Écrire : le jeton d'Eve vu de ce poste — il est partagé (`Equipe_IA\acces_base.env`) : valable ou non, jamais sa
-valeur ; toute autre clé propre au poste : présente ou absente, et son chemin, hors du dossier partagé ; les fichiers
-d'état de `%LOCALAPPDATA%\EquipeIA`, et ce qu'ils disent. Relevé : `python scripts/acces_base.py --verifier`,
+valeur ; Constructo AI, s'il est branché : ce que répond `python scripts/entreprise.py --constructo-ai`, et l'état de
+`constructo-ai` dans `/mcp`, dans la séance d'Eve ouverte par `Adjointe.bat` (connecté, à authentifier, ou absent de
+la liste ; sans objet si personne ne s'en sert sur ce poste), avec la date — jamais le courriel ni le mot de passe de
+l'entreprise ; toute autre clé propre au poste : présente ou absente, et son chemin, hors du dossier partagé ; les
+fichiers d'état de `%LOCALAPPDATA%\EquipeIA`, et ce qu'ils disent. Relevé : `python scripts/acces_base.py --verifier`,
+`python scripts/entreprise.py --constructo-ai`, `/mcp` (par la personne, dans la séance d'Eve),
 `Get-ChildItem "$env:LOCALAPPDATA\EquipeIA"`._
 
 | Fichier | Ce qu'il dit |
@@ -123,6 +127,7 @@ d'état de `%LOCALAPPDATA%\EquipeIA`, et ce qu'ils disent. Relevé : `python scr
 | `classer_courriels.json` | la date du dernier rangement : présent, le premier passage de la veille est fait |
 | `classer_courriels_pieces.json`, `reponses_vues.json`, `conversation_vue*.json`… | ce que les scripts ont déjà traité ici |
 | `reprise\` | au Serveur local : les fiches de reprise, une par démarrage (`/reprise`) |
+| `constructo_ai\` | l'avant des écritures d'Eve dans Constructo AI, un fichier par geste (`CLAUDE.md`, règle 8 bis) : il peut porter des montants, il reste hors du dossier partagé |
 | `coherence_AAAA-MM-JJ.txt` | au poste qui mène : le rapport du contrôle de cohérence du soir, lu au `/matin` suivant |
 | les exports du registre (`*.reg`) | pris avant un geste risqué sur Outlook ou sur les comptes (§ Les leçons) |
 
@@ -182,6 +187,9 @@ cette section : garder son titre exact, et la forme `- [ ] …`._
 - [ ] Microsoft Teams, s'il sert.
 - [ ] Le raccourci du lanceur sur le Bureau.
 - [ ] Équipe IA : la mise en place sur ce poste (`Équipe IA sur chaque poste.md`, § 2).
+- [ ] Constructo AI, si le profil le branche (`python scripts/entreprise.py --constructo-ai`) et si la personne s'en
+  sert — au Serveur local, toujours : la connexion par `/mcp`, faite par la personne, puis un essai en lecture
+  (`Équipe IA sur chaque poste.md`, § 2, étape 1 bis) ; sans objet sinon.
 - [ ] La fiche des personnes, `Quand un poste ne répond plus.md`, remise à la personne du poste.
 - [ ] Au Serveur local seulement : la tâche du réveil, éprouvée (`"Equipe IA - reveil.bat" --voir`) ; celle de la
   reprise (`python scripts/reprise_equipe.py --voir`) ; l'arrêt du soir, s'il est voulu ; le réglage des mises à jour

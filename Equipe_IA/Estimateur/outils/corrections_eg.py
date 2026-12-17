@@ -1,7 +1,7 @@
 # Lecture SEULE, en ligne : ce qui a changé dans un document du Métré d'Entrepreneur Général depuis l'import d'un
 # métré de l'IA — les mesures ajoutées, retirées et corrigées dans la page. « Avant », c'est l'échange gardé sur le
-# poste ; « après », ce que le serveur a aujourd'hui. La boucle d'apprentissage du Métreur : chaque vraie correction a
-# une cause, qui devient une leçon.
+# poste ; « après », ce que le serveur a aujourd'hui. La boucle d'apprentissage de l'Estimateur : chaque vraie
+# correction a une cause, qui devient une leçon.
 #
 #   python -B -X utf8 outils/corrections_eg.py <document_id> "<echange.json>" [<sortie.json>]   (depuis le dossier de
 #   Mathieu ; des barres obliques, pour que la commande marche dans Bash comme dans PowerShell)
@@ -28,7 +28,7 @@ import urllib.request
 from collections import Counter
 
 sys.dont_write_bytecode = True
-# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Metreur\outils\x.py), jamais
+# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Estimateur\outils\x.py), jamais
 # d'après le dossier courant.
 SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
 sys.path.insert(0, SCRIPTS)
@@ -58,7 +58,8 @@ cle = acces_base.jeton()
 cle = cle[0] if isinstance(cle, tuple) else cle
 if not (isinstance(cle, str) and cle.startswith("eg_")):
     sys.exit("jeton d'Eve introuvable ou de forme inattendue (rien n'est affiché)")
-ENTETES = {"Authorization": "Bearer " + cle, "Accept": "application/json", "User-Agent": "corrections_eg.py (Métreur)"}
+ENTETES = {"Authorization": "Bearer " + cle, "Accept": "application/json",
+           "User-Agent": "corrections_eg.py (Estimateur)"}
 del cle
 
 

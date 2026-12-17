@@ -35,6 +35,12 @@
     "serveur_mcp": "https://mcp.entrepreneur-general.ca/mcp"
   },
 
+  "constructo_ai": {
+    "_aide": "Facultatif : l'ERP Constructo AI, par son connecteur MCP (le serveur constructo-ai), pour Eve seule, en lecture et en ecriture, sous les regles de CLAUDE.md (regle 8 bis). Il n'est pas dans .mcp.json : Adjointe.bat le passe a la seule seance d'Eve, a l'adresse serveur_mcp ci-dessous, la seule a tenir a jour. Pour le brancher : actif a true, puis INSTALLER.md, etape 3 bis - dans la seance d'Eve, /mcp, constructo-ai, s'authentifier : la page de Constructo AI demande le courriel et le mot de passe de l'entreprise, que la personne entre elle-meme. L'adresse est celle de la page Configuration > MCP de l'ERP, en https://. Une entreprise peut brancher Entrepreneur General, Constructo AI, les deux ou aucun.",
+    "actif": false,
+    "serveur_mcp": "https://constructo-mcp.onrender.com/mcp"
+  },
+
   "racine_la_plus_longue": 100,
   "_aide_racine_la_plus_longue": "Le nombre de caracteres de la plus longue racine du dossier partage, parmi tous les postes, avant le nom d'un dossier de projet. Les outils refusent un nom de fichier qui ferait depasser 259 caracteres sur ce poste-la.",
   "lecteur_partage": "",
@@ -98,7 +104,7 @@
   "postes": [
     {
       "cle": "repondant",
-      "_aide": "Un poste par ordinateur. 'cle' : un mot en minuscules, sans accent ; il nomme le journal du fil de ce poste. 'session_windows' : le nom de la session Windows (echo %USERNAME%), en minuscules. 'prefixe_fil' : deux lettres, uniques. 'boite_par_defaut' : la boite qu'Outlook sert d'abord sur ce poste ; 'autres_boites' : les autres boites qu'Outlook y sert, s'il y en a (une boite partagee, par exemple). 'sessions' (facultatif) : les sessions de l'equipe que ce poste ouvre avec Equipe IA.bat, parmi eve, clara, metreur, dessinateur, eric, ingenieur, avocat, notaire ; sans cette cle, les sessions de base (eve, clara, metreur, dessinateur, eric). Paul (ingenieur), Helene (avocat) et Gabriel (notaire) s'ouvrent sinon sur demande, par Eve. Eve s'ouvre toujours.",
+      "_aide": "Un poste par ordinateur. 'cle' : un mot en minuscules, sans accent ; il nomme le journal du fil de ce poste. 'session_windows' : le nom de la session Windows (echo %USERNAME%), en minuscules. 'prefixe_fil' : deux lettres, uniques. 'boite_par_defaut' : la boite qu'Outlook sert d'abord sur ce poste ; 'autres_boites' : les autres boites qu'Outlook y sert, s'il y en a (une boite partagee, par exemple). 'sessions' (facultatif) : les sessions de l'equipe que ce poste ouvre avec Equipe IA.bat, parmi eve, clara, dessinateur, ingenieur, estimateur, eric, avocat, notaire ; sans cette cle, les sessions de base (eve, clara, dessinateur, estimateur, eric). Paul (ingenieur), Helene (avocat) et Gabriel (notaire) s'ouvrent sinon sur demande, par Eve. Eve s'ouvre toujours.",
       "nom": "poste du Repondant",
       "personne": "repondant",
       "session_windows": "prenom1",

@@ -11,7 +11,8 @@ REM          S'il en manque, l'installateur est lance : il demande, puis install
 REM    [1/5] Qui est devant le poste ?  scripts\qui.bat, d'apres le profil
 REM    [2/5] La mise a jour de Claude Code, sautee quand Equipe IA.bat l'a faite
 REM    [3/5] Outlook, puis la veille des courriels, dans sa propre fenetre reduite
-REM    [4/5] Le jeton d'Eve pour le serveur MCP du logiciel ; Clara, si ce poste le veut
+REM    [4/5] Les bases : le jeton d'Eve pour Entrepreneur General, le connecteur de
+REM          Constructo AI si le profil le branche ; Clara, si ce poste le veut
 REM    [5/5] Claude Code, avec /matin
 REM
 REM  Tant que le profil de l'entreprise reste a remplir (profil_entreprise.json,
@@ -54,6 +55,15 @@ echo      Elle prepare et elle montre. C'est vous qui tranchez.
 echo   ============================================================
 echo.
 
+REM La garde de l'ancien dossier : une mise a jour copiee par-dessus laisse
+REM l'ancien Metreur\ a cote d'Estimateur\, avec un lanceur qui ne lit pas le
+REM profil. Tant que Metreur\Metreur.bat existe, le dire ici, bien en vue.
+if not exist "%~dp0Metreur\Metreur.bat" goto :sans_ancien_dossier
+echo   ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir.
+echo   Le mettre a la corbeille apres en avoir deplace les notes - NOUVEAUTES.md, etape 4.
+echo.
+:sans_ancien_dossier
+
 REM Le profil de l'entreprise : entreprise.py --verifier rend 1 tant qu'il reste a remplir.
 set "INSTALLATION="
 python scripts\entreprise.py --verifier >nul 2>nul
@@ -88,7 +98,7 @@ echo   Veille des courriels : lancee dans sa propre fenetre, reduite. La laisser
 :veille_faite
 
 echo.
-echo   [4/5] La base de l'entreprise et l'equipe...
+echo   [4/5] Les bases de l'entreprise et l'equipe...
 call :mcp
 call :clara
 
@@ -102,11 +112,11 @@ if not defined AUTONOMIE echo   [5/5] Demarrage : Opus 5.5, effort MAX, avec les
 echo.
 if defined ESSAI goto :fin_essai
 if not defined QUI goto :sans_nom
-call claude %AUTONOMIE% --model claude-opus-5-5 --effort max %SANSMCP% "/matin Bonjour Claude, c'est %QUI%."
+call claude %AUTONOMIE% %MCPCAI% --model claude-opus-5-5 --effort max %SANSMCP% "/matin Bonjour Claude, c'est %QUI%."
 goto :fin
 
 :sans_nom
-call claude %AUTONOMIE% --model claude-opus-5-5 --effort max %SANSMCP% "/matin"
+call claude %AUTONOMIE% %MCPCAI% --model claude-opus-5-5 --effort max %SANSMCP% "/matin"
 
 :fin
 exit /b 0
@@ -117,16 +127,17 @@ exit /b 0
 
 REM ---------------------------------------------------------------------------
 REM L'installation : le profil de l'entreprise reste a remplir. Aucune veille,
-REM aucune equipe, aucun /matin sur un profil d'exemple, et le serveur MCP reste
-REM coupe pour cette seance. Claude Code s'ouvre avec ses demandes de permission
-REM habituelles, sur la marche a suivre de l'installation.
+REM aucune equipe, aucun /matin sur un profil d'exemple, et les serveurs MCP des
+REM bases restent coupes pour cette seance : aucun --mcp-config, et --settings
+REM desactive les deux noms, en double garde. Claude Code s'ouvre avec ses
+REM demandes de permission habituelles, sur la marche a suivre de l'installation.
 :installation
 echo   Le profil de l'entreprise reste a remplir : profil_entreprise.json.
 echo   Eve ouvre l'installation - INSTALLER.md -, sans veille ni /matin.
 echo   Ce qui manque au profil : python scripts\entreprise.py --verifier
 echo.
 if defined ESSAI goto :fin_essai
-call claude --model claude-opus-5-5 --effort max --settings {\"disabledMcpjsonServers\":[\"entrepreneur-general\"]} "lis et suis INSTALLER.md"
+call claude --model claude-opus-5-5 --effort max --settings {\"disabledMcpjsonServers\":[\"entrepreneur-general\",\"constructo-ai\"]} "lis et suis INSTALLER.md"
 exit /b 0
 
 :introuvable
@@ -189,26 +200,55 @@ for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "[Environment]
 exit /b 0
 
 REM ---------------------------------------------------------------------------
-REM Le serveur MCP du logiciel : .mcp.json le declare, et Claude Code y entre
-REM avec le jeton d'Eve, variable EG_JETON, lu dans acces_base.env par
-REM scripts\acces_base.py --jeton-mcp : la seule source, jamais affichee. Elle
-REM n'est posee que pour cette seance. Sans jeton valable, le serveur est
-REM desactive pour la seance, sans rien demander. Au premier lancement avec un
-REM jeton, Claude Code demande d'approuver le serveur : choisir "Use this MCP
-REM server". Ce serveur peut ECRIRE dans la base : ses regles sont dans CLAUDE.md.
+REM Les deux bases, toutes deux facultatives, chacune par son chemin :
+REM  - entrepreneur-general, le seul serveur que .mcp.json declare : Claude Code
+REM    y entre avec le jeton d'Eve, variable EG_JETON, lu dans acces_base.env par
+REM    scripts\acces_base.py --jeton-mcp : la seule source, jamais affichee, posee
+REM    pour cette seance seulement. Sans jeton valable, SANSMCP le desactive pour
+REM    la seance, sans rien demander. Au premier lancement avec un jeton, Claude
+REM    Code demande de l'approuver : choisir "Use this MCP server".
+REM  - constructo-ai, le connecteur de l'ERP Constructo AI, pour Eve seule. Il
+REM    n'est PAS dans .mcp.json : l'approbation d'un serveur de .mcp.json s'ecrit
+REM    dans le dossier partage et vaut pour tous les postes, et tout lanceur
+REM    ouvert dans le dossier le verrait. Ce lanceur le donne a sa seule seance,
+REM    par --mcp-config - MCPCAI -, quand le profil le branche : "constructo_ai",
+REM    "actif": true ; son adresse, "serveur_mcp", rendue par
+REM    scripts\entreprise.py --url-constructo-ai, qui ne rend qu'une adresse
+REM    https:// sans caractere que cmd interpreterait. Ainsi passe, il se charge
+REM    sans question d'approbation. --mcp-config prend plusieurs valeurs : dans
+REM    l'appel a claude, MCPCAI vient avant --model, jamais juste avant le
+REM    message, qui serait lu comme une configuration de plus. Aucun jeton ici :
+REM    la connexion se fait une fois par poste, dans la seance d'Eve, par /mcp ;
+REM    la personne entre le courriel et le mot de passe de l'entreprise sur la
+REM    page de Constructo AI. INSTALLER.md, etape 3 bis.
+REM Les deux peuvent ECRIRE dans leur base : leurs regles sont dans CLAUDE.md,
+REM regles 8 et 8 bis.
 :mcp
 set "SANSMCP="
+set "MCPCAI="
 if defined ESSAI goto :mcp_essai
+set "SANS_EG="
+set "URLCAI="
 set "JETONMCP="
 for /f "usebackq delims=" %%J in (`python scripts\acces_base.py --jeton-mcp 2^>nul`) do set "JETONMCP=%%J"
 if defined JETONMCP set "EG_JETON=%JETONMCP%"
-if not defined JETONMCP set "SANSMCP=--settings {\"disabledMcpjsonServers\":[\"entrepreneur-general\"]}"
+if not defined JETONMCP set "SANS_EG=1"
 set "JETONMCP="
-if defined SANSMCP echo        Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.
-if not defined SANSMCP echo        Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.
+for /f "usebackq delims=" %%U in (`python scripts\entreprise.py --url-constructo-ai 2^>nul`) do set "URLCAI=%%U"
+if defined SANS_EG set "SANSMCP=--settings {\"disabledMcpjsonServers\":[\"entrepreneur-general\"]}"
+if defined URLCAI set "MCPCAI=--mcp-config {\"mcpServers\":{\"constructo-ai\":{\"type\":\"http\",\"url\":\"%URLCAI%\"}}}"
+if defined SANS_EG echo        Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.
+if not defined SANS_EG echo        Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
+if not defined URLCAI echo        Constructo AI : pas branche au profil.
+if defined URLCAI echo        Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.
+set "SANS_EG="
+set "URLCAI="
 exit /b
 :mcp_essai
-echo        Serveur MCP : le jeton d'Eve serait lu par scripts\acces_base.py.
+echo        Entrepreneur General : le jeton d'Eve serait lu par scripts\acces_base.py.
+python scripts\entreprise.py --url-constructo-ai >nul 2>nul
+if errorlevel 1 echo        Constructo AI : pas branche au profil.
+if not errorlevel 1 echo        Constructo AI : le connecteur de l'ERP serait ouvert ; la connexion se fait par /mcp.
 exit /b
 
 REM ---------------------------------------------------------------------------
@@ -216,7 +256,9 @@ REM Clara avec Eve : sur les postes qui le veulent, ceux ou existe le fichier
 REM LOCALAPPDATA\EquipeIA\ouvrir_clara.txt - un par poste, hors du dossier
 REM partage ; le retirer arrete -, l'Adjointe ouvre Clara dans sa propre fenetre
 REM juste avant de demarrer. Le nom choisi a l'etape [1/5] lui passe par
-REM EQUIPE_QUI. Une seule Clara a la fois sur un poste.
+REM EQUIPE_QUI. Une seule Clara a la fois sur un poste. Ce que ce lanceur pose
+REM pour la seule seance d'Eve ne lui passe pas : ni le jeton d'Eve, EG_JETON,
+REM ni la configuration de ses bases, SANSMCP et MCPCAI.
 :clara
 if not exist "%LOCALAPPDATA%\EquipeIA\ouvrir_clara.txt" exit /b
 set "CLARA_BAT="
@@ -226,6 +268,9 @@ if defined ESSAI goto :clara_essai
 powershell -NoProfile -Command "if (Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'cmd.exe' -and $_.CommandLine -like '*de projet.bat*' }) { exit 3 } else { exit 0 }"
 if errorlevel 3 goto :clara_deja
 setlocal
+set "EG_JETON="
+set "SANSMCP="
+set "MCPCAI="
 if defined QUI set "EQUIPE_QUI=%QUI%"
 set "EQUIPE_MAJ=1"
 start "Charge de projet" "%CLARA_BAT%"

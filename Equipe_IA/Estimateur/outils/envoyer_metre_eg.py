@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
-r"""envoyer_metre_eg.py : l'envoi d'un métré gelé du Métreur au Métré d'Entrepreneur Général, par la route de l'import.
+r"""envoyer_metre_eg.py : l'envoi d'un métré gelé de l'Estimateur au Métré d'Entrepreneur Général, par la route de
+l'import.
 
     POST <adresse d'EG>/metre/api/metre/documents/<id>/import[?essai=1][&remplacer=<sig>][&forcer=<id,…>]
 
 L'Eve du poste le lance, au jeton, sur le relais de Mathieu au fil (que Mathieu le lance lui-même se décide en
 équipe) :
 
-    python -I -X utf8 Metreur\outils\envoyer_metre_eg.py --echange <échange.json> --sha256 <64 hex> --document <id>
+    python -I -X utf8 Estimateur\outils\envoyer_metre_eg.py --echange <échange.json> --sha256 <64 hex> --document <id>
         --pdf <64 hex> [--certitude N --importer] [--remplacer <16 hex> --avant <l'échange importé d'avant>]
         (depuis le dossier d'Eve, Equipe_IA ; sans --importer, l'essai seul)
 
@@ -116,7 +117,7 @@ LES CODES DE SORTIE, comme verifier_document_eg.py :
 
 Pas d'option pour créer un projet ou un document du Métré : l'outil n'en crée pas. La bibliothèque standard
 seulement ; à lancer par « python -I -X utf8 ». acces_base.py (le jeton) et entreprise.py (le profil) se trouvent
-depuis l'emplacement de ce fichier (Equipe_IA\Metreur\outils → Equipe_IA\scripts), jamais d'après le dossier courant.
+depuis l'emplacement de ce fichier (Equipe_IA\Estimateur\outils → Equipe_IA\scripts), jamais d'après le dossier courant.
 Reprend la logique de verifier_document_eg.py et de corrections_eg.py, qu'on ne peut pas importer, puisqu'ils
 travaillent dès leur chargement. Si corrections_eg.py change, ce qui est repris ici se revoit avec lui. Les essais,
 hors ligne, contre un faux Métré d'EG : essais_envoyer_metre_eg.py, à côté.
@@ -141,7 +142,7 @@ sys.dont_write_bytecode = True  # aucun __pycache__ dans le dossier partagé (On
 SITE = ""  # l'adresse du logiciel : acces_base.site() (le profil de l'entreprise, entreprise.SITE), lue avant tout appel
 API = "/metre/api/metre"
 # Equipe_IA\scripts (acces_base.py, qui lit lui-même le jeton ; entreprise.py) : deux niveaux au-dessus de ce fichier
-# (Equipe_IA\Metreur\outils\x.py), jamais d'après le dossier courant. Le dossier partagé (OneDrive) est au-dessus
+# (Equipe_IA\Estimateur\outils\x.py), jamais d'après le dossier courant. Le dossier partagé (OneDrive) est au-dessus
 # d'Equipe_IA.
 _EQUIPE_IA = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SCRIPTS_ADJOINTE = os.path.join(_EQUIPE_IA, "scripts")
@@ -242,7 +243,7 @@ class EG:
     """Les requêtes au Métré d'EG : le jeton dans l'en-tête, jamais ailleurs ; une redirection est refusée."""
 
     def __init__(self, jeton):
-        self._entetes = {"Authorization": "Bearer " + jeton, "User-Agent": "envoyer_metre_eg.py (Metreur)"}
+        self._entetes = {"Authorization": "Bearer " + jeton, "User-Agent": "envoyer_metre_eg.py (Estimateur)"}
 
     def _envoyer(self, methode, route, corps=None, accept="application/json", delai=DELAI_GET):
         h = dict(self._entetes, Accept=accept)

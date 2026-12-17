@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 
 sys.dont_write_bytecode = True
-# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Metreur\outils\x.py), jamais
+# Equipe_IA\scripts (acces_base.py) : deux niveaux au-dessus de ce fichier (Equipe_IA\Estimateur\outils\x.py), jamais
 # d'après le dossier courant.
 SCRIPTS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "scripts")
 sys.path.insert(0, SCRIPTS)
@@ -51,7 +51,7 @@ cle = acces_base.jeton()
 cle = cle[0] if isinstance(cle, tuple) else cle
 if not (isinstance(cle, str) and cle.startswith("eg_")):
     sys.exit("jeton d'Eve introuvable ou de forme inattendue (rien n'est affiché)")
-ENTETES = {"Authorization": "Bearer " + cle, "User-Agent": "verifier_document_eg.py (Métreur)"}
+ENTETES = {"Authorization": "Bearer " + cle, "User-Agent": "verifier_document_eg.py (Estimateur)"}
 del cle
 
 

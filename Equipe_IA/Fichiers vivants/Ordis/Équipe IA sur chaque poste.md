@@ -121,18 +121,31 @@ Ce que cela veut dire, et seulement cela :
   jour de semaine en pleine journée, ce poste ouvert : OneDrive relancé, puis une ligne au fil quand tout est revenu
   (`Le rythme du jour.md`, § Les contrôles des titulaires).
 - **Un métré entre dans la base par l'Eve du poste de son Mathieu**, au jeton, sur son relais (le plan de référence et
-  son empreinte, le document du Métré, sa certitude), par `Metreur\outils\envoyer_metre_eg.py`.
+  son empreinte, le document du Métré, sa certitude), par `Estimateur\outils\envoyer_metre_eg.py`.
 
 ## 2. La mise en place, dans l'ordre — par l'Eve du poste
 
 1. **Les programmes du poste** : le premier double-clic sur `Adjointe.bat` les vérifie — Python 3, Git pour Windows,
    Claude Code, les modules Python — et, s'il en manque, lance l'installateur, qui demande avant d'installer.
    `Adjointe.bat /essai` dit ce qui manque, sans rien installer. Restent à la personne : Outlook classique, ouvert sur
-   sa boîte, et la connexion à son compte Claude au premier lancement.
+   sa boîte, et la connexion à son compte Claude au premier lancement. Si Claude Code demande d'approuver le serveur du
+   dossier, `entrepreneur-general` : « Use this MCP server », jamais « Continue without… » — ce choix s'écrit dans le
+   dossier partagé, et un non l'éteindrait sur tous les postes.
    **Puis ce poste** : `INSTALLER.md`, étapes 1 et 4 — l'environnement, les boîtes servies comparées au profil,
    `python scripts/entreprise.py --poste`, puis la fiche `Ordi <Prénom>.md`, d'après `Ordi MODELE.md`. Le profil et le
    jeton sont déjà là : le dossier est partagé. Au Serveur local seulement : `python scripts/poste_local.py --poser serveur`,
    puis ses tâches planifiées (`INSTALLER.md`, la marche du Serveur local ; `Le rythme du jour.md`, § Le Serveur local).
+
+   **1 bis. Constructo AI**, si le profil le branche (`python scripts/entreprise.py --constructo-ai` → « oui ») et si
+   la personne du poste s'en sert — `INSTALLER.md`, étape 3 bis, ses points 3 à 5 : Eve dit d'abord à la personne ce
+   qu'elle verra à la réouverture (« Qui est devant le poste ? », puis `/matin`, à laisser finir), et la personne la
+   ferme, puis la rouvre par `Adjointe.bat` ; **la personne** tape `/mcp`, choisit `constructo-ai` (à authentifier), puis
+   « Authenticate », et entre elle-même le courriel et le mot de passe de l'entreprise sur la page de Constructo AI,
+   jamais Eve ; un premier essai en lecture ; l'état à la fiche du poste. Aucune approbation : le connecteur n'est pas
+   dans `.mcp.json`, le lanceur d'Eve le donne à sa seule séance. La connexion vaut pour ce poste et cette session
+   Windows. Au Serveur local, elle se fait aussi, d'avance, devant l'écran : le réveil et la reprise y ouvrent Eve sans
+   personne. Sur un poste où la personne ne s'en sert pas : rien à faire. Le détail :
+   `Fichiers vivants\Base de données\Constructo AI.md`.
 2. **Le journal des gestes du poste** : `Equipe_IA\Clara\journal_autonomie_<clé du poste>.md`, créé vide, en UTF-8
    sans BOM (la clé : `python scripts/poste_local.py`) ; `journal_ajout.py` refuse un journal absent.
 3. **Le oui de la personne** à l'autonomie à 85 % (`INSTALLER.md`, étape 7), après lecture de la règle 10 ; il se note
@@ -178,7 +191,7 @@ Ce que cela veut dire, et seulement cela :
    Python, l'essai sur l'exemple).
 9. **Paul** : rien à installer ; son dossier, `Equipe_IA\Ingenieur`, vient par le dossier partagé. Il s'ouvre sur demande
    (ou d'office, si sa clé est dans `sessions`, au profil). Dire à la personne sa limite : aucun sceau.
-10. **Mathieu** : `Equipe_IA\Metreur\Metreur.bat` ; son atelier local, `C:\Dev\Metres`, se crée à l'installation, sur le
+10. **Mathieu** : `Equipe_IA\Estimateur\Estimateur.bat` ; son atelier local, `C:\Dev\Metres`, se crée à l'installation, sur le
     poste où il travaillera (`INSTALLER.md`, étape 8) : `Equipe IA.bat` ne l'ouvre que là où ce dossier existe.
 11. **Éric** : rien à installer ; son dossier, `Equipe_IA\Eric`, vient par le dossier partagé.
 12. **Hélène et Gabriel** : rien à installer ; leurs dossiers, `Avocat` et `Notaire`, viennent par le dossier partagé.
@@ -213,13 +226,13 @@ Tenu par l'Eve du poste qui mène, d'après les relais au fil. Une ligne par pos
 en retirer pour qu'elles soient les mêmes. Chaque case dit ce qui a été constaté, avec la date du relevé ; une case vide
 reste à relever. Le oui de la personne s'écrit avec sa date et ses mots, comme au journal des gestes ; un non aussi.
 
-| Poste | Eve | Clara (ses dossiers) | Jessica | Paul | Mathieu | Éric | Hélène, Gabriel | Lecteur | Monitor | Le oui de la personne |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Serveur local (s'il y en a un) | | | | | | | | | | |
-| poste du Répondant | | | | | | | | | | |
-| poste du Dirigeant | | | | | | | | | | |
-| poste de la Comptabilité | | | | | | | | | | |
-| poste du Responsable de chantier | | | | | | | | | | |
+| Poste | Eve | Clara (ses dossiers) | Jessica | Paul | Mathieu | Éric | Hélène, Gabriel | Lecteur | Monitor | Constructo AI (`/mcp`) | Le oui de la personne |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Serveur local (s'il y en a un) | | | | | | | | | | | |
+| poste du Répondant | | | | | | | | | | | |
+| poste du Dirigeant | | | | | | | | | | | |
+| poste de la Comptabilité | | | | | | | | | | | |
+| poste du Responsable de chantier | | | | | | | | | | | |
 
 **La règle 10, session par session** (ce tableau en est la seule source) : pour chaque poste, la date et les mots du oui
 de sa personne, et ce qu'il couvre (toutes les sessions du poste, ou certaines) ; un non, avec ce qui reste permis

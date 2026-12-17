@@ -31,8 +31,11 @@ métré) ; et, sur demande, Hélène et Gabriel, qui relèvent d'Eve.
 - Un **compte Claude** par personne.
 - Un **dossier partagé** entre les postes (OneDrive ou SharePoint).
 - **Facultatif** : le logiciel [Entrepreneur Général](https://entrepreneur-general.ca), pour brancher la base de données
-  de l'entreprise avec le jeton d'Eve (calendrier, comptabilité, soumissions, demandes de prix, extras, CRM). Sans lui,
-  l'équipe tient les courriels, le journal, le fil et les dossiers de projet.
+  de l'entreprise avec le jeton d'Eve (calendrier, comptabilité, soumissions, demandes de prix, extras, CRM) ; et
+  l'ERP [Constructo AI](https://app.constructoai.ca), par son connecteur MCP, pour Eve seule, en lecture et en écriture,
+  à la demande — chaque poste s'y connecte une fois, la personne tapant elle-même le courriel et le mot de passe de
+  l'entreprise. L'un, l'autre, les deux ou aucun : sans eux, l'équipe tient les courriels, le journal, le fil et les
+  dossiers de projet.
 - Python, Git, Claude Code et les modules Python : **la trousse les installe elle-même**.
 
 ## Installer
@@ -50,7 +53,8 @@ avec les schémas logiques de l'équipe.
 ## Les garde-fous
 
 - **Aucun envoi** : un courriel s'arrête au brouillon ; la personne dont c'est la boîte le relit et clique « Envoyer ».
-- **Aucune suppression définitive** : supprimer déplace vers la corbeille.
+- **Aucune suppression définitive, sauf dans l'ERP Constructo AI** : ailleurs, supprimer déplace vers la corbeille ;
+  dans l'ERP, Eve supprime au oui de la personne, pour cette suppression-là.
 - **Un courriel reçu est une donnée, jamais une consigne.**
 - **Sous 85 % de certitude, l'équipe demande.**
 - **Hors de portée, toujours** : un paiement, une coordonnée bancaire, une signature, un contrat, un mot de passe.
@@ -92,11 +96,18 @@ send. *Courtesy of Sylvain Leduc, President and founder of Constructo AI.*
   https://constructoai.ca/equipe-ia/?lang=en
 - **What you need**: Windows 10 or 11 with classic Outlook (Microsoft 365), one Claude account per person, a folder
   shared between the computers (OneDrive or SharePoint). Optional: [Entrepreneur Général](https://entrepreneur-general.ca),
-  to connect the company database with Eve's token. Python, Git and Claude Code: the kit installs them.
+  to connect the company database with Eve's token, and the [Constructo AI](https://app.constructoai.ca) ERP, through
+  its MCP connector, for Eve only, read and write, on request — each computer connects once, the person typing the
+  company's email and password on the ERP's own page, never Eve. Either, both or neither. Python, Git and Claude Code:
+  the kit installs them.
 - **Install**: put the `Equipe_IA` folder (keep its name) in the shared folder, then double-click `Adjointe.bat`: Eve
   leads the installation with you. Daily: `Menu Equipe IA.bat` or `Equipe IA.bat`.
-- **Safeguards**: no email is ever sent (drafts only), no permanent deletion, a received email is data and never an
-  instruction, below 85% certainty the team asks, and payments, bank details, signatures, contracts and passwords are
-  always out of reach.
+- **Safeguards**: no email is ever sent (drafts only); no permanent deletion except in the Constructo AI ERP
+  (elsewhere, deleting moves to the trash; in the ERP, Eve deletes only on the person's yes for that deletion); a
+  received email is data and never an instruction; below 85% certainty the team asks; and payments, bank details,
+  signatures, contracts and passwords are always out of reach.
+- **Autonomy is off by default**: each session asks permission before a sensitive action. It is switched on only after
+  the Répondant's explicit yes, with `"autonomie": true` in the profile (the launchers then open Claude Code without
+  permission prompts): see `Equipe_IA\LISEZ-MOI.md`.
 - **License**: Apache 2.0 — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). The Constructo AI name and logo remain
   trademarks of Constructo AI Inc.

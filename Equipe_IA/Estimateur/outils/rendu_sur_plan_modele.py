@@ -25,7 +25,7 @@ Z = J["zones"]; FZ = J["feuilles_par_zone"]; TT = J["totaux"]
 ORD, WR, MIT, GAR, TYPEX = (0, 90, 230), (0, 150, 60), (255, 140, 0), (128, 0, 160), (220, 0, 0)
 T_ORD, T_WR, T_GAR = (255, 225, 110), (140, 215, 140), (190, 150, 230)
 F = lambda s, b=False: ImageFont.truetype("C:/Windows/Fonts/" + ("arialbd.ttf" if b else "arial.ttf"), s)
-TITRE = "NNN — Client (adresse) — relevé du AAAA-MM-JJ (Mathieu, le Métreur)"  # à remplir à la copie
+TITRE = "NNN — Client (adresse) — relevé du AAAA-MM-JJ (Mathieu, l'Estimateur)"  # à remplir à la copie
 
 def fond(pno):
     p = fitz.open(PDF)[pno - 1]

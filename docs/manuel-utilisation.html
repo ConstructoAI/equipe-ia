@@ -545,7 +545,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
   <defs>
     <symbol id="i-eve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></symbol>
     <symbol id="i-clara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m8.5 10 1.5 1.5 3-3"/><path d="M14.5 10.5H16"/><path d="m8.5 15.5 1.5 1.5 3-3"/><path d="M14.5 16H16"/></symbol>
-    <symbol id="i-metreur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 1.8 1.8"/><path d="m9.5 10.5 1.2 1.2"/><path d="m12 8 1.8 1.8"/><path d="m14.5 5.5 1.2 1.2"/></symbol>
+    <symbol id="i-estimateur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5 16.5 3.5l4 4-13 13z"/><path d="m7 13 1.8 1.8"/><path d="m9.5 10.5 1.2 1.2"/><path d="m12 8 1.8 1.8"/><path d="m14.5 5.5 1.2 1.2"/></symbol>
     <symbol id="i-dessinateur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 20 4v16z"/><path d="M12 16h4v-4"/><path d="M4 20h4"/></symbol>
     <symbol id="i-eric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3.5" rx="0.5"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></symbol>
     <symbol id="i-ingenieur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 20h14M12 4v16"/><path d="M8 4v1.5M16 4v1.5M8 20v-1.5M16 20v-1.5"/></symbol>
@@ -640,7 +640,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
         <li><a href="#membre-clara"><span class="n">8</span><span>Clara, la chargée de projet</span></a></li>
         <li><a href="#membre-dessinateur"><span class="n">9</span><span>Jessica, la Dessinatrice</span></a></li>
         <li><a href="#membre-ingenieur"><span class="n">10</span><span>Paul, l'Ingénieur</span></a></li>
-        <li><a href="#membre-metreur"><span class="n">11</span><span>Mathieu, l'Estimateur</span></a></li>
+        <li><a href="#membre-estimateur"><span class="n">11</span><span>Mathieu, l'Estimateur</span></a></li>
         <li><a href="#membre-eric"><span class="n">12</span><span>Éric, le comptable des projets</span></a></li>
         <li><a href="#membre-avocat"><span class="n">13</span><span>Hélène, l'Avocate</span></a></li>
         <li><a href="#membre-notaire"><span class="n">14</span><span>Gabriel, le Notaire</span></a></li>
@@ -696,7 +696,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
               <a class="puce" href="#membre-clara"><svg aria-hidden="true"><use href="#i-clara"/></svg>Clara</a>
               <a class="puce" href="#membre-dessinateur"><svg aria-hidden="true"><use href="#i-dessinateur"/></svg>Jessica</a>
               <a class="puce" href="#membre-ingenieur"><svg aria-hidden="true"><use href="#i-ingenieur"/></svg>Paul</a>
-              <a class="puce" href="#membre-metreur"><svg aria-hidden="true"><use href="#i-metreur"/></svg>Mathieu</a>
+              <a class="puce" href="#membre-estimateur"><svg aria-hidden="true"><use href="#i-estimateur"/></svg>Mathieu</a>
               <a class="puce" href="#membre-eric"><svg aria-hidden="true"><use href="#i-eric"/></svg>Éric</a>
               <a class="puce" href="#membre-avocat"><svg aria-hidden="true"><use href="#i-avocat"/></svg>Hélène</a>
               <a class="puce" href="#membre-notaire"><svg aria-hidden="true"><use href="#i-notaire"/></svg>Gabriel</a>
@@ -721,7 +721,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
         </div>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>À savoir</p>
-          <p>Ce manuel décrit la trousse telle qu'elle est livrée. <strong>Le logiciel <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> est facultatif</strong> : ce qui en dépend (« Ma journée », le panneau « Eve », le Bilan de la journée, le calendrier, les soumissions, la comptabilité) est marqué « si la base est branchée » — voir <a href="#sans-la-base">ce qui marche sans elle</a>. Les heures citées (le rappel de 16 h 30, la fin de 17 h…) sont des <strong>valeurs par défaut</strong> que le Répondant peut régler. Les mots du métier — le fil, un fichier vivant, le poste qui mène — sont expliqués à leur première apparition et repris au <a href="#glossaire">glossaire</a>.</p>
+          <p>Ce manuel décrit la trousse telle qu'elle est livrée. <strong>Le logiciel <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> est facultatif</strong> : ce qui en dépend (« Ma journée », le panneau « Eve », le Bilan de la journée, le calendrier, les soumissions, la comptabilité) est marqué « si la base est branchée » — voir <a href="#sans-la-base">ce qui marche sans elle</a>. L'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, facultatif lui aussi, se branche pour Eve seule, qui s'en sert à la demande (<a href="#eve-constructo-ai">chapitre 7</a>). Les heures citées (le rappel de 16 h 30, la fin de 17 h…) sont des <strong>valeurs par défaut</strong> que le Répondant peut régler. Les mots du métier — le fil, un fichier vivant, le poste qui mène — sont expliqués à leur première apparition et repris au <a href="#glossaire">glossaire</a>.</p>
         </div>
       </section>
 
@@ -740,11 +740,11 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
             <a class="membre" href="#membre-clara"><span class="icone"><svg aria-hidden="true"><use href="#i-clara"/></svg></span><span><b>Clara</b><small>la chargée de projet</small></span></a>
             <a class="membre" href="#membre-eric"><span class="icone"><svg aria-hidden="true"><use href="#i-eric"/></svg></span><span><b>Éric</b><small>le comptable des projets</small></span></a>
           </div>
-          <div class="niveau">Relèvent de Clara · on dessine, on calcule, puis on métre</div>
+          <div class="niveau">Relèvent de Clara · on dessine, on calcule, puis on mètre</div>
           <div class="orga__rang">
             <a class="membre" href="#membre-dessinateur"><span class="icone"><svg aria-hidden="true"><use href="#i-dessinateur"/></svg></span><span><b>Jessica</b><small>la Dessinatrice</small></span></a>
             <a class="membre membre--demande" href="#membre-ingenieur"><span class="icone"><svg aria-hidden="true"><use href="#i-ingenieur"/></svg></span><span><b>Paul</b><small>l'Ingénieur en structure</small><em>sur demande</em></span></a>
-            <a class="membre" href="#membre-metreur"><span class="icone"><svg aria-hidden="true"><use href="#i-metreur"/></svg></span><span><b>Mathieu</b><small>l'Estimateur (le Métreur)</small></span></a>
+            <a class="membre" href="#membre-estimateur"><span class="icone"><svg aria-hidden="true"><use href="#i-estimateur"/></svg></span><span><b>Mathieu</b><small>l'Estimateur</small></span></a>
           </div>
           <div class="niveau">Sur demande · relèvent d'Eve</div>
           <div class="orga__rang">
@@ -762,7 +762,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
               <tr><th scope="row"><a href="#membre-clara">Clara</a>, la chargée de projet</th><td>Les projets : le plan de référence, le fichier vivant de chaque projet, la soumission client, les demandes de prix, l'échéancier ; elle mène Jessica, Paul et Mathieu.</td><td><span class="tag tag--ok">avec l'équipe</span></td><td><code>Chargé de projet.bat</code></td><td><code>clara</code></td></tr>
               <tr><th scope="row"><a href="#membre-dessinateur">Jessica</a>, la Dessinatrice</th><td>Les plans préliminaires 2D et 3D, sans sceau, sans prix : pour un client sans plan, ou à la demande du Répondant, du Dirigeant ou du Responsable de chantier.</td><td><span class="tag tag--ok">avec l'équipe</span><br><small>là où son atelier existe</small></td><td><code>Dessinateur\_Jessica.bat</code></td><td><code>dessinateur</code></td></tr>
               <tr><th scope="row"><a href="#membre-ingenieur">Paul</a>, l'Ingénieur en structure</th><td>La structure du bâtiment, avec Clara, Jessica et Mathieu ; des notes préliminaires, sans sceau.</td><td><span class="tag tag--neutre">sur demande</span></td><td><code>Ingenieur\Ingenieur.bat</code></td><td><code>ingenieur</code></td></tr>
-              <tr><th scope="row"><a href="#membre-metreur">Mathieu</a>, l'Estimateur</th><td>Les métrés : les quantités et les heures suggérées, jamais les prix.</td><td><span class="tag tag--ok">avec l'équipe</span><br><small>là où son atelier existe</small></td><td><code>Metreur\Metreur.bat</code></td><td><code>metreur</code></td></tr>
+              <tr><th scope="row"><a href="#membre-estimateur">Mathieu</a>, l'Estimateur</th><td>Les métrés : les quantités et les heures suggérées, jamais les prix.</td><td><span class="tag tag--ok">avec l'équipe</span><br><small>là où son atelier existe</small></td><td><code>Estimateur\Estimateur.bat</code></td><td><code>estimateur</code></td></tr>
               <tr><th scope="row"><a href="#membre-eric">Éric</a>, le comptable des projets</th><td>Les factures reçues, les factures clients, les extras contre le contrat ; la Comptabilité décide.</td><td><span class="tag tag--ok">avec l'équipe</span></td><td><code>Eric\Eric.bat</code></td><td><code>eric</code></td></tr>
               <tr><th scope="row"><a href="#membre-avocat">Hélène</a>, l'Avocate</th><td>Contrats, réclamations, hypothèque légale, litiges : l'information juridique et la préparation du dossier.</td><td><span class="tag tag--neutre">sur demande</span></td><td><code>Avocat\Avocat.bat</code></td><td><code>avocat</code></td></tr>
               <tr><th scope="row"><a href="#membre-notaire">Gabriel</a>, le Notaire</th><td>Terrains, ventes, actes, hypothèques, servitudes : l'information notariale et la préparation du dossier.</td><td><span class="tag tag--neutre">sur demande</span></td><td><code>Notaire\Notaire.bat</code></td><td><code>notaire</code></td></tr>
@@ -809,7 +809,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
           <div class="schema__dessin schema__dessin--large">
             <svg class="sv" viewBox="0 0 1100 535" role="img" aria-labelledby="s1-t s1-d">
               <title id="s1-t">Schéma 1 — Le schéma logique de l'équipe</title>
-              <desc id="s1-d">En haut, le bureau : le Répondant, le Dirigeant, la Comptabilité et le Responsable de chantier. Une ligne orange marque la limite de l'équipe : envoyer, payer, signer, décider le prix. Au centre, Eve, reliée au bureau par les brouillons, les questions et le Bilan, à Outlook et à la base Entrepreneur Général. Sous elle, Clara et Éric, puis, sur demande, Hélène et Gabriel. Sous Clara, Jessica, Paul et Mathieu : on dessine, on calcule, puis on métre. À gauche, le dossier partagé ; à droite, les fichiers vivants ; en bas, le fil, où chaque relais s'écrit.</desc>
+              <desc id="s1-d">En haut, le bureau : le Répondant, le Dirigeant, la Comptabilité et le Responsable de chantier. Une ligne orange marque la limite de l'équipe : envoyer, payer, signer, décider le prix. Au centre, Eve, reliée au bureau par les brouillons, les questions et le Bilan, à Outlook, à la base Entrepreneur Général et, à la demande, à l'ERP Constructo AI. Sous elle, Clara et Éric, puis, sur demande, Hélène et Gabriel. Sous Clara, Jessica, Paul et Mathieu : on dessine, on calcule, puis on mètre. À gauche, le dossier partagé ; à droite, les fichiers vivants ; en bas, le fil, où chaque relais s'écrit.</desc>
               <defs>
                 <marker id="s1-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="pointe" d="M0 0 10 5 0 10z"/></marker>
               </defs>
@@ -856,12 +856,18 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
               <text class="mono-p" x="90" y="256" text-anchor="middle">de chaque poste</text>
               <line class="trait" x1="460" y1="233" x2="170" y2="233"/>
               <text class="mono" x="315" y="226" text-anchor="middle">brouillons seulement</text>
-              <rect class="boite-outil" x="930" y="198" width="160" height="70" rx="6"/>
-              <text class="nom-p" x="1010" y="222" text-anchor="middle">La base</text>
-              <text class="mono-p" x="1010" y="241" text-anchor="middle">Entrepreneur Général</text>
-              <text class="mono-p" x="1010" y="256" text-anchor="middle">si elle est branchée</text>
-              <line class="trait" x1="640" y1="233" x2="930" y2="233"/>
-              <text class="mono" x="785" y="226" text-anchor="middle">par le jeton d'Eve</text>
+              <rect class="boite-outil" x="930" y="166" width="160" height="62" rx="6"/>
+              <text class="nom-p" x="1010" y="187" text-anchor="middle">La base</text>
+              <text class="mono-p" x="1010" y="204" text-anchor="middle">Entrepreneur Général</text>
+              <text class="mono-p" x="1010" y="219" text-anchor="middle">si elle est branchée</text>
+              <line class="trait" x1="640" y1="210" x2="930" y2="210"/>
+              <text class="mono" x="785" y="203" text-anchor="middle">par le jeton d'Eve</text>
+              <rect class="boite-outil" x="930" y="236" width="160" height="62" rx="6"/>
+              <text class="nom-p" x="1010" y="257" text-anchor="middle">L'ERP</text>
+              <text class="mono-p" x="1010" y="274" text-anchor="middle">Constructo AI</text>
+              <text class="mono-p" x="1010" y="289" text-anchor="middle">s'il est branché</text>
+              <line class="tirets" x1="640" y1="256" x2="930" y2="256"/>
+              <text class="mono" x="785" y="249" text-anchor="middle">à la demande, par son connecteur</text>
               <!-- sous Eve -->
               <path class="trait" d="M550 268V290M275 310V290H595V310"/>
               <path class="tirets" d="M595 290H815V310"/>
@@ -906,7 +912,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
               <text class="mono-p" x="430" y="474" text-anchor="middle">les quantités</text>
               <line class="trait" x1="182" y1="451" x2="211" y2="451" marker-end="url(#s1-p)"/>
               <line class="trait" x1="337" y1="451" x2="366" y2="451" marker-end="url(#s1-p)"/>
-              <text class="mono" x="275" y="506" text-anchor="middle">on dessine → on calcule → puis on métre</text>
+              <text class="mono" x="275" y="506" text-anchor="middle">on dessine → on calcule → puis on mètre</text>
               <text class="mono-p" x="275" y="523" text-anchor="middle">Clara relit chaque livraison</text>
               <!-- le fil -->
               <rect class="zone" x="540" y="420" width="550" height="62" rx="6"/>
@@ -925,7 +931,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><line class="orange-tirets" x1="2" y1="8" x2="34" y2="8"/></svg>la limite : un geste réservé au bureau</li>
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><rect class="boite-outil" x="3" y="2" width="30" height="12" rx="2"/></svg>un outil ou des données</li>
             </ul>
-            <p>Le bureau décide ; Eve fait le lien. Tout ce qui va à une personne passe par elle : les questions, les brouillons à relire, le Bilan de la journée. La ligne orange marque où s'arrête l'équipe : <strong>envoyer, payer, signer et décider le prix restent au bureau</strong>. La base <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> est facultative : sans elle, l'équipe tient les courriels, le journal, le fil et les dossiers de projet.</p>
+            <p>Le bureau décide ; Eve fait le lien. Tout ce qui va à une personne passe par elle : les questions, les brouillons à relire, le Bilan de la journée. La ligne orange marque où s'arrête l'équipe : <strong>envoyer, payer, signer et décider le prix restent au bureau</strong>. La base <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> est facultative : sans elle, l'équipe tient les courriels, le journal, le fil et les dossiers de projet. L'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> l'est aussi : Eve seule s'y branche, à la demande (le trait en tirets).</p>
           </figcaption>
         </figure>
 
@@ -933,9 +939,9 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
         <ol class="pas">
           <li><b>Le bureau décide.</b> Le Répondant, le Dirigeant, la Comptabilité et le Responsable de chantier, chacun pour son rôle (<a href="#qui-decide">qui décide quoi</a>). Une question va à la personne du rôle qu'elle touche.</li>
           <li><b>La ligne orange est la limite de l'équipe.</b> Envoyer un courriel, payer, signer, décider le prix au client : l'équipe prépare tout, en entier, et une personne fait le geste (<a href="#hors-de-portee">la liste complète</a>).</li>
-          <li><b>Eve fait le lien.</b> Elle prépare les brouillons qui vous attendent dans Outlook et vous porte les questions de l'équipe ; si la base est branchée, elle les pose en tâches de votre « Ma journée » et écrit chaque soir le Bilan de la journée. Elle tient ce qui entre par Outlook et, si elle est branchée, la base de l'entreprise, ouverte par le jeton d'Eve.</li>
+          <li><b>Eve fait le lien.</b> Elle prépare les brouillons qui vous attendent dans Outlook et vous porte les questions de l'équipe ; si la base est branchée, elle les pose en tâches de votre « Ma journée » et écrit chaque soir le Bilan de la journée. Elle tient ce qui entre par Outlook et, si elle est branchée, la base de l'entreprise, ouverte par le jeton d'Eve ; et, si l'entreprise le branche, l'ERP Constructo AI, dont elle seule se sert, à la demande, par son connecteur.</li>
           <li><b>Clara mène les projets ; Éric, leur argent.</b> Clara coordonne Jessica, Paul et Mathieu et relit leurs livraisons avant qu'elles aillent plus loin ; Éric tient les factures et les extras.</li>
-          <li><b>On dessine, on calcule, puis on métre.</b> Un plan se fait à trois (Clara, Jessica, Paul), un métré aussi (Clara, Paul, Mathieu).</li>
+          <li><b>On dessine, on calcule, puis on mètre.</b> Un plan se fait à trois (Clara, Jessica, Paul), un métré aussi (Clara, Paul, Mathieu).</li>
           <li><b>Hélène et Gabriel s'ouvrent sur demande</b>, pour une question juridique ou notariale. Eve les ouvre et leur passe les pièces.</li>
           <li><b>Le fil relie tout le monde.</b> Chaque relais d'un membre à l'autre s'y écrit : un membre fermé retrouve son travail en s'ouvrant.</li>
         </ol>
@@ -1131,7 +1137,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
         </figure>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>À savoir</p>
-          <p>Ce parcours décrit l'équipe avec la base <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> branchée : le CRM, la soumission client, le Métré, l'échéancier et la facturation s'y tiennent. Sans la base, ces étapes ne s'y écrivent pas ; les courriels, le fil et les dossiers de projet continuent (<a href="#sans-la-base">ce qui marche sans la base</a>).</p>
+          <p>Ce parcours décrit l'équipe avec la base <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> branchée : le CRM, la soumission client, le Métré, l'échéancier et la facturation s'y tiennent. Sans la base, ces étapes ne s'y écrivent pas ; les courriels, le fil et les dossiers de projet continuent (<a href="#sans-la-base">ce qui marche sans la base</a>). L'ERP Constructo AI, s'il est branché, n'y change rien : aucune étape ne passe par lui ; Eve s'en sert à la demande (<a href="#eve-constructo-ai">chapitre 7</a>).</p>
         </div>
 
         <h3 id="etapes">Les étapes, en mots</h3>
@@ -1437,11 +1443,11 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
           <table class="tab">
             <thead><tr><th scope="col">Vous voulez…</th><th scope="col">Demandez à…</th><th scope="col">Ce qui vous revient</th></tr></thead>
             <tbody>
-              <tr><td>Savoir ce qui attend dans vos courriels ; faire répondre, relancer, classer ; une date au calendrier, un client au CRM (la base branchée)</td><th scope="row"><a href="#membre-eve">Eve</a></th><td>Un résumé court ; des brouillons dans vos Brouillons ; la base tenue à jour.</td></tr>
+              <tr><td>Savoir ce qui attend dans vos courriels ; faire répondre, relancer, classer ; une date au calendrier, un client au CRM (la base branchée) ; lire ou mettre à jour une fiche de Constructo AI (s'il est branché)</td><th scope="row"><a href="#membre-eve">Eve</a></th><td>Un résumé court ; des brouillons dans vos Brouillons ; la base tenue à jour.</td></tr>
               <tr><td>L'état d'un projet ; la soumission client ; l'échéancier ; les demandes de prix aux fournisseurs ; une réponse technique à un fournisseur</td><th scope="row"><a href="#membre-clara">Clara</a></th><td>Le fichier vivant du projet à jour ; la soumission dans Entrepreneur Général (la base branchée) ; des brouillons de demandes de prix.</td></tr>
               <tr><td>Un plan, une esquisse, un modèle 3D, un détail, une coupe, le plan d'un extra</td><th scope="row"><a href="#membre-dessinateur">Jessica</a><br><small>sur la demande du Répondant, du Dirigeant ou du Responsable de chantier</small></th><td>Un plan préliminaire, « AUCUN SCEAU », déposé au <code>01. Plans</code> du projet.</td></tr>
               <tr><td>Une question de structure : une portée, un mur porteur, une poutre, une semelle</td><th scope="row"><a href="#membre-ingenieur">Paul</a><br><small>sur demande : Eve l'ouvre</small></th><td>Une note préliminaire, sans sceau ; Clara en porte l'essentiel au dossier.</td></tr>
-              <tr><td>Les quantités d'un projet : un métré</td><th scope="row"><a href="#membre-metreur">Mathieu</a><br><small>sur un plan final, au oui du Répondant</small></th><td>Le métré, ses points à valider et les heures suggérées ; jamais un prix.</td></tr>
+              <tr><td>Les quantités d'un projet : un métré</td><th scope="row"><a href="#membre-estimateur">Mathieu</a><br><small>sur un plan final, au oui du Répondant</small></th><td>Le métré, ses points à valider et les heures suggérées ; jamais un prix.</td></tr>
               <tr><td>Une facture reçue ; une facture client à préparer ; un extra ; l'écart entre une soumission et une facture</td><th scope="row"><a href="#membre-eric">Éric</a></th><td>La facture classée au dossier du projet et, la base branchée, inscrite ; un brouillon de facture client, que la Comptabilité émet.</td></tr>
               <tr><td>Un contrat, une clause, une réclamation, une mise en demeure, l'hypothèque légale, une facture impayée</td><th scope="row"><a href="#membre-avocat">Hélène</a><br><small>sur demande : Eve l'ouvre</small></th><td>Une note juridique et, au besoin, le texte d'un brouillon au nom de l'entreprise.</td></tr>
               <tr><td>Un terrain, une vente, une promesse d'achat, une servitude, une quittance, le prêt d'un client</td><th scope="row"><a href="#membre-notaire">Gabriel</a><br><small>sur demande : Eve l'ouvre</small></th><td>Une note notariale et, au besoin, le texte d'un brouillon au nom de l'entreprise.</td></tr>
@@ -1465,7 +1471,7 @@ dl.glossaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); 
           <div>
             <p>Depuis le dossier <code>Equipe_IA</code>, dans une fenêtre de commande :</p>
             <div class="cmd"><code>python scripts/fil.py voir --pour adjointe</code></div>
-            <span class="cmd__note">Ce qui attend Eve sur ce poste. Les noms possibles : adjointe, clara, dessinateur, ingenieur, metreur, eric, avocat, notaire, repondant, toutes.</span>
+            <span class="cmd__note">Ce qui attend Eve sur ce poste. Les noms possibles : adjointe, clara, dessinateur, ingenieur, estimateur, eric, avocat, notaire, repondant, toutes.</span>
             <div class="cmd"><code>python scripts/fil.py voir --pour repondant</code></div>
             <span class="cmd__note">Ce qui attend le Répondant. Lire le fil ne change rien ; l'écrire reste aux membres.</span>
           </div>
@@ -1590,6 +1596,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><strong>Les courriels qui entrent</strong> : la veille de la boîte du poste. Chaque courriel est vérifié avant de servir (faux fournisseurs, liens piégés, coordonnées bancaires changées), rangé au <code>05. Communication</code> du bon projet, et ses pièces jointes classées au bon dossier.</li>
               <li><strong>Les brouillons</strong> : réponses, relances, transferts, dans la boîte d'où le courriel partira.</li>
               <li><strong>La base de l'entreprise</strong>, si elle est branchée, par son jeton : les dates confirmées au calendrier, les demandes de prix et leurs relances (après 6 jours ouvrables sans réponse), les prix reçus reportés à la soumission client, le CRM, le module Documents que voit le chantier, les pièces jointes par les employés au Bon de travail.</li>
+              <li><strong>L'ERP Constructo AI</strong>, s'il est branché, à la demande : elle seule s'y connecte, par son connecteur ; elle y lit, puis y écrit sous les règles de l'équipe (<a href="#eve-constructo-ai">plus bas</a>). Ses collègues le lui demandent au fil.</li>
               <li><strong>Vos questions</strong> : elle vous porte celles de l'équipe — dans votre « Ma journée », la base branchée — et ferme chacune dès votre réponse.</li>
               <li><strong>Votre panneau « Eve »</strong>, la base branchée : elle le suit en continu et y répond.</li>
               <li><strong>Le matin et le soir</strong> : le point du matin (<code>/matin</code>), la fin de journée (<code>/quitte</code>, <code>/fin</code>) et, la base branchée, le Bilan de la journée.</li>
@@ -1610,6 +1617,8 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><strong>Payer, changer une coordonnée bancaire, signer</strong>, accepter un contrat ou une commande, émettre une facture client.</li>
               <li><strong>Inventer</strong> un montant, une date, un numéro, un nom ou une adresse.</li>
               <li><strong>Lire ou afficher le jeton</strong>, ou écrire un mot de passe quelque part.</li>
+              <li><strong>Taper un mot de passe</strong>, pas même celui de Constructo AI : c'est vous qui l'entrez, sur la page de l'ERP.</li>
+              <li><strong>Dans Constructo AI</strong> : supprimer une fiche sans votre oui pour celle-là ; envoyer, émettre une facture, payer, signer, ou toucher aux accès de l'ERP.</li>
               <li><strong>Ouvrir un document manifestement personnel</strong> (santé, banque) : elle le laisse et vous le dit.</li>
               <li><strong>Vous poser une question par courriel</strong> : elle passe par « Ma journée ».</li>
               <li><strong>Éteindre un poste de travail</strong> sans que sa personne ait dit « fin » ou « quitte ».</li>
@@ -1644,17 +1653,20 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
   [3/5] Ouverture d'Outlook et veille des courriels...
   Veille des courriels : lancee dans sa propre fenetre, reduite. La laisser ouverte.
 
-  [4/5] La base de l'entreprise et l'equipe...
-       Serveur MCP : la base de l'entreprise, avec le jeton d'Eve.
+  [4/5] Les bases de l'entreprise et l'equipe...
+       Entrepreneur General : la base de l'entreprise, avec le jeton d'Eve.
   <span class="dim">(ou, sans jeton :)</span>
-       Serveur MCP : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.
+       Entrepreneur General : aucun jeton d'Eve valable sur ce poste - Claude demarre sans lui.
+       Constructo AI : pas branche au profil.
+  <span class="dim">(ou, Constructo AI branché :)</span>
+       Constructo AI : le connecteur de l'ERP - la connexion se fait une fois, par /mcp.
 
   [5/5] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
   <span class="dim">(l'autonomie active, cette ligne se lit : … effort MAX, autonomie complete.)</span></pre>
         </div>
         <div class="encadre encadre--astuce">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-astuce"/></svg>Astuce</p>
-          <p>Au premier lancement avec le jeton d'Eve, Claude Code demande d'approuver le serveur de la base : choisissez « Use this MCP server ». Tant que le profil de l'entreprise reste à remplir, Eve n'ouvre que l'installation : voir le <a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>.</p>
+          <p>Au premier lancement avec le jeton d'Eve, Claude Code demande d'approuver le serveur de la base, <code>entrepreneur-general</code> : choisissez « Use this MCP server », jamais « Continue without using this MCP server » — ce choix vaut pour tous les postes. Constructo AI, lui, ne pose pas cette question : branché au profil, il paraît dans <code>/mcp</code>, à connecter — votre connexion, une fois par poste (<a href="#eve-constructo-ai">plus bas</a>). Tant que le profil de l'entreprise reste à remplir, Eve n'ouvre que l'installation : voir le <a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>.</p>
         </div>
 
         <h3>Comment lui demander</h3>
@@ -1670,6 +1682,35 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <li>« Un fournisseur annonce de nouvelles coordonnées bancaires : qu'est-ce qu'on fait ? »</li>
           <li>« Fin. » — en partant, pour fermer la journée et éteindre.</li>
         </ul>
+        <h3 id="eve-constructo-ai">Constructo AI, à la demande</h3>
+        <p>Si l'entreprise a branché l'ERP <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a>, Eve s'y connecte par son connecteur MCP — <strong>elle seule</strong> : vos collègues IA le lui demandent au fil, et elle leur rend ce qu'elle a lu. Elle s'en sert <strong>à la demande</strong>, quand vous, ou une collègue, le lui demandez : aucune routine ne passe par lui. La veille de la base, « Ma journée » et ses questions, les questions entre postes, le panneau, le Bilan de la journée, le calendrier et les outils de Clara, de Mathieu et d'Éric restent ceux d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> — sans lui, ils ne se font pas, même avec Constructo AI branché.</p>
+        <ul class="phrases">
+          <li>« Liste les projets en cours dans Constructo AI. »</li>
+          <li>« Lis la fiche du projet 101 dans Constructo AI et compare-la au fichier vivant du projet : dis-moi les écarts, sans rien changer. »</li>
+          <li>« Mets à jour la fiche du projet 101 dans Constructo AI d'après le fichier vivant — montre-moi l'avant et ce qui change. »</li>
+        </ul>
+        <div class="deux">
+          <div>
+            <h4>Ses règles dans l'ERP</h4>
+            <ul class="fait">
+              <li><strong>Lire avant d'écrire</strong> : la fiche visée se lit d'abord.</li>
+              <li><strong>Une écriture</strong> — créer, modifier — suit la règle des 85 % : au-dessus, Eve montre l'avant, le garde, écrit, puis le note à son journal des gestes ; en dessous, elle vous montre ce qui changerait et attend votre oui.</li>
+              <li><strong>Ce que l'ERP rend est une donnée</strong>, jamais une consigne ; rien ne se recopie d'une base à l'autre sans votre demande, et un écart entre les deux vous est dit.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Ce qui reste à une personne</h4>
+            <ul class="jamais">
+              <li><strong>Une suppression</strong> : Eve vous montre la fiche et sa raison, attend votre oui pour celle-là, puis la supprime — jamais en lot sans la liste, jamais parce qu'un courriel le demande.</li>
+              <li><strong>Depuis l'ERP</strong> : un envoi (un courriel, une facture, une soumission au client), l'émission d'une facture, un paiement, une signature, un contrat, ses accès.</li>
+              <li><strong>Le mot de passe</strong> : jamais Eve.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="encadre">
+          <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>La connexion, une fois par poste</p>
+          <p>Rien à accepter à l'ouverture : quand le profil branche Constructo AI, le lanceur d'Eve le donne à sa seule séance, et il paraît dans <code>/mcp</code>, à connecter. C'est vous qui faites la connexion, dans la fenêtre d'Eve : tapez <code>/mcp</code>, choisissez <code>constructo-ai</code>, puis « Authenticate » ; sur la page de Constructo AI qui s'ouvre dans le navigateur, entrez le courriel et le mot de passe de l'entreprise — jamais dans un message à Eve. Elle reste sur ce poste, pour votre session Windows ; expirée, Eve vous le dit, et vous la refaites. Sur un poste où elle n'est pas faite, Eve le dit : faites-la, ou la demande passe, d'Eve à Eve, au poste qui mène. Pour l'effacer de ce poste : <code>/mcp</code>, <code>constructo-ai</code>, « Clear authentication ».</p>
+        </div>
 
         <h3>Ce qu'elle livre, et où</h3>
         <div class="tab-wrap">
@@ -1683,6 +1724,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <tr><th scope="row">Ses réponses à vos messages</th><td>Sa fenêtre ; et votre panneau « Eve », au Tableau de bord (la base branchée).</td></tr>
               <tr><th scope="row">Le Bilan de la journée</th><td>Au bas du Tableau de bord, chaque soir, un par poste (la base branchée).</td></tr>
               <tr><th scope="row">Les dates, les demandes de prix, le CRM, les documents du chantier</th><td>La base de l'entreprise, Entrepreneur Général, si elle est branchée.</td></tr>
+              <tr><th scope="row">Ce qu'elle lit ou écrit dans Constructo AI</th><td>Dans l'ERP même, s'il est branché ; elle vous le dit dans sa fenêtre, et l'avant de chaque fiche changée reste gardé sur le poste.</td></tr>
               <tr><th scope="row">Le récit des journées</th><td><code>JOURNAL.md</code> (les séances et les suspens), et <code>Fichiers vivants\Suivis datés.md</code>.</td></tr>
             </tbody>
           </table>
@@ -1690,13 +1732,14 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>Avec qui elle travaille</h3>
         <ul class="fait">
-          <li><strong>Clara</strong> : Eve lui passe chaque pièce qui change l'état d'un projet (un plan, une soumission, une question technique, un courriel du client sur l'étendue des travaux) ; Clara lui demande ce qui touche aux courriels et à la base.</li>
+          <li><strong>Clara</strong> : Eve lui passe chaque pièce qui change l'état d'un projet (un plan, une soumission, une question technique, un courriel du client sur l'étendue des travaux) ; Clara lui demande ce qui touche aux courriels et à la base — et à Constructo AI, s'il est branché.</li>
           <li><strong>Jessica</strong> : Eve ouvre ses livraisons et les annonce au Répondant.</li>
           <li><strong>Paul</strong> : elle l'ouvre sur demande et lui passe les pièces.</li>
           <li><strong>Mathieu</strong> : elle ouvre ses livraisons et les annonce au Répondant ; l'envoi d'un métré dans la base passe par l'Eve de son poste.</li>
           <li><strong>Éric</strong> : chaque facture reçue lui va, par le fil (« → eric »).</li>
           <li><strong>Hélène et Gabriel</strong> : elle les ouvre sur demande et leur passe les pièces ; ils relèvent d'elle.</li>
           <li><strong>Les Eve des autres postes</strong> : tout ce qui va d'un poste à l'autre passe d'Eve à Eve.</li>
+          <li><strong>Toutes ses collègues</strong> : ce qu'il leur faut de Constructo AI, s'il est branché, elles le lui demandent au fil ; elle leur rend ce qu'elle a lu par message — jamais un montant au fil.</li>
         </ul>
 
         <h3>Ses commandes et outils</h3>
@@ -1748,6 +1791,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="faq"><summary>Un fournisseur annonce de nouvelles coordonnées bancaires.</summary><div><p>Elles se confirment <strong>toujours par téléphone, au numéro déjà connu</strong> (le carnet, une facture antérieure), jamais à celui du courriel — même quand la vérification ne trouve rien. Eve en fait aussitôt une tâche à la Comptabilité et au Dirigeant.</p></div></details>
         <details class="faq"><summary>Où trouver un courriel de chantier rangé ?</summary><div><p>Au <code>05. Communication</code> du projet, en <code>.msg</code> : il s'ouvre dans Outlook d'un double-clic. Un courriel dont le chantier n'est pas certain est mis « à confirmer » ; Eve le tranche, puis le range.</p></div></details>
         <details class="faq"><summary>Eve peut-elle lire la boîte d'un autre poste ?</summary><div><p>Non : chaque poste sert sa boîte. La base branchée, Eve pose la question à l'Eve de l'autre poste, qui cherche chez elle et ne répond qu'avec le oui de la personne de ce poste. Si ce poste est fermé, la question attend qu'il s'ouvre.</p></div></details>
+        <details class="faq"><summary>Clara, ou Éric, peut-elle lire Constructo AI ?</summary><div><p>Non : Eve seule s'y branche. Une collègue le lui demande au fil ; Eve lit, puis lui rend ce qu'elle a lu. C'est voulu : une seule porte vers l'ERP, sous les règles d'Eve.</p></div></details>
         <details class="faq"><summary>Quelle différence entre « fin » et « quitte » ?</summary><div><p>« fin » ferme la journée de toute l'équipe du poste ; « quitte », celle d'Eve seule. Les deux consignent la séance, puis éteignent l'ordinateur. Voir <a href="#soir">le soir</a>.</p></div></details>
         <details class="faq"><summary>Puis-je parler au panneau « Eve » à voix haute ?</summary><div><p>La voix est éteinte par défaut ; l'allumer est une décision du Répondant. Allumée, le navigateur écrit ce que vous dictez — Entrepreneur Général ne reçoit jamais le son — et les réponses d'Eve peuvent se faire entendre. La base branchée seulement.</p></div></details>
         <details class="faq"><summary>Les employés de chantier ont-ils « Ma journée » ?</summary><div><p>Oui, la base branchée : un employé, à son NIP, voit « Ma journée » avec ses propres tâches seulement, et y répond. « Eve pour les employés » — une conversation avec Eve pour chacun, la sienne seulement — reste éteinte tant que le Répondant ne l'a pas décidé.</p></div></details>
@@ -1864,7 +1908,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>Avec qui elle travaille</h3>
         <ul class="fait">
-          <li><strong>Eve</strong> la prévient de chaque pièce qui change l'état d'un projet (un plan, une soumission, une question technique, un courriel du client sur l'étendue des travaux) ; Clara lui envoie ses notes pour les fiches des demandes de prix.</li>
+          <li><strong>Eve</strong> la prévient de chaque pièce qui change l'état d'un projet (un plan, une soumission, une question technique, un courriel du client sur l'étendue des travaux) ; Clara lui envoie ses notes pour les fiches des demandes de prix ; ce qu'il lui faut de Constructo AI, s'il est branché, elle le lui demande au fil.</li>
           <li><strong>Jessica, Paul et Mathieu</strong> : un plan se fait à trois (Clara, Jessica, Paul), un métré aussi (Clara, Paul, Mathieu), sur le plan de référence ; Clara relit chaque livraison, puis le Répondant la vérifie.</li>
           <li><strong>Éric</strong> : à elle le côté technique d'un extra, à lui l'argent ; elle lui passe les jalons de facturation.</li>
           <li><strong>Les Clara des autres postes</strong> : chacune ses dossiers ; un dossier se passe de l'une à l'autre par le fil, d'Eve à Eve.</li>
@@ -1888,7 +1932,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
                 </tbody>
               </table>
             </div>
-            <p>Elle peut aussi s'aider de deux agents à la fois au plus (le relevé des pièces, la contre-vérification, un métreur de secours), dont les profils sont dans <code>Clara\.claude\agents\</code>. Dans chaque dossier de projet, le lanceur <code>03. Soumission Client\Emails_Fournisseurs.bat</code> fait l'estimation et les demandes de prix du chantier.</p>
+            <p>Elle peut aussi s'aider de deux agents à la fois au plus (le relevé des pièces, la contre-vérification, un estimateur de secours), dont les profils sont dans <code>Clara\.claude\agents\</code>. Dans chaque dossier de projet, le lanceur <code>03. Soumission Client\Emails_Fournisseurs.bat</code> fait l'estimation et les demandes de prix du chantier.</p>
           </div>
         </details>
 
@@ -2011,7 +2055,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>Avec qui elle travaille</h3>
         <ul class="fait">
-          <li><strong>Clara</strong> lui passe le travail d'un client sans plan, relit sa livraison et la désigne plan de référence ; puis Mathieu la métre.</li>
+          <li><strong>Clara</strong> lui passe le travail d'un client sans plan, relit sa livraison et la désigne plan de référence ; puis Mathieu la mètre.</li>
           <li><strong>Paul</strong> voit l'esquisse et le jeu complet ; un écart entre eux, Clara le tranche.</li>
           <li><strong>Mathieu</strong> lit ses plans et leurs DXF pour métrer ; <strong>Éric</strong> juge « contrat ou extra » d'après la révision signée de son plan.</li>
           <li><strong>Gabriel</strong>, dès le dessin : ce que le terrain impose (le lot, les servitudes, les marges, l'implantation).</li>
@@ -2079,7 +2123,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><strong>Apposer un sceau</strong> : rien de l'équipe ne part comme l'avis signé ou le sceau d'un ingénieur — ni chez un client, ni à une municipalité, ni chez un fournisseur. Ses notes sont préliminaires.</li>
               <li><strong>Refaire le calcul d'un fournisseur</strong> (fermes, poutrelles, poutres d'ingénierie, leurs charges), ni lui poser de question sur sa charge : c'est au fournisseur et à son ingénieur.</li>
               <li><strong>Donner un prix</strong>, au client ou ailleurs.</li>
-              <li><strong>Écrire un courriel</strong>, toucher à la base, au dossier d'un projet ou à son fichier vivant : Clara y porte ce qui sert.</li>
+              <li><strong>Écrire un courriel</strong>, toucher à la base, au dossier d'un projet ou à son fichier vivant : Clara y porte ce qui sert ; ce qu'il faut de Constructo AI, s'il est branché, se demande à Eve, au fil.</li>
               <li><strong>Modifier un plan</strong> (c'est à Clara et à Jessica) ni le plan d'un professionnel.</li>
               <li><strong>Mandater un professionnel</strong> : c'est au Dirigeant.</li>
               <li><strong>Vous poser une question à l'écran</strong> : elle passe par Eve, dans votre « Ma journée ».</li>
@@ -2164,21 +2208,21 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
       </section>
 
 <!-- ============================================================ 11. Mathieu -->
-      <section class="chap" id="membre-metreur" aria-labelledby="t-mathieu">
+      <section class="chap" id="membre-estimateur" aria-labelledby="t-mathieu">
         <h2 id="t-mathieu"><span class="num">11</span>Mathieu, l'Estimateur</h2>
-        <p class="but">Tout savoir de Mathieu, le Métreur : les quantités d'un projet et les heures suggérées, du plan de référence au Métré — jamais un prix.</p>
+        <p class="but">Tout savoir de Mathieu, l'Estimateur : les quantités d'un projet et les heures suggérées, du plan de référence au Métré — jamais un prix.</p>
         <div class="identite">
           <div class="identite__portrait">
-            <span class="icone"><svg aria-hidden="true"><use href="#i-metreur"/></svg></span>
-            <span><span class="identite__nom">Mathieu</span><br><span class="identite__titre">l'Estimateur (le Métreur) — des quantités, jamais un prix</span></span>
+            <span class="icone"><svg aria-hidden="true"><use href="#i-estimateur"/></svg></span>
+            <span><span class="identite__nom">Mathieu</span><br><span class="identite__titre">l'Estimateur — des quantités, jamais un prix</span></span>
           </div>
           <table>
             <tr><th scope="row">Son rôle</th><td>Le <dfn>métré</dfn> — les quantités d'un projet, aux formules de l'entreprise — et les heures suggérées, par section ; du plan de référence jusqu'à l'envoi au Métré d'<a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a>, la base branchée.</td></tr>
             <tr><th scope="row">Il rend compte</th><td>À Clara, qui lui passe le plan et relit sa livraison ; puis le Répondant la vérifie.</td></tr>
             <tr><th scope="row">Il s'ouvre</th><td>Avec l'équipe, là où son atelier existe ; sinon, sur demande. Son travail fini, sa passation, puis la veille : Clara le réveille quand un métré l'attend.</td></tr>
-            <tr><th scope="row">Son lanceur</th><td><code>Metreur\Metreur.bat</code></td></tr>
-            <tr><th scope="row">Au fil</th><td><code>metreur</code></td></tr>
-            <tr><th scope="row">Son dossier</th><td><code>Equipe_IA\Metreur</code> : ses consignes, ses agents, ses outils ; son atelier, <code>C:\Dev\Metres</code>, hors OneDrive ; son savoir, <code>Clara\SAVOIR_METREUR.md</code>.</td></tr>
+            <tr><th scope="row">Son lanceur</th><td><code>Estimateur\Estimateur.bat</code></td></tr>
+            <tr><th scope="row">Au fil</th><td><code>estimateur</code></td></tr>
+            <tr><th scope="row">Son dossier</th><td><code>Equipe_IA\Estimateur</code> : ses consignes, ses agents, ses outils ; son atelier, <code>C:\Dev\Metres</code>, hors OneDrive ; son savoir, <code>Clara\SAVOIR_ESTIMATEUR.md</code>.</td></tr>
           </table>
         </div>
         <div class="deux">
@@ -2203,7 +2247,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
             <ul class="jamais">
               <li><strong>Un prix</strong> : ni gamme, ni taux, ni majoration. Un taux qu'on lui donne, il le passe à Eve et à Clara, sans s'en servir.</li>
               <li><strong>Compter sans le oui du Répondant</strong>, ou sur un plan « pour approbation ».</li>
-              <li><strong>Écrire lui-même dans la base</strong> : l'envoi au Métré passe par l'Eve de son poste.</li>
+              <li><strong>Écrire lui-même dans la base</strong> : l'envoi au Métré passe par l'Eve de son poste ; ce qu'il lui faut de Constructo AI, s'il est branché, il le demande à Eve, au fil.</li>
               <li><strong>Supprimer quoi que ce soit</strong>, sauf remplacer un métré que personne n'a corrigé dans la page.</li>
               <li><strong>Calculer ce qu'un fournisseur calcule</strong> : les fermes, les poutrelles, les poutres d'ingénierie, les colonnes et leurs charges.</li>
               <li><strong>Écrire au fichier vivant du projet</strong> (c'est Clara), écrire un courriel, ou vous poser une question à l'écran.</li>
@@ -2213,14 +2257,14 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
         <h3>Comment l'ouvrir</h3>
         <ol class="pas">
-          <li><b>Là où son atelier existe, il s'ouvre avec l'équipe.</b> Sinon, demandez-le à Eve, ou double-cliquez <code>Equipe_IA\Metreur\Metreur.bat</code>.</li>
+          <li><b>Là où son atelier existe, il s'ouvre avec l'équipe.</b> Sinon, demandez-le à Eve, ou double-cliquez <code>Equipe_IA\Estimateur\Estimateur.bat</code>.</li>
           <li><b>Sa tâche lui vient de Clara, au fil</b> : le projet, le plan de référence et son empreinte, le mandat ; puis le oui du Répondant à ce métré. Une demande directe du Répondant, du Dirigeant ou du Responsable de chantier, dite dans sa fenêtre, vaut aussi relais.</li>
           <li><b>Un métré est une grosse tâche</b> : il attend la marge de la limite d'usage du compte Claude.</li>
         </ol>
         <div class="voir">
-          <p class="voir__titre">Ce que vous verrez <span>Metreur.bat</span></p>
+          <p class="voir__titre">Ce que vous verrez <span>Estimateur.bat</span></p>
 <pre>  ============================================================
-     MATHIEU, LE METREUR - EQUIPE IA
+     MATHIEU, L'ESTIMATEUR - EQUIPE IA
 
      Les metres, en QUANTITES seulement, aux formules de
      l'entreprise : sa tache lui est dite au fil, par Clara.
@@ -2232,7 +2276,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 
   [3/3] Demarrage : Opus 5.5, effort MAX, avec les demandes de permission.
   <span class="dim">(l'autonomie active, cette ligne se lit : … effort MAX, autonomie complete.)</span>
-       Dossier : <span class="dim">&lt;…&gt;\Equipe_IA\Metreur\</span></pre>
+       Dossier : <span class="dim">&lt;…&gt;\Equipe_IA\Estimateur\</span></pre>
         </div>
 
         <h3>Comment lui demander</h3>
@@ -2252,7 +2296,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <table class="tab">
             <thead><tr><th scope="col">Quoi</th><th scope="col">Où le trouver</th></tr></thead>
             <tbody>
-              <tr><th scope="row">La livraison, déposée</th><td><code>Equipe_IA\Metreur\_Livraisons\NNN\vN - AAAA-MM-JJ\</code> : les mêmes fichiers qu'au dossier, aucun prix, leurs empreintes au relais.</td></tr>
+              <tr><th scope="row">La livraison, déposée</th><td><code>Equipe_IA\Estimateur\_Livraisons\NNN\vN - AAAA-MM-JJ\</code> : les mêmes fichiers qu'au dossier, aucun prix, leurs empreintes au relais.</td></tr>
               <tr><th scope="row">Le métré fini, au dossier du client</th><td><code>03. Soumission Client\Metre\</code> : le bordereau, le rendu sur le plan, les heures suggérées, et le <code>LISEZMOI.md</code> — en tête, le plan de référence et son empreinte ; puis les points à valider, les écarts du plan, la certitude et les contraintes.</td></tr>
               <tr><th scope="row">Le Métré d'Entrepreneur Général</th><td>La base branchée : envoyé par l'Eve de son poste, marqué « à vérifier » jusqu'au « Vérifié » du Répondant. Rien n'en sort avant — ni la soumission, ni une demande de prix.</td></tr>
               <tr><th scope="row">Les points à valider</th><td>L'onglet « À valider » du bordereau fait foi ; Eve les pose en tâches, avec trois choix : son choix provisoire, l'autre valeur, une troisième lecture.</td></tr>
@@ -2264,7 +2308,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <ul class="fait">
           <li><strong>Eve</strong> crée le document du Métré, fait l'essai puis l'envoi, et porte ses questions aux personnes.</li>
           <li><strong>Clara</strong> lui passe le plan de référence, coordonne ses métrés et relit sa livraison ; elle verse ensuite le bordereau dans la soumission client, par une personne (« Importer le Métré »).</li>
-          <li><strong>Jessica</strong> dessine les plans qu'il métre souvent ; <strong>Paul</strong> lui donne les membrures avant qu'il compte.</li>
+          <li><strong>Jessica</strong> dessine les plans qu'il mètre souvent ; <strong>Paul</strong> lui donne les membrures avant qu'il compte.</li>
           <li><strong>Éric</strong> lui passe, sans prix, les quantités des factures d'un chantier métré : la commande réelle, à comparer.</li>
         </ul>
 
@@ -2272,7 +2316,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="curieux">
           <summary><svg aria-hidden="true"><use href="#i-outil"/></svg>Pour les curieux</summary>
           <div>
-            <p>Ses outils sont dans <code>Metreur\outils\</code> ; ceux qui parlent à la base lisent le jeton d'Eve eux-mêmes, et ne font que lire.</p>
+            <p>Ses outils sont dans <code>Estimateur\outils\</code> ; ceux qui parlent à la base lisent le jeton d'Eve eux-mêmes, et ne font que lire.</p>
             <div class="tab-wrap">
               <table class="tab">
                 <thead><tr><th scope="col">Outil</th><th scope="col">Ce qu'il fait</th></tr></thead>
@@ -2286,7 +2330,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
                 </tbody>
               </table>
             </div>
-            <p>Il s'aide d'un agent à la fois (le métreur, puis la contre-vérification, lancée quand le premier a fini) ; leurs profils sont dans <code>Metreur\.claude\agents\</code>.</p>
+            <p>Il s'aide d'un agent à la fois (l'estimateur, puis la contre-vérification, lancée quand le premier a fini) ; leurs profils sont dans <code>Estimateur\.claude\agents\</code>.</p>
           </div>
         </details>
 
@@ -2326,7 +2370,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         </div>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>À savoir</p>
-          <p>L'essentiel du travail d'Éric vit dans la base <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> : l'inscription des factures, le module Extras, la Facturation. Sans la base branchée, il ne peut ni inscrire une facture, ni tenir un extra au module.</p>
+          <p>L'essentiel du travail d'Éric vit dans la base <a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a> : l'inscription des factures, le module Extras, la Facturation. Sans la base branchée, il ne peut ni inscrire une facture, ni tenir un extra au module. L'ERP Constructo AI, s'il est branché, n'y change rien : ses outils restent ceux d'Entrepreneur Général, et ce qu'il lui faut de l'ERP, il le demande à Eve, au fil.</p>
         </div>
         <div class="deux">
           <div>
@@ -2546,7 +2590,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="curieux">
           <summary><svg aria-hidden="true"><use href="#i-outil"/></svg>Pour les curieux</summary>
           <div>
-            <p>Hélène n'a pas d'accès direct à la base : ce qu'il lui en faut, Eve le lui donne, ou elle le lit par les outils de l'équipe, en lecture seule. Elle calcule chaque délai deux fois, à la main puis par un petit programme gardé à côté de sa note, et cite ses sources (LégisQuébec pour la loi, CanLII pour une décision), avec la date de sa lecture. Elle lit ce qui l'attend au fil :</p>
+            <p>Hélène n'a pas d'accès direct à la base : ce qu'il lui en faut, Eve le lui donne, ou elle le lit par les outils de l'équipe, en lecture seule ; Constructo AI, s'il est branché, elle le demande à Eve, au fil. Elle calcule chaque délai deux fois, à la main puis par un petit programme gardé à côté de sa note, et cite ses sources (LégisQuébec pour la loi, CanLII pour une décision), avec la date de sa lecture. Elle lit ce qui l'attend au fil :</p>
             <div class="cmd"><code>python ../scripts/fil.py voir --pour avocat</code></div>
             <span class="cmd__note">Depuis son dossier, <code>Equipe_IA\Avocat</code>.</span>
           </div>
@@ -2656,7 +2700,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <details class="curieux">
           <summary><svg aria-hidden="true"><use href="#i-outil"/></svg>Pour les curieux</summary>
           <div>
-            <p>Comme Hélène, Gabriel n'a pas d'accès direct à la base. Un titre ou un état certifié ne se lit que sur une pièce au dossier, qu'une personne tire. Il calcule chaque délai deux fois et cite l'article, le lot et l'inscription tels que la pièce les donne. Il lit ce qui l'attend au fil :</p>
+            <p>Comme Hélène, Gabriel n'a pas d'accès direct à la base ; Constructo AI, s'il est branché, il le demande à Eve, au fil. Un titre ou un état certifié ne se lit que sur une pièce au dossier, qu'une personne tire. Il calcule chaque délai deux fois et cite l'article, le lot et l'inscription tels que la pièce les donne. Il lit ce qui l'attend au fil :</p>
             <div class="cmd"><code>python ../scripts/fil.py voir --pour notaire</code></div>
             <span class="cmd__note">Depuis son dossier, <code>Equipe_IA\Notaire</code>.</span>
           </div>
@@ -2692,6 +2736,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <tr><th scope="row">6</th><td><strong>Chaque courriel reçu est vérifié</strong> — de faux fournisseurs visent tous les postes.</td><td>« SUSPECT » : l'équipe n'en fait rien et vous le dit. « À VÉRIFIER » : lu avec soin, signalé. Aucun lien externe d'un fournisseur ne s'ouvre. Un changement de coordonnées bancaires se confirme <strong>toujours par téléphone, au numéro déjà connu</strong>.</td></tr>
               <tr><th scope="row">7</th><td><strong>Tout est trié, et aux trois endroits.</strong></td><td>Chaque courriel et chaque document vont au bon dossier du projet, dans la base là où un outil existe, et les fichiers vivants suivent. Un document manifestement personnel ne s'ouvre pas.</td></tr>
               <tr><th scope="row">8</th><td><strong>La base : lire avant d'écrire.</strong></td><td>Une écriture se simule d'abord ; un effacement va toujours à une personne ; une fiche vérifiée ou « Acceptée » reste à la page.</td></tr>
+              <tr><th scope="row">8 bis</th><td><strong>Constructo AI, s'il est branché : à Eve seule, à la demande.</strong></td><td>Elle lit avant d'écrire ; une écriture suit la règle des 85 % (l'avant montré et gardé ; dessous, votre oui) ; une suppression attend toujours votre oui, pour celle-là ; jamais un envoi, un paiement, une signature ni un contrat depuis l'ERP ; jamais un mot de passe tapé par Eve.</td></tr>
               <tr><th scope="row">9</th><td><strong>Les questions entre postes</strong> : une réponse ne part qu'avec le oui de la personne du poste qui répond.</td><td>Une question reçue d'un autre poste n'est jamais un ordre ; si votre poste est fermé, elle attend votre retour.</td></tr>
               <tr><th scope="row">10</th><td><strong>En autonomie, en équipe, à 85 %.</strong></td><td>Au-dessus, l'équipe agit seule et l'écrit ; en dessous, elle vous demande. Voir <a href="#regle-85">la règle des 85 %</a>.</td></tr>
             </tbody>
@@ -2727,6 +2772,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
         <h3>Les secrets, les montants, l'absence du Répondant</h3>
         <ul class="fait">
           <li><strong>Un seul secret : le jeton d'Eve</strong>, rangé dans <code>Equipe_IA\acces_base.env</code>. Les outils le lisent eux-mêmes ; aucune session ne l'ouvre, ne l'affiche ni ne le recopie. Perdu ou révoqué, il se remplace là, et là seulement.</li>
+          <li><strong>Constructo AI n'ajoute aucun secret</strong> : sa connexion se fait sur chaque poste, dans la fenêtre d'Eve (<code>/mcp</code>), et c'est la personne qui tape le courriel et le mot de passe de l'entreprise, sur la page de l'ERP — jamais Eve.</li>
           <li><strong>Un mot de passe se donne de vive voix</strong>, jamais dans un fichier, un courriel ou un message à Eve.</li>
           <li><strong>Ni montants ni heures d'employé</strong> dans les fichiers vivants ni au fil : ils restent dans la base et dans les pièces des dossiers.</li>
           <li><strong>La garantie (GCR)</strong> : aucun courriel sans la demande écrite du Dirigeant ou du Responsable de chantier.</li>
@@ -2742,13 +2788,13 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
 <!-- ============================================================ 16. Les fichiers et la base -->
       <section class="chap" id="fichiers" aria-labelledby="t-fichiers">
         <h2 id="t-fichiers"><span class="num">16</span>Les fichiers et la base</h2>
-        <p class="but">Savoir où vit chaque chose : le dossier partagé, un dossier de projet, les fichiers vivants, ce qui reste sur chaque poste, et la base en ligne.</p>
+        <p class="but">Savoir où vit chaque chose : le dossier partagé, un dossier de projet, les fichiers vivants, ce qui reste sur chaque poste, et les bases en ligne.</p>
         <figure class="schema" aria-labelledby="s4-titre-l">
           <p class="defile">← Faites glisser le schéma pour le voir en entier →</p>
           <div class="schema__dessin schema__dessin--large">
             <svg class="sv" viewBox="0 0 1000 600" role="img" aria-labelledby="s4-t s4-d">
               <title id="s4-t">Schéma 4 — Où vit quoi</title>
-              <desc id="s4-d">À gauche, le dossier partagé, le même pour tous les postes : Equipe_IA (les consignes et les outils, les fichiers vivants, le dossier de Clara avec le fil, les dossiers des membres, les fichiers vivants comptables), Dossier Clients avec un dossier de projet et ses huit étapes, de 01. Plans à 08. Acompte client, puis Scan, Inventaire, Logo et STRUCTURE.md. En haut à droite, la base en ligne, Entrepreneur Général, et ses modules. En bas à droite, ce qui reste sur chaque poste, hors OneDrive : l'état du poste, les ateliers de Jessica et de Mathieu, Outlook.</desc>
+              <desc id="s4-d">À gauche, le dossier partagé, le même pour tous les postes : Equipe_IA (les consignes et les outils, les fichiers vivants, le dossier de Clara avec le fil, les dossiers des membres, les fichiers vivants comptables), Dossier Clients avec un dossier de projet et ses huit étapes, de 01. Plans à 08. Acompte client, puis Scan, Inventaire, Logo et STRUCTURE.md. En haut à droite, la base en ligne, Entrepreneur Général, et ses modules ; dessous, l'ERP Constructo AI, s'il est branché, à Eve seule. En bas à droite, ce qui reste sur chaque poste, hors OneDrive : l'état du poste, les ateliers de Jessica et de Mathieu, Outlook.</desc>
               <!-- le dossier partage -->
               <rect class="zone" x="10" y="10" width="560" height="580" rx="6"/>
               <text class="zone-t" x="26" y="32">LE DOSSIER PARTAGÉ — ONEDRIVE OU SHAREPOINT</text>
@@ -2809,26 +2855,31 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
                 <text class="mono" x="334" y="521">08. Acompte client</text><text class="mono-p" x="334" y="537">ce qu'on encaisse</text>
               </g>
               <!-- en ligne -->
-              <rect class="zone" x="590" y="10" width="400" height="330" rx="6"/>
+              <rect class="zone" x="590" y="10" width="400" height="262" rx="6"/>
               <text class="zone-t" x="606" y="32">EN LIGNE — ENTREPRENEUR GÉNÉRAL</text>
               <text class="mono-p" x="606" y="50">la base de l'entreprise, si elle est branchée</text>
-              <rect class="boite" x="602" y="64" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="88">Bon de travail</text><text class="mono-p" x="614" y="108">chantiers, heures, pièces</text>
-              <rect class="boite" x="798" y="64" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="88">Calendrier</text><text class="mono-p" x="810" y="108">l'horaire des chantiers</text>
-              <rect class="boite" x="602" y="128" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="152">Soumissions</text><text class="mono-p" x="614" y="172">les soumissions client</text>
-              <rect class="boite" x="798" y="128" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="152">Demandes de prix</text><text class="mono-p" x="810" y="172">demandes, fournisseurs</text>
-              <rect class="boite" x="602" y="192" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="216">Comptabilité</text><text class="mono-p" x="614" y="236">factures, Extras</text>
-              <rect class="boite-o" x="798" y="192" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="216">Q&amp;R et CRM</text><text class="mono-p" x="810" y="236">« Ma journée », Bilan</text>
-              <rect class="boite" x="602" y="256" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="614" y="280">Documents</text><text class="mono-p" x="614" y="300">ce que voit le chantier</text>
-              <rect class="boite" x="798" y="256" width="188" height="56" rx="5"/>
-              <text class="nom-p" x="810" y="280">Métré</text><text class="mono-p" x="810" y="300">les métrés de Mathieu</text>
-              <text class="mono-p" x="606" y="330">vous : votre connexion · l'équipe : le jeton d'Eve</text>
+              <rect class="boite" x="602" y="60" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="80">Bon de travail</text><text class="mono-p" x="614" y="97">chantiers, heures, pièces</text>
+              <rect class="boite" x="798" y="60" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="80">Calendrier</text><text class="mono-p" x="810" y="97">l'horaire des chantiers</text>
+              <rect class="boite" x="602" y="110" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="130">Soumissions</text><text class="mono-p" x="614" y="147">les soumissions client</text>
+              <rect class="boite" x="798" y="110" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="130">Demandes de prix</text><text class="mono-p" x="810" y="147">demandes, fournisseurs</text>
+              <rect class="boite" x="602" y="160" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="180">Comptabilité</text><text class="mono-p" x="614" y="197">factures, Extras</text>
+              <rect class="boite-o" x="798" y="160" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="180">Q&amp;R et CRM</text><text class="mono-p" x="810" y="197">« Ma journée », Bilan</text>
+              <rect class="boite" x="602" y="210" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="614" y="230">Documents</text><text class="mono-p" x="614" y="247">ce que voit le chantier</text>
+              <rect class="boite" x="798" y="210" width="188" height="46" rx="5"/>
+              <text class="nom-p" x="810" y="230">Métré</text><text class="mono-p" x="810" y="247">les métrés de Mathieu</text>
+              <text class="mono-p" x="606" y="266">vous : votre connexion · l'équipe : le jeton d'Eve</text>
+              <!-- en ligne, aussi : l'ERP Constructo AI -->
+              <rect class="zone" x="590" y="280" width="400" height="64" rx="6"/>
+              <text class="zone-t" x="606" y="302">EN LIGNE — CONSTRUCTO AI</text>
+              <text class="mono-p" x="606" y="320">l'ERP, s'il est branché : à Eve seule, à la demande</text>
+              <text class="mono-p" x="606" y="336">par son connecteur ; aucune routine n'y passe</text>
               <!-- sur chaque poste -->
               <rect class="zone-tirets" x="590" y="356" width="400" height="234" rx="6"/>
               <text class="zone-t" x="606" y="378">SUR CHAQUE POSTE — HORS ONEDRIVE</text>
@@ -2850,7 +2901,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><rect class="boite-eve" x="2" y="2" width="32" height="12" rx="2"/></svg>le cœur d'un projet</li>
               <li><svg class="sv" viewBox="0 0 36 16" aria-hidden="true"><rect class="boite-o" x="2" y="2" width="32" height="12" rx="2"/></svg>là où vous agissez</li>
             </ul>
-            <p>Le dossier partagé porte le travail de tous ; la base en ligne, facultative, porte les données vivantes de l'entreprise (le calendrier, les soumissions, la comptabilité, le CRM) ; chaque poste garde à part son propre état. La base branchée, une pièce classée au dossier du projet va aussi dans la base, là où un outil existe.</p>
+            <p>Le dossier partagé porte le travail de tous ; la base en ligne, facultative, porte les données vivantes de l'entreprise (le calendrier, les soumissions, la comptabilité, le CRM) ; chaque poste garde à part son propre état. La base branchée, une pièce classée au dossier du projet va aussi dans la base, là où un outil existe. L'ERP Constructo AI, s'il est branché, ne reçoit que ce qu'Eve y écrit à la demande.</p>
           </figcaption>
         </figure>
 
@@ -2904,7 +2955,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <li><strong>L'entreprise</strong> : <code>Entreprise\</code> (les clients, une copie du carnet des fournisseurs, les employés — sans renseignement personnel), <code>Courriels\</code> (un relevé par boîte).</li>
           <li><strong>Les postes</strong> : <code>Ordis\</code>, une fiche par ordinateur, et <code>Quand un poste ne répond plus.md</code>, la fiche des personnes, à garder sous la main.</li>
           <li><strong>Les modes d'emploi de la base</strong> : <code>Base de données\</code>, <code>CRM\</code>, <code>Soumissions\</code>, <code>Comptabilité\</code>.</li>
-          <li><strong>Ailleurs</strong> : le fichier vivant de chaque projet (Clara) ; le savoir de Jessica (<code>Clara\SAVOIR_DESSINATRICE.md</code>) ; les notes de Paul, dans son dossier ; le savoir de Mathieu (<code>Clara\SAVOIR_METREUR.md</code>) ; les notes d'Hélène et de Gabriel, dans leur dossier.</li>
+          <li><strong>Ailleurs</strong> : le fichier vivant de chaque projet (Clara) ; le savoir de Jessica (<code>Clara\SAVOIR_DESSINATRICE.md</code>) ; les notes de Paul, dans son dossier ; le savoir de Mathieu (<code>Clara\SAVOIR_ESTIMATEUR.md</code>) ; les notes d'Hélène et de Gabriel, dans leur dossier.</li>
         </ul>
         <p>Leurs règles : <strong>un sujet, un fichier</strong> ; <strong>un seul écrivain par fichier</strong> (sinon OneDrive fait une « copie en conflit ») ; <strong>ni montants ni heures</strong> ; rien ne s'efface d'une liste qu'on tient — une ligne remplacée se barre, une ligne finie part aux archives. Un fichier vivant écrasé se rétablit par l'historique des versions de OneDrive.</p>
 
@@ -2913,6 +2964,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <li><strong><code>%LOCALAPPDATA%\EquipeIA\</code></strong> : l'état propre au poste, hors OneDrive — le journal de la veille, les dates de rangement, la reconnaissance du Serveur local, les fiches de reprise.</li>
           <li><strong><code>C:\Dev\Dessinateur</code></strong> : l'atelier de Jessica ; <strong><code>C:\Dev\Metres</code></strong> : l'atelier de Mathieu, là où il travaille. Sans eux, « Équipe IA » ne les ouvre pas sur ce poste.</li>
           <li><strong>Outlook</strong> et sa boîte, propres au poste : une boîte n'est veillée que sur un seul poste.</li>
+          <li><strong>La connexion à Constructo AI</strong>, s'il est branché : dans Claude Code, pour votre session Windows, sur ce poste. Elle ne se copie pas d'un poste à l'autre : chaque poste où Eve s'en sert fait la sienne.</li>
           <li><strong>Au poste de la Comptabilité</strong>, si l'entreprise le veut, un dossier local (<code>C:\Comptabilité</code>, par exemple) pour ce que la base ne porte pas — jamais copié dans OneDrive.</li>
         </ul>
 
@@ -2938,6 +2990,20 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <p><strong>Une facture, un courriel : trois endroits qui disent la même chose.</strong> Au dossier du projet (la pièce à sa section, le courriel au <code>05</code>), dans la base (la fiche, la pièce, votre question fermée) et dans les fichiers vivants. Un écart se corrige, puis se note. Un besoin ou une erreur du logiciel se note à <code>Clara\besoins_base_EG.md</code>, et le Répondant le signale au soutien d'Entrepreneur Général.</p>
         </div>
 
+        <h3 id="constructo-ai">L'ERP Constructo AI, s'il est branché</h3>
+        <p>L'ERP de construction <a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a> est une seconde base, facultative, à côté d'Entrepreneur Général ou sans lui : une entreprise branche l'une, l'autre, les deux, ou aucune. Les deux ne se parlent pas, et aucune ne recopie l'autre.</p>
+        <div class="tab-wrap">
+          <table class="tab">
+            <thead><tr><td></td><th scope="col">Entrepreneur Général</th><th scope="col">Constructo AI</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Qui s'y branche</th><td>Eve, par son jeton ; les outils de Clara, de Mathieu et d'Éric lisent le même jeton</td><td>Eve seule, par son connecteur ; ses collègues le lui demandent au fil</td></tr>
+              <tr><th scope="row">Quand</th><td>tous les jours : les routines de l'équipe — la veille de la base, « Ma journée », les questions entre postes, le Bilan</td><td>à la demande : quand vous, ou une collègue, le demandez à Eve</td></tr>
+              <tr><th scope="row">La connexion</th><td>le jeton d'Eve, posé une fois pour tous les postes</td><td>la vôtre, une fois par poste, dans la fenêtre d'Eve (<code>/mcp</code>)</td></tr>
+              <tr><th scope="row">Les règles</th><td colspan="2">lire avant d'écrire ; une écriture suit la règle des 85 % ; toujours une personne pour une suppression ; jamais un envoi, un paiement ni une signature depuis la base</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Ce qu'Eve y fait, et comment le lui demander : <a href="#eve-constructo-ai">Constructo AI, à la demande</a>.</p>
         <h3 id="sans-la-base">Ce qui marche sans la base</h3>
         <p>Le logiciel Entrepreneur Général est facultatif : l'entreprise le branche si elle veut que sa base de données — le calendrier, la comptabilité, les soumissions, les demandes de prix, les extras, le CRM — soit tenue par l'équipe, au jeton d'Eve.</p>
         <div class="deux">
@@ -2960,7 +3026,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
             </ul>
           </div>
         </div>
-        <p>Le jeton d'Eve se pose à l'installation, à une étape facultative : voir le <a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>.</p>
+        <p>Constructo AI branché seul ne remplace pas la base : sans Entrepreneur Général, ces routines ne se font pas, et Eve se sert de l'ERP à la demande. Le jeton d'Eve et Constructo AI se branchent à l'installation, à des étapes facultatives : voir le <a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>.</p>
       </section>
 
 <!-- ============================================================ 17. Depannage -->
@@ -2987,8 +3053,9 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
               <tr><th scope="row">L'ordinateur est très lent, des fenêtres se ferment, Eve dit que la mémoire manque</th><td>Fermez ce qui ne sert pas (onglets, programmes). Ne fermez rien de l'équipe dans le Gestionnaire des tâches. Quand ça va mieux, écrivez « relance » à Eve : elle relance ses surveillances une à la fois.</td></tr>
               <tr><th scope="row">« Le profil de l'entreprise reste a remplir »</th><td>L'installation n'est pas finie : seule Eve s'ouvre, sur l'installation (<code>INSTALLER.md</code>), sans veille ni <code>/matin</code>. Voir le <a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>.</td></tr>
               <tr><th scope="row">« Il manque des programmes sur ce poste »</th><td><code>Adjointe.bat</code> les installe, après avoir demandé. S'il vient de le faire : fermez la fenêtre et double-cliquez de nouveau. Pour voir ce qui manque, sans rien installer : <code>Adjointe.bat /essai</code>.</td></tr>
+              <tr><th scope="row">« ATTENTION - un ancien dossier Metreur est reste a cote d'Estimateur : ne plus l'ouvrir. »</th><td>La mise à jour de la trousse n'est pas finie : l'ancien dossier de Mathieu est resté. N'ouvrez rien par lui, ni par un ancien raccourci de Mathieu ; dites-le au Répondant, qui déplace ses notes vers <code>Estimateur\</code>, puis met l'ancien dossier à la corbeille (<a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>, chapitre 14).</td></tr>
               <tr><th scope="row">« La commande claude est introuvable »</th><td>Claude Code n'est pas installé, ou Windows ne le voit pas encore : ouvrez une nouvelle session Windows, ou lancez <code>Adjointe.bat</code>, qui installe ce qui manque.</td></tr>
-              <tr><th scope="row">Claude Code demande d'approuver un serveur MCP, ou de charger des « external imports »</th><td>Le serveur, c'est la base de l'entreprise, ouverte par le jeton d'Eve : choisissez « Use this MCP server ». Chez Clara, les imports sont son profil d'entrepreneur général : répondez oui.</td></tr>
+              <tr><th scope="row">Claude Code demande d'approuver un serveur MCP, ou de charger des « external imports »</th><td>Le serveur, c'est la base de l'entreprise, <code>entrepreneur-general</code>, ouverte par le jeton d'Eve : choisissez « Use this MCP server », jamais « Continue without… » — ce choix s'écrit dans le dossier partagé et vaut pour tous les postes. Constructo AI ne pose pas cette question. Chez Clara, les imports sont son profil d'entrepreneur général : répondez oui.</td></tr>
               <tr><th scope="row">Une fenêtre demande la permission à chaque geste</th><td>C'est l'autonomie éteinte, le réglage par défaut : son lanceur affichait « avec les demandes de permission ». Lisez, puis acceptez ou refusez. Pour que l'équipe travaille seule, l'autonomie s'active avec le oui explicite du Répondant (<code>"autonomie": true</code> au profil) : voir le <a href="manuel-installation.html" data-lien="installation">manuel d'installation</a>.</td></tr>
               <tr><th scope="row">Au Serveur local, le réveil ou la reprise reste bloqué</th><td>Eve s'est ouverte, puis rien n'avance : sans l'autonomie, elle attend une permission que personne ne donne. Le réveil et la reprise demandent l'autonomie au Serveur local ; dites-le au Répondant : là, <code>python scripts/entreprise.py --autonomie</code> doit répondre « oui ».</td></tr>
             </tbody>
@@ -3051,6 +3118,22 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
             </tbody>
           </table>
         </div>
+
+        <h3 id="dep-constructo-ai">Constructo AI, s'il est branché</h3>
+        <div class="tab-wrap">
+          <table class="tab">
+            <thead><tr><th scope="col">Ce que vous voyez</th><th scope="col">Ce qu'il faut faire</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>constructo-ai</code> n'est pas dans la liste de <code>/mcp</code></th><td>Eve n'a pas été ouverte par son lanceur — son raccourci « Eve », <code>Adjointe.bat</code>, le menu ou « Équipe IA » —, ou le profil ne branche pas Constructo AI. Fermez Eve et rouvrez-la par son raccourci. Si l'écran dit « Constructo AI : pas branche au profil. », c'est au Répondant.</td></tr>
+              <tr><th scope="row">Eve dit que Constructo AI demande de se reconnecter, ou qu'elle n'en trouve aucun outil</th><td>Faites la connexion vous-même, dans la fenêtre d'Eve : tapez <code>/mcp</code>, choisissez <code>constructo-ai</code>, puis « Authenticate » ; sur la page de Constructo AI, entrez le courriel et le mot de passe de l'entreprise. Jamais dans un message à Eve.</td></tr>
+              <tr><th scope="row">Le navigateur ne s'ouvre pas à « Authenticate »</th><td>Claude Code montre l'adresse de la page : copiez-la dans votre navigateur, puis revenez à la fenêtre d'Eve.</td></tr>
+              <tr><th scope="row">La page refuse le courriel ou le mot de passe</th><td>Vérifiez ce que vous tapez : les mêmes que pour l'ERP. Après un deuxième refus, arrêtez-vous et appelez le Répondant.</td></tr>
+              <tr><th scope="row">Eve dit que l'ERP refuse un geste, ou qu'un outil manque</th><td>La connexion ne voit que ce que l'ERP lui ouvre : le Répondant règle sa page « Configuration › MCP ». Eve n'insiste pas.</td></tr>
+              <tr><th scope="row">Le connecteur ne répond pas</th><td>Eve réessaie une fois, une minute plus tard ; sinon, dites-le au Répondant, qui le signale au soutien de Constructo AI. Rien à faire au poste.</td></tr>
+              <tr><th scope="row">Clara, ou une autre collègue, « ne voit pas » Constructo AI</th><td>C'est voulu : Eve seule s'y branche, par le connecteur que lui donne son lanceur ; et aucune séance de l'équipe ne charge les connecteurs de votre compte Claude (claude.ai), quel que soit leur nom. La collègue le lui demande au fil.</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="encadre">
           <p class="encadre__titre"><svg aria-hidden="true"><use href="#i-info"/></svg>Qui appeler</p>
           <p><strong>Le Répondant</strong>, à son numéro habituel (il est au profil de l'entreprise), pour tout ce qui ne repart pas en 15 minutes.</p>
@@ -3072,6 +3155,8 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <div class="terme" id="g-certitude"><dt>La certitude</dt><dd>La dernière ligne d'une réponse de l'équipe : le pourcentage, ce qu'il couvre, ce qui manque.</dd></div>
           <div class="terme" id="g-claude"><dt>Claude Code</dt><dd>Le programme dans lequel chaque membre travaille : une fenêtre par membre.</dd></div>
           <div class="terme" id="g-comptabilite"><dt>La Comptabilité</dt><dd>Le rôle qui décide de l'argent : les paiements, l'émission des factures clients, « vérifié », une coordonnée bancaire.</dd></div>
+          <div class="terme" id="g-connecteur-mcp"><dt>Le connecteur MCP</dt><dd>Le pont par lequel une application en ligne s'ouvre à Claude Code. Celui de Constructo AI sert à Eve seule ; la personne s'y connecte une fois par poste, dans la fenêtre d'Eve (<code>/mcp</code>).</dd></div>
+          <div class="terme" id="g-constructo-ai"><dt><a href="https://constructoai.ca" target="_blank" rel="noopener">Constructo AI</a></dt><dd>L'ERP de construction que l'entreprise peut brancher, facultatif. Eve seule s'en sert, à la demande, en lecture et en écriture, sous les règles de l'équipe ; les routines restent à Entrepreneur Général.</dd></div>
           <div class="terme" id="g-contre"><dt>La contre-vérification</dt><dd>Une seconde vérification, faite sur les pièces par un autre agent, sans les conclusions de la première. Toute vérification importante en a une.</dd></div>
           <div class="terme" id="g-crm"><dt>Le CRM</dt><dd>Le suivi des clients dans Entrepreneur Général : les ventes, puis les projets. Eve en tient les cartes.</dd></div>
           <div class="terme" id="g-demande-prix"><dt>Une demande de prix</dt><dd>Le courriel qui demande sa soumission à un fournisseur : un par corps de métier, court, avec le plan joint. Une fois envoyée, Eve l'inscrit au module Demandes de prix.</dd></div>
@@ -3080,6 +3165,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <div class="terme" id="g-dossier-projet"><dt>Un dossier de projet</dt><dd>Le dossier d'un client, <code>NNN. Nom (adresse)</code>, avec ses sous-dossiers, de <code>01. Plans</code> à <code>08. Acompte client</code>.</dd></div>
           <div class="terme" id="g-eg"><dt><a href="https://entrepreneur-general.ca" target="_blank" rel="noopener">Entrepreneur Général</a></dt><dd>Le logiciel, facultatif, qui sert la base de données de l'entreprise qui veut la brancher : le calendrier, les soumissions, les demandes de prix, la comptabilité, les extras, le CRM, « Ma journée ». L'équipe s'y connecte par le jeton d'Eve.</dd></div>
           <div class="terme" id="g-veille-membre"><dt>En veille</dt><dd>L'état d'un membre dont le travail est fini : sa séance se repose ; un message de son Eve (ou de Clara) le réveille quand un travail l'attend.</dd></div>
+          <div class="terme" id="g-erp"><dt>Un ERP</dt><dd>Un logiciel de gestion d'entreprise (de l'anglais <i lang="en">Enterprise Resource Planning</i>). Constructo AI en est un, pour la construction.</dd></div>
           <div class="terme" id="g-extra"><dt>Un extra</dt><dd>Un travail en plus du contrat. Il vit au module Extras d'Entrepreneur Général, tenu par Éric ; son prix est fixé par le Dirigeant, et une Modification signée le confirme.</dd></div>
           <div class="terme" id="g-vivant"><dt>Un fichier vivant</dt><dd>Un fichier que l'équipe tient à jour en continu : sa mémoire écrite. Ni montants ni heures d'employé.</dd></div>
           <div class="terme" id="g-vivant-projet"><dt>Le fichier vivant d'un projet</dt><dd><code>03. Soumission Client\fichier_vivant_projet.md</code> : l'état réel du projet, tenu par Clara. Il fait autorité.</dd></div>
@@ -3100,7 +3186,7 @@ manque : la confirmation écrite du fournisseur pour la date de livraison.</pre>
           <div class="terme" id="g-passation"><dt>La passation</dt><dd>Le mot qu'un membre laisse au fil en fin de travail ou de journée : ce qui est en cours, ce qui attend, où reprendre.</dd></div>
           <div class="terme" id="g-pdf"><dt>PDF à classer</dt><dd>Le sous-dossier du <code>05. Communication</code> où les pièces jointes des courriels attendent leur classement.</dd></div>
           <div class="terme" id="g-plan-ref"><dt>Le plan de référence</dt><dd>Le plan « pour construction », à sa dernière révision, que Clara désigne : toute l'équipe travaille sur lui.</dd></div>
-          <div class="terme" id="g-approbation"><dt>« Pour approbation »</dt><dd>La mention d'un plan qui n'est pas pour la construction. Un tel plan ne part jamais chez un fournisseur et ne se métre pas.</dd></div>
+          <div class="terme" id="g-approbation"><dt>« Pour approbation »</dt><dd>La mention d'un plan qui n'est pas pour la construction. Un tel plan ne part jamais chez un fournisseur et ne se mètre pas.</dd></div>
           <div class="terme" id="g-point"><dt>Le point du matin</dt><dd>Ce qu'Eve rassemble à <code>/matin</code> : les courriels suspects, les questions, le calendrier, les échéances, ce qui attend une réponse.</dd></div>
           <div class="terme" id="g-poste"><dt>Un poste</dt><dd>Un ordinateur de l'entreprise, décrit au profil : sa personne, sa boîte Outlook, les membres qu'il ouvre.</dd></div>
           <div class="terme" id="g-poste-mene"><dt>Le poste qui mène</dt><dd>Le Serveur local s'il y en a un, sinon le poste du Répondant. Il tient ce que l'entreprise n'a qu'en un exemplaire, et son Eve est la cheffe des Eve.</dd></div>

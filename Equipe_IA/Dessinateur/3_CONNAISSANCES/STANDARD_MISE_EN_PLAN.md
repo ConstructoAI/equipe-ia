@@ -488,7 +488,7 @@ Résultat connu sur l'exemple de `base_etage_toit-en-T.zip`, au même contrôle 
   - Avant de commencer :
     - [ ] le fichier du dossier comparé à la dernière livraison, entité par entité ; ce que la personne y a changé se liste
           d'abord ;
-    - [ ] la liste de ce qui attendait cette révision, chez qui la tient : ce que la précédente a laissé, ce que le métreur a
+    - [ ] la liste de ce qui attendait cette révision, chez qui la tient : ce que la précédente a laissé, ce que l'estimateur a
           trouvé en mesurant. Chaque point se relit au dessin avant de se corriger ;
     - [ ] les courriels du client (ses choix de produits et de couleurs) et les papiers du fournisseur (son estimation, ses
           listes, son plan de montage, ses calculs), lus avant d'écrire qu'une pièce manque ou qu'elle est « à concevoir ».
@@ -529,7 +529,7 @@ Résultat connu sur l'exemple de `base_etage_toit-en-T.zip`, au même contrôle 
     - [ ] chaque fenêtre du plan porte son repère à l'élévation ;
     - [ ] chaque élévation relue au plan de CHAQUE étage : un trait de mur tombe sur un coin du mur de son étage, pas de
           celui d'en dessous, et le revêtement de chaque bande suit la légende et l'original. Un mur d'étage avancé de la
-          largeur du débord est resté dans plusieurs révisions ; le métreur l'a trouvé ;
+          largeur du débord est resté dans plusieurs révisions ; l'estimateur l'a trouvé ;
     - [ ] un toit bas qui passe sous le débord d'un toit plus haut se dessine jusqu'au mur, aux élévations : le plan des
           toits, vu de dessus, en cache le bout ;
     - [ ] un poteau, sa semelle et l'appui du fabricant : à la même place sur chaque feuille et au plan de montage ;
@@ -752,7 +752,7 @@ Plans :
       ajoutés écartés par leur préfixe. À reporter, après sauvegarde et essai sur une copie.
 - [ ] Neutraliser l'aléa des hachures pendant un rendu de contrôle (une graine fixe pour `random` dans `rendu()`), pour
       que deux rendus du même DXF se comparent au pixel. Sauvegarde, puis essai sur une copie.
-- [ ] Ce qu'un métreur a demandé en relisant un jeu d'essai :
+- [ ] Ce qu'un estimateur a demandé en relisant un jeu d'essai :
       - **Un PDF où l'on peut chercher.** Matplotlib trace les lettres en contours, et le PDF n'a aucun mot. Il faut y ajouter
         une couche de texte invisible (mode de rendu 3, comme l'OCR). La couche suit quatre règles :
         - la même chaîne, signes compris ;
@@ -774,7 +774,7 @@ Plans :
       - Numéroter les renvois des élévations sans trou, avec leur légende au cartouche. Écrire une même note de la même
         façon d'une feuille à l'autre. Nommer à la révision les feuilles qui changent.
       - Calculer `$EXTMIN` et `$EXTMAX` : ezdxf les remet à 1e+20 à l'enregistrement.
-- [ ] **Mesurable aux élévations.** Un métreur mesure désormais les toits et compte les ouvertures extérieures sur les
+- [ ] **Mesurable aux élévations.** Un estimateur mesure désormais les toits et compte les ouvertures extérieures sur les
       élévations, un point par ouverture vue de face :
       - la pente de chaque versant, lue dans le modèle, s'écrit sur chaque élévation qui le montre de face, et au plan de
         toiture. Le recoupement vérifie que les deux concordent. Aujourd'hui, `elevations.py` ne l'écrit que sur deux

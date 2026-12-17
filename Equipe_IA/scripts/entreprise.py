@@ -14,16 +14,21 @@ postes, leurs boîtes Outlook, leurs préfixes au fil, son locataire Microsoft 3
     entreprise.poste_de_la_session()    # le poste de cette machine, d'après sa session Windows ou son poste.txt
     entreprise.lien_onedrive(chemin)    # le lien qui ouvre une pièce du dossier partagé
     entreprise.MEMBRES["clara"]         # un membre de l'équipe : prénom, titre, nom au fil, dossier, lanceur
+    entreprise.nom_actuel(nom)          # la clé ou le nom au fil d'un membre ; un ancien nom rend celui d'aujourd'hui
 
     python scripts/entreprise.py --nom               # le nom, sur une ligne
     python scripts/entreprise.py --personnes-ascii   # les prénoms, sans accent, un par ligne (pour les lanceurs)
     python scripts/entreprise.py --sessions          # les sessions de l'équipe que ce poste ouvre (pour Equipe IA.bat)
     python scripts/entreprise.py --est-serveur       # code 0 sur le Serveur local (pour le réveil et la reprise)
     python scripts/entreprise.py --autonomie         # code 0 si les sessions de ce poste s'ouvrent sans permission
+    python scripts/entreprise.py --constructo-ai     # code 0 si l'ERP Constructo AI est branché (le connecteur d'Eve)
+    python scripts/entreprise.py --url-constructo-ai # l'adresse de ce connecteur, code 0 ; rien et code 1 s'il n'est pas
+                                                     # branché (pour Adjointe.bat et la reprise : --mcp-config)
     python scripts/entreprise.py --qui-du-serveur    # le prénom ASCII de la personne du Serveur local
     python scripts/entreprise.py --verifier          # ce qui manque au profil ; code 1 s'il reste à remplir
 
-Aucun secret ici : le jeton d'Eve est dans `acces_base.env`, lu par `acces_base.py`.
+Aucun secret ici : le jeton d'Eve est dans `acces_base.env`, lu par `acces_base.py` ; la connexion à Constructo AI
+(facultative) vit dans Claude Code, sur chaque poste, après la page d'autorisation de l'ERP.
 Un profil absent ou illisible ne fait jamais planter un script à l'import : les valeurs de l'exemple servent, et
 `est_rempli()` répond faux.
 """
@@ -49,6 +54,9 @@ _DEFAUT = {
                    "domaine_courriel": "exemple.ca",
                    "microsoft365": {"locataire": "exemple", "proprietaire_du_partage": "", "dossier_partage": "General"}},
     "logiciel": {"adresse": "https://entrepreneur-general.ca", "serveur_mcp": "https://mcp.entrepreneur-general.ca/mcp"},
+    # Facultatif : l'ERP Constructo AI, par son connecteur MCP, pour Eve seule. Il n'est pas dans .mcp.json : le lanceur
+    # d'Eve le passe à sa seule séance (--mcp-config), à cette adresse.
+    "constructo_ai": {"actif": False, "serveur_mcp": "https://constructo-mcp.onrender.com/mcp"},
     # Facultatifs : la plus longue racine du dossier partagé parmi les postes (les chemins de plus de 259 caractères),
     # la lettre d'un lecteur court qui y mène, les plateformes par lesquelles des fournisseurs envoient leurs
     # soumissions, et les adresses génériques qui ne disent pas que deux fiches sont le même fournisseur.
@@ -108,9 +116,9 @@ NOM_DU_DOSSIER_LOCAL = "EquipeIA"      # le même sur tous les postes : les lanc
 # L'équipe de la trousse : huit membres. La clé de session sert aux lanceurs, au profil (« sessions » d'un poste) et à
 # ouvrir_collegue.py ; « fil » est le nom du membre au fil (fil.py) ; « memoire », le dossier de sa mémoire sous
 # ~/.claude/memoire-equipe (vide : la mémoire du projet).
-SESSIONS = ("eve", "clara", "dessinateur", "ingenieur", "metreur", "eric", "avocat", "notaire")
-SESSIONS_DE_BASE = ("eve", "clara", "dessinateur", "metreur", "eric")   # ce qu'Equipe IA.bat ouvre sans « sessions »
-SESSIONS_SUR_DEMANDE = ("ingenieur", "avocat", "notaire")               # Eve les ouvre quand la personne le demande
+SESSIONS = ("eve", "clara", "dessinateur", "ingenieur", "estimateur", "eric", "avocat", "notaire")
+SESSIONS_DE_BASE = ("eve", "clara", "dessinateur", "estimateur", "eric")   # ce qu'Equipe IA.bat ouvre sans « sessions »
+SESSIONS_SUR_DEMANDE = ("ingenieur", "avocat", "notaire")                  # Eve les ouvre quand la personne le demande
 MEMBRES = {
     "eve": {"prenom": "Eve", "titre": "l'Adjointe", "fil": "adjointe", "dossier": "",
             "lanceur": "Adjointe.bat", "memoire": ""},
@@ -120,8 +128,8 @@ MEMBRES = {
                     "lanceur": "Dessinateur\\_Jessica.bat", "memoire": ""},
     "ingenieur": {"prenom": "Paul", "titre": "l'Ingénieur en structure", "fil": "ingenieur", "dossier": "Ingenieur",
                   "lanceur": "Ingenieur\\Ingenieur.bat", "memoire": "paul"},
-    "metreur": {"prenom": "Mathieu", "titre": "l'Estimateur", "fil": "metreur", "dossier": "Metreur",
-                "lanceur": "Metreur\\Metreur.bat", "memoire": "mathieu"},
+    "estimateur": {"prenom": "Mathieu", "titre": "l'Estimateur", "fil": "estimateur", "dossier": "Estimateur",
+                   "lanceur": "Estimateur\\Estimateur.bat", "memoire": "mathieu"},
     "eric": {"prenom": "Éric", "titre": "le comptable des projets", "fil": "eric", "dossier": "Eric",
              "lanceur": "Eric\\Eric.bat", "memoire": "eric"},
     "avocat": {"prenom": "Hélène", "titre": "l'Avocate en droit de la construction", "fil": "avocat",
@@ -129,11 +137,25 @@ MEMBRES = {
     "notaire": {"prenom": "Gabriel", "titre": "le Notaire", "fil": "notaire", "dossier": "Notaire",
                 "lanceur": "Notaire\\Notaire.bat", "memoire": "gabriel"},
 }
+# Les anciens noms d'un membre -> son nom d'aujourd'hui : la seule table des alias de la trousse. Mathieu, l'Estimateur,
+# s'appelait le Métreur : sa clé de session et son nom au fil étaient « metreur » (son dossier et son lanceur,
+# « Metreur »). Une trousse mise à jour peut encore dire l'ancien nom — la clé « sessions » d'un poste au profil gardé,
+# les lignes d'avant aux journaux du fil, une commande apprise (fil.py --pour, ouvrir_collegue.py, onglet.py) — : il
+# vaut le nouveau partout où un nom de membre se lit (nom_actuel, membre, sessions_du_poste) ; les scripts n'écrivent
+# que le nouveau.
+ANCIENS_NOMS = {"metreur": "estimateur"}
+
+
+def nom_actuel(cle_ou_fil):
+    """La clé de session ou le nom au fil, en minuscules ; un ancien nom (ANCIENS_NOMS) rend celui d'aujourd'hui."""
+    c = str(cle_ou_fil or "").strip().lower()
+    return ANCIENS_NOMS.get(c, c)
 
 
 def membre(cle_ou_fil):
-    """Le membre de l'équipe de cette clé de session, ou de ce nom au fil (« adjointe » = Eve) ; {} sinon."""
-    c = (cle_ou_fil or "").strip().lower()
+    """Le membre de l'équipe de cette clé de session, ou de ce nom au fil (« adjointe » = Eve ; un ancien nom vaut le
+    nouveau, ANCIENS_NOMS) ; {} sinon."""
+    c = nom_actuel(cle_ou_fil)
     if c in MEMBRES:
         return dict(MEMBRES[c], cle=c)
     for k, m in MEMBRES.items():
@@ -271,8 +293,13 @@ def personne_du_poste(cle_du_poste):
 def sessions_du_poste():
     """Les sessions de l'équipe que ce poste ouvre : la clé « sessions » de son poste au profil, sinon les sessions de
     base (Eve, Clara, Jessica, Mathieu, Éric) ; Paul, Hélène et Gabriel s'ouvrent sur demande, ou par cette clé.
-    Eve y est toujours, en tête : c'est elle qui mène, et par elle que passe ce qui va à un humain."""
-    voulues = [s for s in (poste_de_la_session().get("sessions") or SESSIONS_DE_BASE) if s in SESSIONS]
+    Eve y est toujours, en tête : c'est elle qui mène, et par elle que passe ce qui va à un humain. Un ancien nom, au
+    profil, vaut le nouveau (ANCIENS_NOMS)."""
+    voulues = []
+    for s in poste_de_la_session().get("sessions") or SESSIONS_DE_BASE:
+        s = nom_actuel(s) if isinstance(s, str) else ""
+        if s in SESSIONS and s not in voulues:
+            voulues.append(s)
     return ["eve"] + [s for s in voulues if s != "eve"]
 
 
@@ -304,6 +331,39 @@ def autonomie():
     if isinstance(ici, bool):
         return ici
     return profil().get("autonomie") is True
+
+
+# L'adresse du connecteur de Constructo AI passe par une ligne de commande de cmd.exe (Adjointe.bat, la reprise), dans
+# un JSON : https://, un nom d'hôte, un port au besoin, puis un chemin de lettres, de chiffres et de . - _ ~ / ? = + ;
+# ni espace, ni guillemet, ni barre oblique inverse, ni & | < > ^ % ! ( ), que cmd.exe interpréterait.
+_URL_SURE = re.compile(r"https://[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?(?::[0-9]{1,5})?(?:/[A-Za-z0-9._~/?=+-]{0,300})?")
+
+
+def url_constructo_ai():
+    """L'adresse du connecteur MCP de Constructo AI au profil (« constructo_ai.serveur_mcp », la page Configuration > MCP
+    de l'ERP), si elle a la forme sûre ci-dessus ; « » sinon."""
+    v = profil().get("constructo_ai")
+    u = v.get("serveur_mcp") if isinstance(v, dict) else _DEFAUT["constructo_ai"]["serveur_mcp"]
+    u = u.strip() if isinstance(u, str) else ""
+    return u if _URL_SURE.fullmatch(u) else ""
+
+
+def constructo_ai():
+    """Vrai quand l'entreprise branche l'ERP Constructo AI par son connecteur MCP, le serveur « constructo-ai » : le
+    profil rempli, « constructo_ai.actif » à true et une adresse sûre (url_constructo_ai). Pour Eve seule, en lecture et
+    en écriture, sous les règles de CLAUDE.md (règle 8 bis). Le serveur n'est pas dans .mcp.json : Adjointe.bat (et la
+    reprise) le passe à la seule séance d'Eve, par --mcp-config ; aucun autre lanceur ne le voit, et aucune approbation
+    ne s'écrit dans le dossier partagé. La connexion se fait dans la séance d'Eve, par /mcp : la page de Constructo AI
+    demande le courriel et le mot de passe de l'entreprise, que la personne entre elle-même (INSTALLER.md, étape 3 bis).
+    Faux par défaut : aucune séance ne reçoit alors le serveur."""
+    if not est_rempli():
+        return False
+    v = profil().get("constructo_ai")
+    if isinstance(v, bool):
+        actif = v
+    else:
+        actif = isinstance(v, dict) and v.get("actif") is True
+    return actif and bool(url_constructo_ai())
 
 
 def est_de_l_entreprise(adresse):
@@ -378,6 +438,11 @@ def manques():
         session_w = str(p.get("session_windows") or "").strip().lower()
         if not p.get("serveur_local") and (not session_w or re.fullmatch(r"prenom\d*", session_w)):
             m.append("postes : la session Windows du poste « %s » (le nom que rend « echo %%USERNAME%% » dans cmd)" % c)
+    c = profil().get("constructo_ai")
+    if isinstance(c, dict) and c.get("actif") is True and not url_constructo_ai():
+        m.append("constructo_ai.serveur_mcp : l'adresse du connecteur de Constructo AI, telle que la page Configuration "
+                 "> MCP de l'ERP la donne : https://…, sans espace ni guillemet ni & % ^ < > | ( ) ! (le lanceur d'Eve "
+                 "la passe à sa séance)")
     if profil().get("a_remplir", True) and not m:
         m.append("a_remplir : tout y est ; mettre « a_remplir » à false pour dire que l'installation est faite")
     return m
@@ -408,6 +473,17 @@ def _main(argv):
         # Code 0 si les sessions de ce poste s'ouvrent en autonomie (les lanceurs .bat), 1 sinon.
         print("oui" if autonomie() else "non")
         return 0 if autonomie() else 1
+    if option == "--constructo-ai":
+        # Code 0 si l'ERP Constructo AI est branché au profil (le lanceur d'Eve ouvre alors son connecteur), 1 sinon.
+        print("oui" if constructo_ai() else "non")
+        return 0 if constructo_ai() else 1
+    if option == "--url-constructo-ai":
+        # L'adresse du connecteur, code 0, quand il est branché : Adjointe.bat et la reprise la passent à la seule
+        # séance d'Eve (--mcp-config). Rien, et le code 1, sinon.
+        if not constructo_ai():
+            return 1
+        print(url_constructo_ai())
+        return 0
     if option == "--serveur":
         # La clé du Serveur local, s'il y en a un au profil ; code 1 sinon.
         print(cle_du_serveur())
@@ -435,7 +511,8 @@ def _main(argv):
             print("  - " + ligne)
         return 1
     sys.stderr.write("Usage : python scripts/entreprise.py --nom | --personnes | --personnes-ascii | --sessions | --poste"
-                     " | --serveur | --est-serveur | --qui-du-serveur | --autonomie | --verifier\n")
+                     " | --serveur | --est-serveur | --qui-du-serveur | --autonomie | --constructo-ai"
+                     " | --url-constructo-ai | --verifier\n")
     return 2
 
 

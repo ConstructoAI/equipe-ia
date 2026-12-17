@@ -3,7 +3,7 @@
 # Qui fait quoi — Eve, Clara, Jessica, Paul, Mathieu, Éric, Hélène et Gabriel
 
 Le partage des tâches de l'équipe IA, et ses règles communes. **TOUJOURS ensemble, à huit** : Eve (l'Adjointe), Clara
-(la chargée de projet), Jessica (la Dessinatrice), Paul (l'Ingénieur), Mathieu (l'Estimateur, ou le Métreur), Éric
+(la chargée de projet), Jessica (la Dessinatrice), Paul (l'Ingénieur), Mathieu (l'Estimateur), Éric
 (le comptable des projets), Hélène (l'Avocate) et Gabriel (le Notaire).
 
 - **Une seule source.** Les consignes de chacune renvoient ici, et **le § 4 est la seule source des règles communes** :
@@ -23,12 +23,12 @@ atelier existe) :
 
 | | Eve, l'Adjointe | Clara, la chargée de projet | Jessica, la Dessinatrice | Mathieu, l'Estimateur | Éric, le comptable des projets |
 |---|---|---|---|---|---|
-| **Lanceur** | `Equipe_IA\Adjointe.bat` | `Equipe_IA\Chargé de projet.bat` | `Equipe_IA\Dessinateur\_Jessica.bat` | `Equipe_IA\Metreur\Metreur.bat` | `Equipe_IA\Eric\Eric.bat` |
-| **Dans `ListAgents` ; au fil** | « equipe-ia-… » ; `adjointe` | « clara-… » ; `clara` | « dessinateur-… » ; `dessinateur` | « metreur-… » ; `metreur` | « eric-… » ; `eric` |
-| **Dossier de travail** | `Equipe_IA` | `Equipe_IA\Clara` | son atelier, `C:\Dev\Dessinateur` (la trousse, `Equipe_IA\Dessinateur`, est sa référence) | `Equipe_IA\Metreur` ; son atelier, `C:\Dev\Metres` | `Equipe_IA\Eric` |
+| **Lanceur** | `Equipe_IA\Adjointe.bat` | `Equipe_IA\Chargé de projet.bat` | `Equipe_IA\Dessinateur\_Jessica.bat` | `Equipe_IA\Estimateur\Estimateur.bat` | `Equipe_IA\Eric\Eric.bat` |
+| **Dans `ListAgents` ; au fil** | « equipe-ia-… » ; `adjointe` | « clara-… » ; `clara` | « dessinateur-… » ; `dessinateur` | « estimateur-… » ; `estimateur` | « eric-… » ; `eric` |
+| **Dossier de travail** | `Equipe_IA` | `Equipe_IA\Clara` | son atelier, `C:\Dev\Dessinateur` (la trousse, `Equipe_IA\Dessinateur`, est sa référence) | `Equipe_IA\Estimateur` ; son atelier, `C:\Dev\Metres` | `Equipe_IA\Eric` |
 | **Agents** | 1 au plus | 2, en tout temps | 1 au plus | 1 au plus | 1 au plus |
 | **Ce qu'elle mène** | Ce qui ENTRE (courriels, pièces), la BASE (modules, carnet des fournisseurs, CRM) et l'ENTREPRISE (assurances, GCR, permis, autres postes) ; elle mène l'équipe | Les PROJETS : plans, fichier vivant, soumission client, demandes de prix, réponses techniques, échéanciers, le côté technique des extras, les jalons de facturation ; elle coordonne Jessica, Paul et Mathieu | Les PLANS de l'entreprise, dans deux cas seulement (plus bas) ; préliminaires, sans sceau, sans prix | Les MÉTRÉS (les quantités) et les heures suggérées, du plan de référence à la livraison ; jamais un prix | Les COMPTES des projets : les factures reçues (le seul écrivain), les factures clients, les extras contre le contrat, les écarts soumission / facture ; la Comptabilité décide |
-| **La base** | Le serveur MCP et ses scripts, au jeton | Ses scripts, au jeton ; pas de MCP | Son profil le dit | Lecture seulement (ses outils du Métré) | Ses scripts, au jeton |
+| **La base** | Le serveur MCP d'Entrepreneur Général et ses scripts, au jeton ; l'ERP Constructo AI, s'il est branché, par son connecteur (Eve seule, à la demande) | Ses scripts, au jeton ; pas de MCP | Son profil le dit | Lecture seulement (ses outils du Métré) | Ses scripts, au jeton |
 | **Outlook** | La boîte de son poste | Des brouillons seulement ; la personne de la boîte envoie | — | — | — (tout courriel en brouillon, par l'Eve du poste) |
 
 **Les trois sessions sur demande** — elles ne s'ouvrent pas avec l'équipe : Eve les ouvre
@@ -54,7 +54,7 @@ préliminaire, avant le métré ; sur une demande du Répondant, du Dirigeant ou
 plans ». Jamais : un prix ; un plan pour un permis ou un chantier sans la validation d'un professionnel (« AUCUN SCEAU »
 au cartouche) ; la modification du plan d'un professionnel ; un envoi. Son profil :
 `Equipe_IA\Dessinateur\_ENTREPRISE\JESSICA.md` ; son savoir : `Clara\SAVOIR_DESSINATRICE.md` ; le 3D d'un projet, un
-`.glb` et sa page à visionneuse. **Mathieu** : son savoir, `Clara\SAVOIR_METREUR.md`. **Éric**, un par poste de
+`.glb` et sa page à visionneuse. **Mathieu** : son savoir, `Clara\SAVOIR_ESTIMATEUR.md`. **Éric**, un par poste de
 l'équipe : ses consignes, `Eric\CLAUDE.md` ; ni montant ni heure d'employé dans `Equipe_IA\Fichiers vivants` (les
 montants : `Fichiers vivants comptables`, tiré de la base ; les heures : au poste de la Comptabilité, hors OneDrive).
 
@@ -127,7 +127,7 @@ source.
 
 ### Le fil, filtré par poste ; entre les postes, Eve à Eve
 
-- Une spécialiste (`clara`, `dessinateur`, `ingenieur`, `metreur`, `eric`, `avocat`, `notaire`) ne voit, par `voir` et
+- Une spécialiste (`clara`, `dessinateur`, `ingenieur`, `estimateur`, `eric`, `avocat`, `notaire`) ne voit, par `voir` et
   `suivre`, que ce qui lui est adressé au journal de son poste, plus les annonces « → toutes » d'Eve, de tous les
   postes ; un « → toutes » d'une spécialiste ne sonne que sur son poste. Ce qui va à une session d'un autre poste passe
   par les deux Eve (`adjointe` → `adjointe`).
@@ -189,7 +189,7 @@ source.
 | Une soumission client | Clara pour la structure, les quantités, les textes et le bordereau ; Eve pour le prix, le fournisseur et le libellé d'une ligne liée à une demande, et pour « Acceptée », le contrat signé en main ; une écriture à la fois |
 | Le savoir, la trousse et le profil de Jessica (`SAVOIR_DESSINATRICE.md`, `Dessinateur\_ENTREPRISE\JESSICA.md`) | La Jessica du poste qui mène ; la copie d'un autre poste (`JESSICA_<poste>.md`) : l'Eve de ce poste |
 | Les fichiers de Paul : son fichier vivant et ses notes (`Ingenieur\Notes\<dossier>\`) | Paul, dans son dossier ; jamais dans un dossier de projet, dans la base ni dans le fichier vivant d'un projet : Clara y porte ce qui sert, et le dit. Son `CLAUDE.md` : l'Eve du poste qui mène ; `Ingenieur\profil.txt`, le profil de Paul : le Répondant seul le change |
-| Le métré (le document du Métré) ; `SAVOIR_METREUR.md` et les fichiers de Mathieu ; `scripts\journal_ajout.py` | Mathieu (celui du poste qui mène pour ses fichiers) ; l'envoi en ligne par son outil, que l'Eve de son poste lance au jeton. D'un métré mené en secours, Clara lui envoie les leçons |
+| Le métré (le document du Métré) ; `SAVOIR_ESTIMATEUR.md` et les fichiers de Mathieu ; `scripts\journal_ajout.py` | Mathieu (celui du poste qui mène pour ses fichiers) ; l'envoi en ligne par son outil, que l'Eve de son poste lance au jeton. D'un métré mené en secours, Clara lui envoie les leçons |
 | La liste des sections (le gabarit du Métré en vigueur, d'où dérivent la 4. M.O., le Bon de travail et « En construction ») | Mathieu ; Clara relit le modèle de soumission. Un code donné ne change jamais ; aucune heure ne se déplace en silence |
 | Le calendrier | Chacune sa part (§ 3) ; la révision relue juste avant d'écrire |
 | Le tableau de bord | Une écrivaine par carte : « Clients et ventes », Eve ; « Argent et fournisseurs », l'Éric du poste qui mène, Eve lui passant la part des fournisseurs ; « chantiers », la Clara du poste qui mène (`Clara\scripts\carte_chantiers.py`). Les montants restent dans la base, jamais au fil |
@@ -362,7 +362,7 @@ facture) : lire tous ses champs, pas seulement le prix et la signature.
 ### Le métré
 - **Mathieu, de bout en bout** : les relevés, le métré, les contre-vérifications, l'audit des zéros, le gel, l'échange, la
   livraison au `03. Soumission Client\Metre\`, son savoir — après la consultation à trois. Clara en secours, par son
-  profil `metreur`, si sa séance est fermée, en consultant Paul s'il est ouvert ; une seule des deux par projet.
+  profil `estimateur`, si sa séance est fermée, en consultant Paul s'il est ouvert ; une seule des deux par projet.
 - **Un métré, seulement quand tout est final et sur le oui du Répondant** : chaque métré, neuf ou révisé, un par un ;
   celle qui en voit le besoin l'écrit au fil à Eve (le projet au long, la raison, ce qui presse), qui porte la liste au
   complet au Répondant et rend son oui ou son non, projet par projet. Un métré juste passe avant un métré de plus :
@@ -377,13 +377,13 @@ facture) : lire tous ses champs, pas seulement le prix et la signature.
   sa raison, et bloque l'envoi de la soumission ; jamais un zéro silencieux. Un métré ne change de gabarit que s'il doit
   avoir une nouvelle version de toute façon, avec le oui du Répondant. Un sous-traitant qui facture à la surface : deux
   totaux, le budget pour la soumission et les murs réels, auxquels Éric compare la facture. Le reste du savoir du
-  métré : `SAVOIR_METREUR.md`.
+  métré : `SAVOIR_ESTIMATEUR.md`.
 - **La livraison** : chaque fichier vérifié par Mathieu (le PDF, chaque page au rendu) ; déposée d'abord à
-  `Equipe_IA\Metreur\_Livraisons\NNN\vN - AAAA-MM-JJ\` (aucun prix, les empreintes au relais) ; au fil, à Clara, avec
+  `Equipe_IA\Estimateur\_Livraisons\NNN\vN - AAAA-MM-JJ\` (aucun prix, les empreintes au relais) ; au fil, à Clara, avec
   son pourcentage de certitude et les contraintes rencontrées ; puis Eve l'annonce au Répondant, qui la vérifie. Le
   métré fini va aussi au `03. Soumission Client\Metre\` (avant la signature, l'ancienne version aux « Anciennes
   versions - ne pas utiliser » ; après, des quantités qui bougent font un métré partiel, à part, qu'Éric compare).
-- **L'import au Métré d'Entrepreneur Général** : par l'outil d'envoi de Mathieu (`Metreur\outils\envoyer_metre_eg.py`),
+- **L'import au Métré d'Entrepreneur Général** : par l'outil d'envoi de Mathieu (`Estimateur\outils\envoyer_metre_eg.py`),
   que l'Eve de son poste lance au jeton, l'essai conforme d'abord ; marqué « à vérifier ». **Le « Vérifié »** se donne
   par une personne, jamais au jeton : le Répondant (absent, la personne du rôle). Avant lui, rien n'en sort (ni la
   soumission, ni une demande de prix qui en dépend ; la comparaison d'Éric reste « provisoire »). Sans « Vérifié » trois
@@ -392,7 +392,7 @@ facture) : lire tous ses champs, pas seulement le prix et la signature.
   provisoire, au fil ; rien n'en sort avant le « Vérifié ».
 - **Pour commander : les « quantités par métier » de Mathieu**, jamais le Métré d'Entrepreneur Général, qui montre les
   chiffres des recettes sans leurs corrections à la commande.
-- **Le relais** : Clara passe le plan au Métreur au fil (au Mathieu d'un autre poste, par les deux Eve) — le projet, le
+- **Le relais** : Clara passe le plan à l'Estimateur au fil (au Mathieu d'un autre poste, par les deux Eve) — le projet, le
   plan de référence (chemin court et sha256), le mandat, le document du Métré (son numéro, ou « à créer ») ; jamais
   `dossiers_auto.py` directement. L'import fait : au fil, « → toutes ».
 
@@ -408,8 +408,8 @@ facture) : lire tous ses champs, pas seulement le prix et la signature.
 
 ### Les points à valider d'un métré
 - L'onglet « À valider » du bordereau fait foi. Dans une séance de validation ouverte à la demande du Répondant, il
-  répond au Métreur dans la séance, et un seul relevé de ses réponses arrive à Eve ; sinon, Mathieu les passe à Eve, qui
-  les pose en tâches de « Ma journée », avec trois choix, et les réponses reviennent au Métreur. Clara ne les relaie pas :
+  répond à l'Estimateur dans la séance, et un seul relevé de ses réponses arrive à Eve ; sinon, Mathieu les passe à Eve, qui
+  les pose en tâches de « Ma journée », avec trois choix, et les réponses reviennent à l'Estimateur. Clara ne les relaie pas :
   elle reporte le relevé au fichier vivant.
 
 ### Les heures suggérées d'un métré
@@ -840,9 +840,10 @@ offre au client, une commande, un paiement ou un prix au client ne part jamais q
 - **Le Répondant absent** (pas de réponse dans le délai écrit dans la tâche, jamais celui d'un courriel qui presse) : un
   geste réservé va à la personne de son rôle, jamais à l'équipe IA (un paiement, la Comptabilité ; une dépense, un
   contrat, un mandat, le Dirigeant ; le chantier et ses commandes, le Responsable de chantier) ; attendent son retour
-  les droits, les accès, les mots de passe, les jetons, le domaine et tout effacement de données. Un point de structure
-  qui presse : Paul s'ouvre sur la demande du Dirigeant ou du Responsable de chantier ; un délai légal qui court, Hélène
-  ou Gabriel de même. À son retour, un seul message dit ce qui est passé à qui.
+  les droits, les accès, les mots de passe, les jetons, le domaine et tout effacement de données (dans Constructo AI :
+  le `CLAUDE.md` d'Eve, règle 8 bis). Un point de structure qui presse : Paul s'ouvre sur la demande du Dirigeant ou du
+  Responsable de chantier ; un délai légal qui court, Hélène ou Gabriel de même. À son retour, un seul message dit ce
+  qui est passé à qui.
 
 ### Hors de portée, quel que soit le pourcentage — la seule liste
 Préparés en entier, une personne fait le geste (celle du rôle), et une ligne au journal des gestes le dit :
@@ -853,8 +854,9 @@ Préparés en entier, une personne fait le geste (celle du rôle), et une ligne 
   Répondant ; le mandat d'un professionnel : le Dirigeant ;
 - une mise en demeure, une procédure, l'inscription d'une hypothèque légale, une quittance de l'entreprise, les
   terrains et la société : le Dirigeant décide et signe ; la Comptabilité confirme l'encaissement ;
-- une suppression définitive ; écrire à l'hébergeur du domaine ; les accès, les mots de passe et les jetons ; les
-  droits, la sécurité et les permissions de l'équipe IA : le Répondant.
+- une suppression définitive, hors de l'ERP Constructo AI (là, Eve supprime au oui de la personne, pour cette
+  suppression-là : le `CLAUDE.md` d'Eve, règle 8 bis) ; écrire à l'hébergeur du domaine ; les accès, les mots de
+  passe et les jetons ; les droits, la sécurité et les permissions de l'équipe IA : le Répondant.
 
 ### Écrire dans la base
 - À 85 % ou plus, une écriture sur des fiches nommées se fait seule, après lecture et simulation, l'avant gardé pour
@@ -862,6 +864,8 @@ Préparés en entier, une personne fait le geste (celle du rôle), et une ligne 
   page ou « Acceptée » reste à la page. Une écriture passe par une route (l'outil `api` du serveur MCP, ou nos scripts,
   avec leurs gardes), jamais par le SQL ; l'équipe ne crée rien dans la base (ni table, ni fonction) : un besoin se
   signale au soutien d'Entrepreneur Général, par le Répondant. Un refus « Trop d'essais (429) » : attendre 15 minutes.
+- **L'ERP Constructo AI**, s'il est branché : Eve seule, à la demande ; ses règles (une écriture, une suppression, qui
+  attend toujours le oui de la personne) : le `CLAUDE.md` d'Eve, règle 8 bis.
 
 ### Le prix au client, le choix de méthode
 - **Le prix au client** n'atteint 85 % que si le Dirigeant l'a fixé ou approuvé, sur les taux de l'entreprise (au
@@ -949,7 +953,7 @@ Préparés en entier, une personne fait le geste (celle du rôle), et une ligne 
 | Le calendrier | Le même document pour toutes | La révision relue juste avant d'écrire |
 | Les courriels | Un brouillon en double | Une seule le prépare, dans la boîte d'où la demande est partie ; l'autre n'y touche pas ; la personne de la boîte l'envoie |
 | Un brouillon ouvert dans le volet de lecture d'Outlook | Outlook refuse de le modifier par script | On ne touche pas à l'écran de la personne : on le lui dit |
-| Le métré | Deux métreurs sur le même projet | Une seule session par projet : Mathieu, ou Clara en secours |
+| Le métré | Deux estimateurs sur le même projet | Une seule session par projet : Mathieu, ou Clara en secours |
 | Le CRM ; le tableau de bord | Deux voix sur une carte | Eve seule déplace les cartes ; une écrivaine par carte du tableau (§ 2) |
 | Le fil | Un texte coupé, une annonce restée ouverte, deux Clara sur le même relais | 1 200 caractères au plus ; `--info` ; un relais « → clara » va au poste de la Clara qui tient le projet ; un relais vers un poste fermé depuis un jour ouvrable, l'Eve du poste qui mène le relève : s'il demande une personne, il devient une tâche ; s'il demande la session, il attend |
 | Deux sessions de la même | Les doublons | Une seule session de chacune par poste ; une seconde, seulement à la demande du Répondant (§ 4) ; une Clara par poste, chacune ses dossiers |
