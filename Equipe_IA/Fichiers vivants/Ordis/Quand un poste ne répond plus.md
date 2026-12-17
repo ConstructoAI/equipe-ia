@@ -69,5 +69,13 @@ Une page d'erreur au lieu d'EG, sur tous les postes.
 - S'il s'ouvre sur le téléphone mais pas au bureau : si aucun autre site ne s'ouvre au bureau, c'est Internet du
   bureau, pas EG ; si la connexion dit « Trop d'essais », le point 6 : attendre ; sinon, appeler le Répondant.
 
+## 8. Une fenêtre de l'équipe demande la permission
+
+Une fenêtre noire de l'équipe s'arrête sur une question de Claude Code (« Do you want to… ? », avec des choix
+numérotés) et attend.
+- C'est normal tant que l'autonomie n'est pas activée : lire la question ; si le geste est attendu, répondre oui
+  (« Yes ») ; sinon, non (« No »), et le dire à Eve.
+- Si cela revient à chaque geste et dérange : l'autonomie se décide avec le Répondant ; ne rien changer soi-même.
+
 **Qui appeler** : le Répondant, à son numéro habituel (au profil de l'entreprise), pour tout ce qui ne repart pas en
 15 minutes.

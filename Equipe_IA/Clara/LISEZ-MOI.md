@@ -25,7 +25,7 @@ Mathieu), sur le plan de référence.
   conversations par chemin de dossier —, ou ouvrir toute l'équipe du poste par `Equipe_IA\Equipe IA.bat`. Le lanceur
   demande qui est devant le poste (d'après le profil de l'entreprise), met Claude Code à jour (sauf si `Equipe IA.bat`
   vient de le faire), ouvre Outlook pour les brouillons, puis ouvre Claude Code dans ce dossier : Opus 5.5, effort max,
-  autonomie complète. `"Chargé de projet.bat" /essai` dit ce qu'il ferait, sans rien lancer.
+  avec les demandes de permission — ou en autonomie, si le profil l'active (`"autonomie": true`). `"Chargé de projet.bat" /essai` dit ce qu'il ferait, sans rien lancer.
 - On lui écrit dans la console, et on lui nomme le projet : « ouvre le 101 », « le dossier Client Exemple ».
 - La première fois, Claude Code peut demander s'il charge le profil d'entrepreneur général, pris hors de ce dossier
   (« external imports ») : répondre oui. Sinon, Clara le lit elle-même avant sa première réponse.

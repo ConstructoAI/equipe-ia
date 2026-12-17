@@ -25,6 +25,8 @@ REM  - Une session deja ouverte est sautee, et dite.
 REM  - Les jours de semaine seulement : la tache peut rattraper un reveil manque,
 REM    et un vendredi manque ne doit pas ouvrir l'equipe le samedi.
 REM  - "Equipe IA - reveil.bat" --voir : montre ce qu'il ouvrirait, sans rien ouvrir.
+REM  - Il demande l'autonomie au profil, "autonomie": true : sans elle, il ouvre quand meme,
+REM    et chaque session attend la permission de la personne - il le dit.
 REM  - Aucun caractere accentue, fins de ligne CRLF, aucun octet de controle.
 REM ============================================================================
 
@@ -53,6 +55,8 @@ set "EQUIPE_MAJ=1"
 echo.
 echo   Reveil de l'equipe IA - Serveur local : Eve, puis Clara et Eric, a 10 minutes d'intervalle.
 echo   Les autres s'ouvrent sur demande, par Eve. Une session deja ouverte est sautee.
+python "%RACINE%\scripts\entreprise.py" --autonomie >nul 2>nul
+if errorlevel 1 echo   L'autonomie est eteinte au profil : chaque session attendra la permission de la personne.
 echo.
 call claude update
 python -c "import sys; sys.path.insert(0, r'%RACINE%\scripts'); import ouvrir_collegue as o; sys.exit(3 if o.deja_ouverte(o.RACINE) else 0)"
@@ -98,6 +102,9 @@ call :ligne "Eve, l'Adjointe" "%RACINE%\Adjointe.bat"
 call :ligne "Clara, la chargee de projet" "%CLARA_BAT%"
 call :ligne "Eric, le comptable des projets" "%ERIC%"
 echo   Les autres - Jessica, Paul, Mathieu, Helene, Gabriel : sur demande, par Eve.
+python "%RACINE%\scripts\entreprise.py" --autonomie >nul 2>nul
+if errorlevel 1 echo   L'autonomie est eteinte au profil : chaque session attendrait la permission de la personne.
+if not errorlevel 1 echo   L'autonomie est active au profil : les sessions travailleront seules.
 echo   --voir : rien n'est ouvert.
 exit /b 0
 

@@ -189,10 +189,12 @@ mot de passe restent hors de portée. **Attendre son oui**, et le noter au journ
 la ligne écrite d'abord dans un fichier (outil Write), puis `python scripts/journal_ajout.py <fichier de la ligne>`.
 Un non se note de même. Sans ce oui, l'équipe est la même, mais chaque geste attend le sien.
 
-Le oui donné, mettre `"autonomie": true` au profil (au bloc de l'entreprise, ou au bloc de ce poste seulement si la
-personne le veut pour son poste), puis `python scripts/entreprise.py --autonomie` (« oui »). Les lanceurs ouvrent alors
-les sessions sans demande de permission (`--dangerously-skip-permissions`) ; sans lui, Claude Code demande avant chaque
-geste sensible. Le réveil et la reprise du Serveur local demandent l'autonomie.
+L'autonomie des sessions se décide au oui du Répondant, pour l'entreprise : son oui donné, mettre `"autonomie": true`
+au bloc de l'entreprise du profil — ou, s'il ne la veut que pour certains postes, au bloc de ces postes —, puis
+`python scripts/entreprise.py --autonomie` (« oui »). Sur un autre poste (étape 9), si la personne du poste n'en veut
+pas pour le sien, `"autonomie": false` au bloc de ce poste : la clé du poste l'emporte. Avec l'autonomie, les lanceurs
+ouvrent les sessions sans demande de permission (`--dangerously-skip-permissions`) ; sans elle, Claude Code demande
+avant chaque geste sensible. Le réveil et la reprise du Serveur local demandent l'autonomie.
 
 ## Étape 8 — Le reste de l'équipe
 
@@ -224,7 +226,9 @@ Dans l'ordre du travail : on dessine, on calcule, puis on métré.
 ## Étape 8 bis — Le Serveur local (facultatif)
 
 Un Serveur local est l'ordinateur où l'équipe reste ouverte toute la journée ; sans lui, ce qui lui revient va au poste
-du Répondant. Pour en avoir un, avec le oui du Répondant :
+du Répondant. Le réveil et la reprise y demandent l'autonomie (étape 7 ; `python scripts/entreprise.py --autonomie`
+y répond « oui ») : sans elle, les sessions s'ouvrent, puis attendent la permission de la personne. Pour en avoir un,
+avec le oui du Répondant :
 
 1. Au profil, copier le bloc `_serveur_local_facultatif.poste` dans `postes`, et le compléter (sa personne, sa boîte) ;
    puis `python scripts/entreprise.py --verifier`.

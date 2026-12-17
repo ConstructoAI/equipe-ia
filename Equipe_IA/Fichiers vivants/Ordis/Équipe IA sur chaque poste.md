@@ -136,7 +136,9 @@ Ce que cela veut dire, et seulement cela :
 2. **Le journal des gestes du poste** : `Equipe_IA\Clara\journal_autonomie_<clé du poste>.md`, créé vide, en UTF-8
    sans BOM (la clé : `python scripts/poste_local.py`) ; `journal_ajout.py` refuse un journal absent.
 3. **Le oui de la personne** à l'autonomie à 85 % (`INSTALLER.md`, étape 7), après lecture de la règle 10 ; il se note
-   au journal des gestes du poste, avec ses mots, et un non aussi.
+   au journal des gestes du poste, avec ses mots, et un non aussi. L'autonomie des sessions suit le profil :
+   `python scripts/entreprise.py --autonomie` dit « oui » ou « non » pour ce poste ; à « non », chaque session demande
+   la permission avant un geste sensible. Un non de la personne s'écrit `"autonomie": false` au bloc de son poste.
 4. **Le premier passage de la veille** sur la boîte par défaut (`INSTALLER.md`, étape 6) : avant lui, la veille et
    `/quitte` ne font que simuler sur ce poste.
 5. **Le lecteur du profil** (`lecteur_partage` ; `M:` dans l'exemple qui suit, à remplacer par sa lettre), facultatif :

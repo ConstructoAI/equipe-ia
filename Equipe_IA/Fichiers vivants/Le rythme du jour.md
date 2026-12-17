@@ -289,8 +289,10 @@ Facultatif (`serveur_local: true` au profil) : l'ordinateur où l'équipe reste 
 - **Le matin** : il se rallume (le BIOS, les jours de semaine, si l'ordinateur le permet) ; la tâche planifiée
   « EquipeIA\Equipe IA - reveil » lance `Equipe IA - reveil.bat`, qui ouvre Eve, puis Clara et Éric à dix minutes
   d'intervalle ; Jessica, Paul, Mathieu, Hélène et Gabriel s'ouvrent sur demande, puis retournent en veille. Une
-  séance déjà ouverte est sautée ; la fin de semaine, rien ne s'ouvre. La pose de la tâche : `INSTALLER.md`, la marche
-  du Serveur local ; l'essai : `"Equipe IA - reveil.bat" --voir`.
+  séance déjà ouverte est sautée ; la fin de semaine, rien ne s'ouvre. Le réveil et la reprise demandent l'autonomie au
+  profil (`"autonomie": true`, au oui du Répondant) : sans elle, les séances s'ouvrent, puis attendent la permission
+  de la personne. La pose de la tâche : `INSTALLER.md`, la marche du Serveur local ; l'essai :
+  `"Equipe IA - reveil.bat" --voir`.
 - **Le jour** : les tournées de 6 h 30 et de 12 h 30, la séance neuve de 12 h 20 si elle est voulue, les listes `QR`, les
   `RELANCE`, la relève des panneaux des postes fermés (§ La journée).
 - **Le soir** : `RAPPEL` à 16 h 30 — le seul signal du soir ; Clara et Éric réveillés seulement s'ils ont travaillé

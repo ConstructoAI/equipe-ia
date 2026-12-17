@@ -154,7 +154,8 @@ Par défaut (`Fichiers vivants\Le rythme du jour.md`, § La journée), depuis `E
 ## L'équipe installée
 
 _Écrire : pour chaque session, son état sur ce poste et sa date ; le oui ou le non de la personne à l'autonomie à 85 %,
-avec sa date et ses mots ; la clé `sessions` du poste au profil ; les raccourcis du Bureau. La marche :
+avec sa date et ses mots, et ce que répond `python scripts/entreprise.py --autonomie` ; la clé `sessions` du poste au
+profil ; les raccourcis du Bureau. La marche :
 `Équipe IA sur chaque poste.md`. Relevé : `"Equipe IA.bat" --voir`, `python scripts/ouvrir_collegue.py --voir`._
 
 | Session | Sur ce poste | Note |

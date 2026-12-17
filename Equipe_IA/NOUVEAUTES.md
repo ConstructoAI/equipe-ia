@@ -99,4 +99,10 @@ CRM. Sans lui, l'équipe tient les courriels, le journal, le fil et les dossiers
    `Clara\` (le fil, les journaux, les passations) ; les fichiers vivants et les `Notes\` de Paul, d'Hélène et de
    Gabriel n'existaient pas avant.
 4. Lancer `Adjointe.bat` : il installe ce qui manque ; puis `python scripts/entreprise.py --verifier`.
-5. Le manuel d'installation, chapitre « Mettre à jour la trousse », donne le détail.
+5. **L'autonomie** : le profil gardé n'a pas la clé `"autonomie"` ; l'équipe s'ouvre donc avec les demandes de
+   permission, et le réveil et la reprise du Serveur local attendent la personne, jusqu'au oui du Répondant et
+   `"autonomie": true` (`INSTALLER.md`, étape 7).
+6. **Les dossiers de projet déjà créés** gardent leur ancienne copie d'`Emails_Fournisseurs.bat`, qui passe encore
+   l'autonomie sans lire le profil : la remplacer par celle du gabarit,
+   `modeles\gabarit_projet\03. Soumission Client\Emails_Fournisseurs.bat`.
+7. Le manuel d'installation, chapitre « Mettre à jour la trousse », donne le détail.
