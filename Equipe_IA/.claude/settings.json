@@ -67,7 +67,15 @@
       "mcp__constructo-ai__supprimer_pointage",
       "mcp__constructo-ai__supprimer_produit",
       "mcp__constructo-ai__supprimer_projet",
-      "mcp__constructo-ai__supprimer_vehicule"
+      "mcp__constructo-ai__supprimer_vehicule",
+      "mcp__constructo-ai__*supprim*",
+      "mcp__constructo-ai__*retir*",
+      "mcp__constructo-ai__*effac*",
+      "mcp__constructo-ai__*vider*",
+      "mcp__constructo-ai__*purg*",
+      "mcp__constructo-ai__enregistrer_paiement",
+      "mcp__constructo-ai__banque_publier_lot",
+      "mcp__constructo-ai__banque_publier_operation"
     ]
   }
 }
